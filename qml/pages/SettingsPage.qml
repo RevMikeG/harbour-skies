@@ -31,11 +31,11 @@ Dialog {
             Label {
                 x: Theme.horizontalPageMargin; width:parent.width-2*x
                 wrapMode: Text.WordWrap; font.pixelSize:Theme.fontSizeSmall; color:Theme.secondaryColor
-                text: provider.currentIndex===1?"The key is saved using Sailfish Secrets and sent only to Met Office DataHub via HTTPS.":"No API key is required for non-commercial use."
+                text: provider.currentIndex===1?qsTr("The key is saved using Sailfish Secrets and sent only to Met Office DataHub via HTTPS."):qsTr("No API key is required for non-commercial use.")
             }
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?"Accessing Sailfish Secrets…":weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
-            TextField {id:zoneField;width:parent.width;label:"Met Office time zone for "+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim())}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Use an IANA time zone, e.g. Europe/London, Europe/Berlin or UTC. Hourly and solar times follow its daylight saving rules; Met Office daily periods remain in UTC."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing Sailfish Secrets…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
+            TextField {id:zoneField;width:parent.width;label:qsTr("Met Office time zone for ")+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim())}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Use an IANA time zone, e.g. Europe/London, Europe/Berlin or UTC. Hourly and solar times follow its daylight saving rules; Met Office daily periods remain in UTC.")}
             ComboBox { id: temp; label: qsTr("Temperature"); currentIndex:weather.temperatureUnit==="F"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Celsius")} MenuItem{text: qsTr("Fahrenheit")}} }
             ComboBox { id: wind; label: qsTr("Wind speed"); currentIndex:Math.max(0,["mph","km/h","m/s"].indexOf(weather.windUnit)); menu:ContextMenu {MenuItem{text:"mph"} MenuItem{text:"km/h"} MenuItem{text:"m/s"}} }
             ComboBox { id: distance; label: qsTr("Distance"); currentIndex:weather.distanceUnit==="km"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Miles")} MenuItem{text: qsTr("Kilometres")}} }

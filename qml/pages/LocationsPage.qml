@@ -20,7 +20,7 @@ Page {
     function resolveFix(lat,lon){
         fix={latitude:lat,longitude:lon}
         if(!nameLocation.checked){finishFix("Current location","UTC");return}
-        resolving=true;message="Finding nearby place…"
+        resolving=true;message=qsTr("Finding nearby place…")
         var xhr=new XMLHttpRequest();request=xhr
         xhr.onreadystatechange=function(){
             if(xhr.readyState!==XMLHttpRequest.DONE||page.request!==xhr)return
@@ -32,12 +32,12 @@ Page {
         catch(e){reverseTimer.stop();request=null;finishFix("Current location","UTC")}
     }
     Timer {id:reverseTimer;interval:12000;onTriggered:{var old=page.request;page.request=null;if(old)old.abort();page.finishFix("Current location","UTC")}}
-    Timer { id:timer; interval:15000; onTriggered:{page.stopSearch();page.message="Search timed out."} }
+    Timer { id:timer; interval:15000; onTriggered:{page.stopSearch();page.message=qsTr("Search timed out.")} }
     function search() {
         if(resolving||gps.active)return
         stopSearch(); results=[]; message=""
         var q=query.text.trim()
-        if(q.length<2) {message="Enter a town or UK postcode.";return}
+        if(q.length<2) {message=qsTr("Enter a town or UK postcode.");return}
         var postcode=/^[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][A-Z]{2}$/i.test(q)
         var url=postcode?"https://api.postcodes.io/postcodes/"+encodeURIComponent(q):
             "https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=15&language=en&format=json"
@@ -52,10 +52,10 @@ Page {
                 else if(d.results) for(var i=0;i<d.results.length;i++) {
                     var r=d.results[i]; list.push({name:r.name,detail:[r.admin1,r.country].filter(function(v){return !!v}).join(", "),latitude:r.latitude,longitude:r.longitude,timezone:r.timezone||"UTC"})
                 }
-                results=list; if(!list.length)message="No matching locations."
-            } catch(e) {message="Unable to find location. Check your connection or postcode."}
+                results=list; if(!list.length)message=qsTr("No matching locations.")
+            } catch(e) {message=qsTr("Unable to find location. Check your connection or postcode.")}
         }
-        try {xhr.open("GET",url);timer.start();xhr.send()} catch(e){stopSearch();message="Search failed."}
+        try {xhr.open("GET",url);timer.start();xhr.send()} catch(e){stopSearch();message=qsTr("Search failed.")}
     }
     PositionSource {
         id: gps
@@ -68,7 +68,7 @@ Page {
             page.resolveFix(c.latitude,c.longitude)
         }
     }
-    Timer { id:gpsTimer; interval:45000; onTriggered:{gps.stop();page.message="No GPS fix. Check location permissions and try outside."} }
+    Timer { id:gpsTimer; interval:45000; onTriggered:{gps.stop();page.message=qsTr("No GPS fix. Check location permissions and try outside.")} }
     Component.onDestruction: {reverseTimer.stop();stopSearch();gps.stop()}
     SilicaFlickable {
         anchors.fill:parent
@@ -87,8 +87,8 @@ Page {
                     menu: ContextMenu {MenuItem{text: qsTr("Remove"); enabled:weather.locations.length>1; onClicked:weather.remove(index)}}
                 }
             }
-            TextSwitch {id:nameLocation;text: qsTr("Find nearby place name");checked:false;enabled:!gps.active&&!resolving;description:"Optional: send this GPS fix (rounded to four decimals) to BigDataCloud to identify the locality. No background lookups."}
-            Button {anchors.horizontalCenter:parent.horizontalCenter; text:resolving?"Finding place…":gps.active?"Locating…":"Use GPS location"; enabled:!gps.active&&!resolving&&!searching; onClicked:{message="";gps.start();gpsTimer.start()}}
+            TextSwitch {id:nameLocation;text: qsTr("Find nearby place name");checked:false;enabled:!gps.active&&!resolving;description:qsTr("Optional: send this GPS fix (rounded to four decimals) to BigDataCloud to identify the locality. No background lookups.")}
+            Button {anchors.horizontalCenter:parent.horizontalCenter; text:resolving?qsTr("Finding place…"):gps.active?qsTr("Locating…"):qsTr("Use GPS location"); enabled:!gps.active&&!resolving&&!searching; onClicked:{message="";gps.start();gpsTimer.start()}}
             SectionHeader {text: qsTr("Add a location")}
             SearchField {id:query; width:parent.width; placeholderText: qsTr("Town, village or UK postcode"); EnterKey.onClicked:page.search()}
             Button {anchors.horizontalCenter:parent.horizontalCenter; text: qsTr("Search"); enabled:!searching&&!resolving&&!gps.active; onClicked:page.search()}
@@ -106,7 +106,7 @@ Page {
                     onClicked:{weather.add(modelData.name,modelData.latitude,modelData.longitude,modelData.timezone);pageStack.pop()}
                 }
             }
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Town search: Open-Meteo/GeoNames. UK postcode search: Postcodes.io. GPS coordinates are used only when you choose to locate. Optional place naming: BigDataCloud."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Town search: Open-Meteo/GeoNames. UK postcode search: Postcodes.io. GPS coordinates are used only when you choose to locate. Optional place naming: BigDataCloud.")}
         }
         VerticalScrollDecorator {}
     }

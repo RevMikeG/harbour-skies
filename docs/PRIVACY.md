@@ -1,6 +1,6 @@
 # Skies privacy notice
 
-Last updated: 10 December 2026 · Alpha 8
+Last updated: 10 December 2026 · Beta 1
 
 Skies is an independent Sailfish OS weather application maintained by Mike Green. It has no Skies account, advertising, analytics SDK or developer-operated weather proxy. It communicates directly with the services needed for the features you choose.
 

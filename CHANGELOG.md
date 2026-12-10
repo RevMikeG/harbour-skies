@@ -50,3 +50,6 @@ Alpha 6 build 3 passed device testing and Harbour validation, as reported by the
 
 ## Alpha 8 (0.8.0-1)
 Initial German translations (97 messages), English fallback, privacy notice, data-provider terms review, draft permission requests, release checklist and isolated multi-architecture build and local secret-audit scripts. 0.7.0-1 passed all 16 maintainer tests including Harbour validation. No new weather features. Existing radar remains opt-in for private development; public provider permissions, screenshots and complete history scan pending. Alpha 8 compilation/device tests not yet performed.
+
+## Beta 1 (0.9.0-1)
+Alpha 8 passed all 11 maintainer-reported device tests, including German and English interfaces, retained keys, maps, warnings and Harbour validation. Expanded German catalogue from 97 to 267 messages, including weather descriptions, UV categories, provider errors, map controls, notification text and help. Official warning text, API identifiers, persisted place identifiers and required attribution are preserved. Updated customer-facing README and illustrated release notes. No new weather features or changed provider permissions. Beta build, device testing, other architecture validation, repository scan and provider permission checks remain pending. No release published.

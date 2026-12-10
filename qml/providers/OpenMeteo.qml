@@ -28,13 +28,13 @@ QtObject {
             if(ok){
                 provider.keyStored=true;provider.legacyKey="";provider.keyError=""
                 provider.save()
-            }else provider.keyError="Secure storage failed. Existing legacy key retained if present; new key is session-only."
+            }else provider.keyError=qsTr("Secure storage failed. Existing legacy key retained if present; new key is session-only.")
             provider.refresh()
         }
         onKeyRead:if(slot==="forecast"){
             provider.keyBusy=false
             if(ok){provider.apiKey=value;provider.keyError=""}
-            else provider.keyError="Unable to unlock forecast key. Re-enter it in Settings."
+            else provider.keyError=qsTr("Unable to unlock forecast key. Re-enter it in Settings.")
             provider.refresh()
         }
     }
@@ -57,10 +57,10 @@ QtObject {
     property var daily: []
     property var request: null
     readonly property bool available: daily.length > 0
-    readonly property string sourceLabel: source==="metoffice"?"Met Office DataHub":"Met Office model via Open-Meteo"
+    readonly property string sourceLabel: source==="metoffice"?"Met Office DataHub":qsTr("Met Office model via Open-Meteo")
     property Timer timeout: Timer {
         interval: 25000
-        onTriggered: { provider.cancel(); provider.fail("Weather request timed out.") }
+        onTriggered: { provider.cancel(); provider.fail(qsTr("Weather request timed out.")) }
     }
     property Timer automatic: Timer {
         interval: 3600000
@@ -87,7 +87,7 @@ QtObject {
     }
     function save() {
         if(!put("settings",{locations:locations,selected:selected,source:source,apiKey:legacyKey,keyStored:keyStored,temperatureUnit:temperatureUnit,windUnit:windUnit,distanceUnit:distanceUnit,autoRefresh:autoRefresh}))
-            errorMessage="Unable to save local settings."
+            errorMessage=qsTr("Unable to save local settings.")
     }
     function init() {
         var s=get("settings")
@@ -167,7 +167,7 @@ QtObject {
                 choose(i);return
             }
         }
-        if(locations.length>=20) {errorMessage="Maximum 20 saved locations.";return}
+        if(locations.length>=20) {errorMessage=qsTr("Maximum 20 saved locations.");return}
         locations=locations.concat([{name:name,latitude:lat,longitude:lon,timezone:timezone||"UTC"}]); choose(locations.length-1)
     }
     function remove(index) {
@@ -200,8 +200,8 @@ QtObject {
             var local=skiesPlatform.localIso(ms,locationZone)
             return Weather.clock(local)+(local.substring(0,10)!==day.date?" ("+local.substring(8,10)+"/"+local.substring(5,7)+")":"")
         }
-        if(day.solarStatus==="polar-day")return "Sun stays above horizon"
-        if(day.solarStatus==="polar-night")return "Sun stays below horizon"
+        if(day.solarStatus==="polar-day")return qsTr("Sun stays above horizon")
+        if(day.solarStatus==="polar-night")return qsTr("Sun stays below horizon")
         return "—"
     }
     function fail(message) { loading=false; errorMessage=message; if(available) cached=true; retryAfter=Math.max(retryAfter,Date.now()+120000) }
@@ -212,23 +212,23 @@ QtObject {
             timeout.stop(); request=null
             if(xhr.status!==200) {
                 if(xhr.status===429)retryAfter=Date.now()+900000
-                fail(xhr.status===401||xhr.status===403?"API key rejected. Check your Global Spot subscription.":xhr.status===429?"Weather API quota reached.":"Weather request failed ("+xhr.status+").")
+                fail(xhr.status===401||xhr.status===403?qsTr("API key rejected. Check your Global Spot subscription."):xhr.status===429?qsTr("Weather API quota reached."):qsTr("Weather request failed (")+xhr.status+").")
                 return
             }
             try { var data=JSON.parse(xhr.responseText); if(data.error) throw new Error("Provider error"); callback(data) }
-            catch(e) { fail("Unable to interpret forecast. "+e.message) }
+            catch(e) { fail(qsTr("Unable to interpret forecast. ")+e.message) }
         }
         try {
             xhr.open("GET",url)
             if(auth) { xhr.setRequestHeader("apikey",apiKey); xhr.setRequestHeader("Accept","application/json") }
             timeout.start(); xhr.send()
-        } catch(e) { cancel(); fail("Unable to send weather request.") }
+        } catch(e) { cancel(); fail(qsTr("Unable to send weather request.")) }
     }
     function refresh() {
         if(loading||keyBusy||Date.now()<retryAfter) return
         errorMessage=""
         if(available && Date.now()-savedAt>3600000) cached=true
-        if(source==="metoffice" && !apiKey) {fail("Enter your Met Office Global Spot API key in Settings.");return}
+        if(source==="metoffice" && !apiKey) {fail(qsTr("Enter your Met Office Global Spot API key in Settings."));return}
         loading=true
         var coords="latitude="+latitude.toFixed(4)+"&longitude="+longitude.toFixed(4)
         if(source==="metoffice") {
@@ -271,6 +271,6 @@ QtObject {
         var offset=data.utc_offset_seconds || 0
         for(var k=0;k<hours.length;k++) hours[k].epoch=Date.parse(hours[k].time+":00Z")-offset*1000
         data.current.visibility=hours.length?hours[0].visibility:null
-        return {current:data.current,hourly:hours,daily:days,zone:data.timezone_abbreviation || data.timezone || "Location time"}
+        return {current:data.current,hourly:hours,daily:days,zone:data.timezone_abbreviation || data.timezone || qsTr("Location time")}
     }
 }

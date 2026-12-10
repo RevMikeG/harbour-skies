@@ -1,7 +1,9 @@
 # Translating Skies
 
-Alpha 8 introduces an initial German catalogue with 97 translated messages across 13 QML contexts. English remains the default source language and fallback. German is selected from the system locale; the catalogue is compiled with Qt Linguist and installed inside the application data directory.
+Beta 1 expands the German Qt Linguist catalogue to 267 messages. English is the source and fallback language. German is selected from the system locale and loaded before the QML interface starts.
 
-Some dynamic status messages, weather descriptions, explanations and provider-supplied warning text remain in English. This is deliberately a first localisation pass, not a complete German translation. Official provider warning text is not machine-translated.
+QML uses qsTr() in screen contexts. Weather.js and ForecastUI.js use a context-specific qsTranslate helper with an English fallback for plain JavaScript fixtures. Existing storage identifiers, API parameters, official source attribution and provider-supplied warning text are not translated.
 
-To extend translation coverage, wrap user-facing strings with qsTr(), use %1 placeholders for dynamic text and update the catalogue with Qt's lupdate. Edit translations/harbour-skies-de.ts with Qt Linguist and review terminology and layout on-device. Do not translate identifiers, API parameters, storage keys or official data attribution requirements.
+To extend coverage, use qsTr() and %1 placeholders for full messages in QML, update the TS catalogue using Qt Linguist, and review the generated catalogue before committing. The JavaScript helper messages are maintained explicitly in the TS file; preserve them when regenerating catalogues. Test in both English and German. Some dynamic text, proper names and provider details may still be English; do not claim complete German coverage until reviewed on-device.
+
+Additional language catalogues are welcome, but they need a corresponding loader/build change before they ship.

@@ -15,13 +15,13 @@ QtObject {
         onKeyStored:if(slot==="warnings"){
             service.keyBusy=false
             if(ok){service.keyStored=true;service.legacyKey="";service.keyError="";service.saveSettings()}
-            else service.keyError="Secure storage failed. Existing legacy key retained if present; new key is session-only."
+            else service.keyError=qsTr("Secure storage failed. Existing legacy key retained if present; new key is session-only.")
             if(service.configured)service.refresh()
         }
         onKeyRead:if(slot==="warnings"){
             service.keyBusy=false
             if(ok){service.apiKey=value;service.keyError=""}
-            else service.keyError="Unable to unlock warnings key. Re-enter it in Warning settings."
+            else service.keyError=qsTr("Unable to unlock warnings key. Re-enter it in Warning settings.")
             if(service.configured)service.refresh()
         }
     }
@@ -45,8 +45,8 @@ QtObject {
     property Notification exampleNotification: Notification {
         appName:"Skies"
         appIcon:"/usr/share/icons/hicolor/172x172/apps/harbour-skies.png"
-        summary:"Skies test notification"
-        body:"Notification test only — this is not a weather warning."
+        summary:qsTr("Skies test notification")
+        body:qsTr("Notification test only — this is not a weather warning.")
         previewSummary:summary
         previewBody:body
         urgency:Notification.Normal
@@ -62,10 +62,10 @@ QtObject {
     readonly property bool configured:enabled && apiKey.length>0
     readonly property bool fresh:configured && checkedAt>0 && now-checkedAt<(Qt.application.state===Qt.ApplicationActive?180000:420000) && errorMessage===""
     readonly property var localWarnings:configured?NSWWS.matching(items,weather.longitude,weather.latitude,now):[]
-    readonly property string stateText:!configured?"Set up UK weather warnings":errorMessage!==""?"Warning check unavailable":!fresh?(loading?"Checking UK warnings…":"Warnings not recently checked"):localWarnings.length?localWarnings.length+" UK warning"+(localWarnings.length===1?"":"s")+" for this location":"No matching UK warnings"
+    readonly property string stateText:!configured?qsTr("Set up UK weather warnings"):errorMessage!==""?qsTr("Warning check unavailable"):!fresh?(loading?qsTr("Checking UK warnings…"):qsTr("Warnings not recently checked")):localWarnings.length?localWarnings.length+qsTr(" UK warning")+(localWarnings.length===1?"":"s")+qsTr(" for this location"):qsTr("No matching UK warnings")
     property Timer timeout:Timer {
         interval:20000
-        onTriggered:{service.cancel();service.failed("Warning request timed out.")}
+        onTriggered:{service.cancel();service.failed(qsTr("Warning request timed out."))}
     }
     property Timer polling:Timer {
         interval:Qt.application.state===Qt.ApplicationActive?60000:300000;repeat:true
@@ -89,7 +89,7 @@ QtObject {
         else if(configured)refresh()
     }
     function saveSettings(){
-        if(!weather.put("warningSettings",{apiKey:legacyKey,keyStored:keyStored,enabled:enabled}))keyError="Unable to save warning settings."
+        if(!weather.put("warningSettings",{apiKey:legacyKey,keyStored:keyStored,enabled:enabled}))keyError=qsTr("Unable to save warning settings.")
     }
     function configure(key,on){
         if(keyBusy)return
@@ -102,7 +102,7 @@ QtObject {
     function configureAlerts(on,all,min){
         notificationsEnabled=on;allLocations=all;minimumLevel=min
         alertError=""
-        if(!weather.put("warningNotificationSettings",{enabled:on,allLocations:all,minimumLevel:min}))alertError="Unable to save notification settings."
+        if(!weather.put("warningNotificationSettings",{enabled:on,allLocations:all,minimumLevel:min}))alertError=qsTr("Unable to save notification settings.")
         if(!on && warningNotification.replacesId)warningNotification.close()
         if(on&&configured)refresh()
     }
@@ -123,14 +123,14 @@ QtObject {
             return
         }
         var first=result.pending[0],w=first.warning
-        var headline=w.level+" weather warning · "+w.types
+        var headline=w.level+qsTr(" weather warning · ")+w.types
         var lines=[]
         for(var i=0;i<Math.min(3,result.pending.length);i++){
             var g=result.pending[i]
             lines.push(g.warning.level+" · "+g.warning.types+" — "+g.places.join(", "))
         }
-        if(result.pending.length>3)lines.push("+"+(result.pending.length-3)+" more warning updates")
-        lines.push("Open Skies for official details.")
+        if(result.pending.length>3)lines.push("+"+(result.pending.length-3)+qsTr(" more warning updates"))
+        lines.push(qsTr("Open Skies for official details."))
         warningNotification.summary=headline
         warningNotification.body=lines.join("\n")
         warningNotification.previewSummary=headline
@@ -140,7 +140,7 @@ QtObject {
         warningNotification.publish()
         alertLedger=result.ledger
         lastAlertAt=now
-        if(!weather.put("warningAlertLedger",alertLedger))alertError="Unable to persist alert history; alerts may repeat after restart."
+        if(!weather.put("warningAlertLedger",alertLedger))alertError=qsTr("Unable to persist alert history; alerts may repeat after restart.")
         else alertError=""
     }
     function cancel(){
@@ -154,13 +154,13 @@ QtObject {
         xhr.onreadystatechange=function(){
             if(xhr.readyState!==XMLHttpRequest.DONE||service.request!==xhr)return
             timeout.stop();request=null
-            if(xhr.status!==200){if(xhr.status===429)retryAfter=Date.now()+900000;failed(xhr.status===401||xhr.status===403?"Warnings key rejected. Check your separate NSWWS subscription.":xhr.status===429?"Warnings API quota reached.":"Warning request failed ("+xhr.status+").");return}
-            try{callback(xhr.responseText)}catch(e){failed("Unable to read official warnings: "+e.message)}
+            if(xhr.status!==200){if(xhr.status===429)retryAfter=Date.now()+900000;failed(xhr.status===401||xhr.status===403?qsTr("Warnings key rejected. Check your separate NSWWS subscription."):xhr.status===429?qsTr("Warnings API quota reached."):qsTr("Warning request failed (")+xhr.status+").");return}
+            try{callback(xhr.responseText)}catch(e){failed(qsTr("Unable to read official warnings: ")+e.message)}
         }
         try{xhr.open("GET",url);xhr.setRequestHeader("apikey",apiKey);timeout.start();xhr.send()}
-        catch(e){cancel();failed("Unable to send warning request.")}
+        catch(e){cancel();failed(qsTr("Unable to send warning request."))}
     }
-    function success(){now=Date.now();checkedAt=now;errorMessage="";loading=false;retryAfter=0;try{notifyFresh()}catch(e){alertError="Unable to publish notification."}}
+    function success(){now=Date.now();checkedAt=now;errorMessage="";loading=false;retryAfter=0;try{notifyFresh()}catch(e){alertError=qsTr("Unable to publish notification.")}}
     function refresh(){
         now=Date.now()
         if(!configured||keyBusy||loading||now<retryAfter)return
@@ -174,6 +174,6 @@ QtObject {
             })
         })
     }
-    function dateTime(ms){return Qt.formatDateTime(new Date(ms),"ddd d MMM, hh:mm")+" (device time)"}
+    function dateTime(ms){return Qt.formatDateTime(new Date(ms),"ddd d MMM, hh:mm")+qsTr(" (device time)")}
     function colour(level){return level==="RED"?"#D32F2F":level==="AMBER"?"#E89422":"#EBCB38"}
 }

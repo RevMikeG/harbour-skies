@@ -1,8 +1,9 @@
 .pragma library
+function tr(s) { return typeof qsTranslate === "function" ? qsTranslate("Weather",s) : s }
 function description(code) {
-    if (code === null || code === undefined) return "Unavailable"
-    var labels = {0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Freezing fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Heavy freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Heavy freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Severe thunderstorm with hail",100:"Sleet",101:"Hail"}
-    return labels[code] || "Unknown conditions"
+    if (code === null || code === undefined) return tr("Unavailable")
+    var labels = {0:tr("Clear"),1:tr("Mostly clear"),2:tr("Partly cloudy"),3:tr("Overcast"),45:tr("Fog"),48:tr("Freezing fog"),51:tr("Light drizzle"),53:tr("Drizzle"),55:tr("Heavy drizzle"),56:tr("Freezing drizzle"),57:tr("Heavy freezing drizzle"),61:tr("Light rain"),63:tr("Rain"),65:tr("Heavy rain"),66:tr("Freezing rain"),67:tr("Heavy freezing rain"),71:tr("Light snow"),73:tr("Snow"),75:tr("Heavy snow"),77:tr("Snow grains"),80:tr("Light showers"),81:tr("Rain showers"),82:tr("Heavy showers"),85:tr("Snow showers"),86:tr("Heavy snow showers"),95:tr("Thunderstorm"),96:tr("Thunderstorm with hail"),99:tr("Severe thunderstorm with hail"),100:tr("Sleet"),101:tr("Hail")}
+    return labels[code] || tr("Unknown conditions")
 }
 function value(n,suffix) { return n === null || n === undefined || !isFinite(n) ? "—" : Math.round(n)+(suffix||"") }
 function temperature(n) { return value(n,"°") }

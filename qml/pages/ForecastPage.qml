@@ -43,7 +43,7 @@ Page {
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x
                 IconButton {icon.source:"image://theme/icon-m-back"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+weather.locations.length-1)%weather.locations.length)}
-                Button {width:parent.width-2*Theme.itemSizeMedium; text:"Locations ("+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
+                Button {width:parent.width-2*Theme.itemSizeMedium; text:qsTr("Locations (")+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
                 IconButton {icon.source:"image://theme/icon-m-forward"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+1)%weather.locations.length)}
             }
             Label {width:parent.width;visible:weather.locations.length>1;text: qsTr("Swipe the place heading to switch locations");horizontalAlignment:Text.AlignHCenter;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
@@ -51,11 +51,11 @@ Page {
                 width:parent.width;height:Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium)
                 onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})
                 Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
-                Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":"Last known · ")+page.warnings.localWarnings[0].level+" warning · "+page.warnings.localWarnings.length+" for "+weather.locationName:page.warnings.stateText}
+                Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":qsTr("Last known · "))+page.warnings.localWarnings[0].level+qsTr(" warning · ")+page.warnings.localWarnings.length+qsTr(" for ")+weather.locationName:page.warnings.stateText}
             }
             Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:"Cached forecast — retrieved "+weather.lastUpdated}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?"Accessing forecast key…":weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:qsTr("Cached forecast — retrieved ")+weather.lastUpdated}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing forecast key…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: weather.errorMessage!==""; text: weather.errorMessage; wrapMode: Text.WordWrap; color: Theme.secondaryColor }
             Column {
@@ -69,13 +69,13 @@ Page {
                         width: parent.width*0.64
                         Label { text: weather.temp(weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge*1.5 }
                         Label { width: parent.width; text: Weather.description(weather.current.weather_code); wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeLarge }
-                        Label { text: "Feels like "+weather.temp(weather.current.apparent_temperature); color: Theme.secondaryColor }
+                        Label { text: qsTr("Feels like ")+weather.temp(weather.current.apparent_temperature); color: Theme.secondaryColor }
                         Label { text: weather.daily.length ? "H: "+weather.temp(weather.daily[0].high)+"   L: "+weather.temp(weather.daily[0].low) : ""; color: Theme.secondaryColor }
                     }
                     WeatherIcon { width: parent.width*0.36; height: width; code: weather.current.weather_code; night: weather.current.is_day===0 }
                 }
-                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Forecast estimate for "+Weather.clock(weather.current.displayTime||weather.current.time)+" "+weather.zone}
-                SectionHeader { text: "Hourly forecast · "+weather.zone }
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Forecast estimate for ")+Weather.clock(weather.current.displayTime||weather.current.time)+" "+weather.zone}
+                SectionHeader { text: qsTr("Hourly forecast · ")+weather.zone }
                 SilicaFlickable {
                     width: parent.width
                     height: hourlyRow.height+Theme.paddingMedium
@@ -105,7 +105,7 @@ Page {
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;hours:weather.hourly.slice(0,24)}
                 SectionHeader { text: qsTr("Next 24 hours · Precipitation") }
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours}
-                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+" total across "+page.amountSummary.count+" forecast hours"+(page.amountSummary.count<24?" (partial)":""):"Precipitation amount unavailable"}
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+qsTr(" total across ")+page.amountSummary.count+qsTr(" forecast hours")+(page.amountSummary.count<24?qsTr(" (partial)"):""):qsTr("Precipitation amount unavailable")}
                 SectionHeader { text: weather.source==="metoffice"?qsTr("Daily forecast · UTC periods"):qsTr("Daily forecast") }
                 Row {
                     x: Theme.horizontalPageMargin
@@ -147,10 +147,10 @@ Page {
                 UvIndicator {x:Theme.horizontalPageMargin;width:parent.width-2*x;uv:weather.current.uv}
                 DetailItem { label: qsTr("Sunrise"); value: weather.sunTime(weather.daily[0],"sunrise") }
                 DetailItem { label: qsTr("Sunset"); value: weather.sunTime(weather.daily[0],"sunset") }
-                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated for the selected location (approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:qsTr("Sunrise and sunset are calculated for the selected location (approximate).");wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                 Label {
                     x: Theme.horizontalPageMargin; width: parent.width-2*x
-                    text: (weather.source==="metoffice"?"Powered by Met Office data":weather.sourceLabel)+"\nForecast estimate · Retrieved: "+weather.lastUpdated
+                    text: (weather.source==="metoffice"?"Powered by Met Office data":weather.sourceLabel)+qsTr("\nForecast estimate · Retrieved: ")+weather.lastUpdated
                     color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                 }
             }

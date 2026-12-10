@@ -9,11 +9,11 @@ Page {
         anchors.fill:parent;contentHeight:content.height+Theme.paddingLarge
         Column {
             id:content;width:parent.width;spacing:Theme.paddingMedium
-            PageHeader {title:warning.level+" warning";description:warning.types}
+            PageHeader {title:warning.level+qsTr(" warning");description:warning.types}
             Rectangle {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.paddingSmall;color:warnings.colour(warning.level)}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;text:warning.headline;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeLarge}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;text:"Valid from: "+warnings.dateTime(warning.from)+"\nValid until: "+warnings.dateTime(warning.to);font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;visible:!warnings.fresh||warning.to<=warnings.now;text:"This warning may have changed or expired. Check the official website.";color:Theme.highlightColor}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;text:qsTr("Valid from: ")+warnings.dateTime(warning.from)+qsTr("\nValid until: ")+warnings.dateTime(warning.to);font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;visible:!warnings.fresh||warning.to<=warnings.now;text:qsTr("This warning may have changed or expired. Check the official website.");color:Theme.highlightColor}
             SectionHeader {text: qsTr("Further details");visible:warning.details!==""}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;text:warning.details;visible:text!=="";wrapMode:Text.WordWrap;textFormat:Text.PlainText}
             SectionHeader {text: qsTr("What to expect");visible:page.lines(warning.expect)!==""}

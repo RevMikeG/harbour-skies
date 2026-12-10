@@ -7,7 +7,13 @@ import "components/Weather.js" as Weather
 ApplicationWindow {
     id: app
     property QtObject weather: OpenMeteo {}
-    property QtObject warnings: Warnings { weather: app.weather }
+    property QtObject warnings: Warnings {
+        weather:app.weather
+        onOpenWarnings: {
+            app.activate()
+            pageStack.push(Qt.resolvedUrl("pages/WarningsPage.qml"),{weather:app.weather,warnings:app.warnings})
+        }
+    }
     initialPage: Component { ForecastPage { weather: app.weather; warnings: app.warnings } }
     cover: Component {
         CoverBackground {

@@ -1,0 +1,13 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync("qml/providers/WarningAlerts.js","utf8").replace(/^\.pragma library\s*/,""),c);
+const now=Date.parse("2026-12-10T12:00Z"),w={id:"1",level:"YELLOW",from:now+3600000,to:now+7200000,issued:"1",headline:"Rain",types:"RAIN"},p=[{name:"A",latitude:54,longitude:-2},{name:"B",latitude:55,longitude:-1}],match=items=>items;
+const first=c.plan([w],p,{},"YELLOW",now,match);
+assert.equal(first.pending.length,1);assert.equal(first.pending[0].places.length,2);
+assert.equal(c.plan([w],p,first.ledger,"YELLOW",now,match).pending.length,0);
+assert.equal(c.plan([{...w,level:"AMBER"}],p,first.ledger,"YELLOW",now,match).pending.length,1);
+assert.equal(c.plan([{...w,issued:"2"}],p,first.ledger,"YELLOW",now,match).pending.length,1);
+assert.equal(c.plan([w],p,{},"AMBER",now,match).pending.length,0);
+assert.equal(c.plan([w],p,first.ledger,"YELLOW",w.to,match).pending.length,0);
+assert.equal(Object.keys(c.plan([],p,first.ledger,"YELLOW",w.to,match).ledger).length,0);
+assert.equal(c.plan([w],p,{},"YELLOW",now,()=>[]).pending.length,0);
+console.log("Warning notification fixtures passed");

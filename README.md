@@ -28,3 +28,6 @@ Native QML weather map with OpenStreetMap base tiles, saved place markers, pan/p
 
 ## Alpha 4 build 2 (0.4.0-2)
 Rename Canvas zoom property to mapZoom to avoid redeclaring inherited Item.z; guard warning data initialization and remove reliance on Slider.pressed. Device retest required.
+
+## Alpha 5 (0.5.0-1)
+Native opt-in warning notifications via Harbour-approved Nemo.Notifications 1.0. All saved places or selected place; minimum severity; grouped new/updated warnings; locally persisted deduplication until expiry. Test notification explicitly not a warning. Foreground polling 60 s; minimised best effort 300 s when enabled; no daemon, no wakeup guarantee and no alerts when closed. Retry backoff 2 min on failures / 15 min on HTTP 429. No additional Global Spot quota. Alpha 4 build 2 reported working by maintainer. New notification integration requires device validation.

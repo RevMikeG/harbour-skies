@@ -1,0 +1,5 @@
+RPMS/
+*.user
+Makefile
+*.o
+icons/*x*/harbour-skies.png

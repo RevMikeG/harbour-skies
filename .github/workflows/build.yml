@@ -1,0 +1,28 @@
+name: Build Skies RPM
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render launcher icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          bash scripts/render-icons.sh
+      - name: Build aarch64 RPM
+        uses: coderus/github-sfos-build@sfos5
+        with:
+          release: 5.0.0.43
+          arch: aarch64
+      - name: Upload RPM
+        uses: actions/upload-artifact@v4
+        with:
+          name: skies-aarch64
+          path: RPMS/**/*.rpm
+          if-no-files-found: error

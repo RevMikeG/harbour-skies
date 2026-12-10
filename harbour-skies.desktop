@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-skies
+Exec=harbour-skies
+Name=Skies
+
+[X-Sailjail]
+OrganizationName=uk.mike-green
+ApplicationName=harbour-skies
+Permissions=Internet

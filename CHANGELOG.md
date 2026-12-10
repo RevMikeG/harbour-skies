@@ -41,3 +41,6 @@ Sailfish Secrets owner-only device-lock storage for both provider keys; legacy s
 
 ## Alpha 6 build 2 (0.6.0-2)
 Explicitly declare both sailfishapp and sailfishsecrets in PKGCONFIG so the generated linker flags include both libraries. Build 1 compiled but failed to link SailfishApp symbols. Rebuild and device validation pending.
+
+## Alpha 6 build 3 (0.6.0-3)
+Harbour packaging correction: install the unmodified MIT LICENSE under /usr/share/harbour-skies/LICENSE instead of the RPM default /usr/share/licenses/harbour-skies-0.6.0/. The package retains its MIT metadata and licence text. Build 2 compiled successfully and the validator found all required launcher icons. Full validator rerun pending.

@@ -16,11 +16,11 @@ ApplicationWindow {
                 spacing: Theme.paddingSmall
                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: app.weather.locationName; font.pixelSize: Theme.fontSizeSmall }
                 WeatherIcon { anchors.horizontalCenter: parent.horizontalCenter; width: parent.width*0.55; height: width; code: app.weather.current.weather_code; night: app.weather.current.is_day===0 }
-                Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.temperature(app.weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge }
+                Label { anchors.horizontalCenter: parent.horizontalCenter; text: app.weather.temp(app.weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge }
                 Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Weather.description(app.weather.current.weather_code); font.pixelSize: Theme.fontSizeExtraSmall; truncationMode: TruncationMode.Fade }
             }
             CoverActionList { CoverAction { iconSource: "image://theme/icon-cover-refresh"; onTriggered: app.weather.refresh() } }
         }
     }
-    Component.onCompleted: weather.refresh()
+    Component.onCompleted: weather.init()
 }

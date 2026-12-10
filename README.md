@@ -7,3 +7,6 @@ GitHub Actions builds aarch64 RPMs with the Sailfish platform SDK. The initial l
 
 Launcher artwork: original simple sun/cloud motif, transparent canvas, two diagonally opposite rounded corners. Generated at 86, 108, 128 and 172 pixels. Run `bash scripts/render-icons.sh` before building locally (requires librsvg2-bin or equivalent rsvg-convert).
 Device testing and Harbour validation pending. Forecast data attribution: Met Office via Open-Meteo, CC BY-SA 4.0. See in-app About.
+
+## Alpha 2 (0.2.0-1)
+Met Office DataHub Global Spot hourly + daily via user-supplied API key. Open-Meteo remains default until configured. Settings and cached forecasts in app-local SQLite (not encrypted); do not distribute database or paste keys in issues. Direct provider times shown in UTC; missing daily sunrise/sunset are unavailable. Daily range depends on provider. GPS opt-in and saved places. Hourly refresh while running (2 calls per Met Office refresh). Build locally on fediverse; GitHub Actions is manual only. All four existing launcher icon sizes retained. Device testing and licence review pending.

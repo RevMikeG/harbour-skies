@@ -38,9 +38,9 @@ Canvas {
             if(code===45 || code===48) {
                 c.strokeStyle=cloudColor; c.lineWidth=3
                 for(var f=0;f<3;f++){ c.beginPath(); c.moveTo(22,73+f*7); c.lineTo(80,73+f*7); c.stroke() }
-            } else if((code>=71 && code<=77)||code===85||code===86) {
+            } else if((code>=71 && code<=77)||code===85||code===86||code===101) {
                 for(var s=0;s<3;s++) disk(30+s*20,80,4,"#a8dbff")
-            } else if(code>=95) {
+            } else if(code>=95 && code<=99) {
                 c.fillStyle="#ffc857"; c.beginPath(); c.moveTo(51,59); c.lineTo(38,80); c.lineTo(50,80); c.lineTo(43,98); c.lineTo(67,72); c.lineTo(54,72); c.closePath(); c.fill()
             } else if(code>=51) {
                 c.strokeStyle="#70bfff"; c.lineWidth=4; c.lineCap="round"

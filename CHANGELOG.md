@@ -38,3 +38,6 @@ Native opt-in warning notifications via Harbour-approved Nemo.Notifications 1.0.
 
 ## Alpha 6 (0.6.0-1)
 Sailfish Secrets owner-only device-lock storage for both provider keys; legacy settings retained until successful secure store, no new plaintext key persistence. Existing SQLite history/backups may retain old keys; rotation recommended if needed. Met Office hourly and solar display uses per-place IANA zones through Qt's DST rules; daily products remain UTC periods. Search and UK postcode results retain timezone; GPS/older unknown places default UTC and can be edited in Settings. Foreground forecast polling and resume refresh, request error backoff, persistent radar layer options, updated attribution, release checklist. No closed-app daemon; public radar permission and Harbour RPM validation outstanding. Alpha 5 passed all 14 maintainer tests; Alpha 6 build/device testing pending.
+
+## Alpha 6 build 2 (0.6.0-2)
+Explicitly declare both sailfishapp and sailfishsecrets in PKGCONFIG so the generated linker flags include both libraries. Build 1 compiled but failed to link SailfishApp symbols. Rebuild and device validation pending.

@@ -30,7 +30,7 @@ Page {
     readonly property real tileSize:Math.max(384,Math.ceil(Math.max(map.width,map.height)/2.3))
     readonly property real world:Math.pow(2,zoom)*tileSize
     readonly property var tileList:map.width>0&&map.height>0?Geo.tiles(centerX,centerY,zoom,tileSize,map.width,map.height):[]
-    readonly property var visibleWarnings:warnings.items.filter(function(w){return w.to>warnings.now})
+    readonly property var visibleWarnings:warnings?warnings.items.filter(function(w){return w.to>warnings.now}):[]
     function recenter(){
         var p=Geo.project(weather.longitude,weather.latitude)
         centerX=Geo.wrap(p.x);centerY=p.y
@@ -140,8 +140,8 @@ Page {
                 id:boundaries;anchors.fill:parent
                 property var items:page.showWarnings?page.visibleWarnings:[]
                 property real cx:page.centerX;property real cy:page.centerY
-                property int z:page.zoom;property real ts:page.tileSize
-                onItemsChanged:requestPaint();onCxChanged:requestPaint();onCyChanged:requestPaint();onZChanged:requestPaint();onTsChanged:requestPaint();onWidthChanged:requestPaint();onHeightChanged:requestPaint()
+                property int mapZoom:page.zoom;property real ts:page.tileSize
+                onItemsChanged:requestPaint();onCxChanged:requestPaint();onCyChanged:requestPaint();onMapZoomChanged:requestPaint();onTsChanged:requestPaint();onWidthChanged:requestPaint();onHeightChanged:requestPaint()
                 onPaint:{
                     var c=getContext("2d");c.clearRect(0,0,width,height)
                     for(var i=0;i<items.length;i++){
@@ -149,7 +149,7 @@ Page {
                         for(var j=0;j<polys.length;j++)for(var k=0;k<polys[j].length;k++){
                             var ring=polys[j][k];c.beginPath()
                             for(var n=0;n<ring.length;n++){
-                                var p=Geo.point(ring[n][0],ring[n][1],cx,cy,z,ts,width,height)
+                                var p=Geo.point(ring[n][0],ring[n][1],cx,cy,mapZoom,ts,width,height)
                                 if(n===0)c.moveTo(p.x,p.y);else c.lineTo(p.x,p.y)
                             }
                             c.closePath();c.strokeStyle="#303030";c.lineWidth=6;c.stroke();c.strokeStyle=warnings.colour(w.level);c.lineWidth=3;c.stroke()
@@ -216,7 +216,7 @@ Page {
     }
     Column {
         id:controls;anchors.bottom:parent.bottom;width:parent.width;spacing:Theme.paddingSmall
-        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.radarEnabled&&page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):"Radar history";onValueChanged:if(pressed&&page.frames.length){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
+        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.radarEnabled&&page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):"Radar history";onValueChanged:if(page.frames.length && Math.round(value)!==page.frameIndex){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
             Button {width:(parent.width-parent.spacing)/2;enabled:page.radarEnabled&&page.frames.length>1;text:page.playing?"Pause":"Play";onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.tileState("radar")==="error"){page.playing=false;page.errorMessage="Radar tiles unavailable; try refreshing after a minute."}}}}

@@ -25,3 +25,6 @@ Official UK NSWWS warnings via DataHub v1.1; requires separate free subscription
 
 ## Alpha 4 (0.4.0-1)
 Native QML weather map with OpenStreetMap base tiles, saved place markers, pan/pinch and zoom buttons, optional RainViewer observed radar (up to 2 hours, max zoom 7), timeline playback, coverage mask, reflectivity legend, and NSWWS polygon outlines. No nowcast or satellite imagery: RainViewer discontinued these on the free service in 2026. RainViewer opt-in for personal/small community testing; confirm permission before wider release. Qt Network disk cache and identifiable user agent; 85 radar requests/minute process limit. No additional Met Office calls. Met Office Map Images are model forecasts, not observed radar; possible separate future layer. Compilation and device testing pending. Sources: https://www.rainviewer.com/api/weather-maps-api.html ; https://www.rainviewer.com/api/transition-faq.html ; https://operations.osmfoundation.org/policies/tiles/ . Alpha 3 passed all 11 maintainer device tests.
+
+## Alpha 4 build 2 (0.4.0-2)
+Rename Canvas zoom property to mapZoom to avoid redeclaring inherited Item.z; guard warning data initialization and remove reliance on Slider.pressed. Device retest required.

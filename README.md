@@ -64,9 +64,9 @@ Radar is an experimental, opt-in feature intended for personal and small-scale c
 
 ## Getting started
 
-**Skies is preparing for public beta.** Version 0.7.0-1 passed all 16 device tests and Harbour RPM validation. Version 0.8.0 is being prepared for release, with initial German translations. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
+**Skies is preparing for public beta.** Version 0.8.0-1 passed all 11 device tests, including initial German translations and Harbour RPM validation. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
 
-Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. There are currently no published RPM releases; developers can [build from source](docs/BUILDING.md).
+Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
 Once an RPM is available, download it to your Sailfish device and open it from the file manager to install. You may need to allow installation of third-party applications in your device settings.
 

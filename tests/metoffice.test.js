@@ -1,0 +1,11 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const context={};vm.createContext(context);
+vm.runInContext(fs.readFileSync("qml/providers/MetOffice.js","utf8").replace(/^\.pragma library\s*/,""),context);
+const now=Date.parse("2026-12-10T20:30:00Z");
+const wrap=timeSeries=>({features:[{properties:{timeSeries}}]});
+const h={screenTemperature:6,feelsLikeTemperature:4,windSpeed10m:10,mslp:101300,significantWeatherCode:0,probOfPrecipitation:0};
+const d={time:"2026-12-10T00:00Z",daySignificantWeatherCode:8,dayMaxScreenTemperature:10,nightMinScreenTemperature:2,dayProbabilityOfPrecipitation:0,nightProbabilityOfPrecipitation:30};
+const r=context.parse(wrap([{...h,time:"2026-12-10T20:00Z"},{...h,time:"2026-12-10T21:00Z"}]),wrap([{...d,time:"2026-12-09T00:00Z"},d]),now);
+assert.equal(r.hourly.length,1);assert.equal(r.daily.length,1);assert.equal(r.current.is_day,0);assert.equal(r.current.pressure_msl,1013);assert(Math.abs(r.current.wind_speed_10m-22.36936)<0.001);assert.equal(r.daily[0].rain,30);assert.equal(r.daily[0].sunrise,null);assert.equal(context.code(16),100);assert.equal(context.code(19),101);assert.equal(context.code(null),null);
+assert.throws(()=>context.parse(wrap([]),wrap([d]),now));
+console.log("Met Office parser fixture tests passed");

@@ -22,6 +22,7 @@ QtObject {
     property string lastUpdated: ""
     property string zone: ""
     property bool cached: false
+    property real savedAt: 0
     property var current: ({})
     property var hourly: []
     property var daily: []
@@ -30,7 +31,7 @@ QtObject {
     readonly property string sourceLabel: source==="metoffice"?"Met Office DataHub":"Met Office model via Open-Meteo"
     property Timer timeout: Timer {
         interval: 25000
-        onTriggered: { provider.cancel(); provider.errorMessage="Weather request timed out." }
+        onTriggered: { provider.cancel(); provider.fail("Weather request timed out.") }
     }
     property Timer automatic: Timer {
         interval: 3600000
@@ -90,6 +91,7 @@ QtObject {
         hourly=data.hourly.filter(function(h){return !isFinite(h.epoch)||h.epoch>=Date.now()})
         // Keep the retrieved daily periods; stale forecasts are explicitly labelled.
         daily=data.daily; zone=data.zone||""
+        savedAt=stamp
         lastUpdated=Qt.formatDateTime(new Date(stamp),"dd MMM hh:mm")
         cached=fromCache
     }
@@ -146,6 +148,7 @@ QtObject {
     function refresh() {
         if(loading) return
         errorMessage=""
+        if(available && Date.now()-savedAt>3600000) cached=true
         if(source==="metoffice" && !apiKey) {fail("Enter your Met Office Global Spot API key in Settings.");return}
         loading=true
         var coords="latitude="+latitude.toFixed(4)+"&longitude="+longitude.toFixed(4)

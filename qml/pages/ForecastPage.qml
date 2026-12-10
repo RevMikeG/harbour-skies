@@ -23,7 +23,7 @@ Page {
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x
                 IconButton {icon.source:"image://theme/icon-m-back"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+weather.locations.length-1)%weather.locations.length)}
-                Button {width:parent.width-2*Theme.itemSizeSmall; text:"Locations ("+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
+                Button {width:parent.width-2*Theme.itemSizeMedium; text:"Locations ("+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
                 IconButton {icon.source:"image://theme/icon-m-forward"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+1)%weather.locations.length)}
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:"Cached forecast — retrieved "+weather.lastUpdated}
@@ -45,6 +45,7 @@ Page {
                     }
                     WeatherIcon { width: parent.width*0.36; height: width; code: weather.current.weather_code; night: weather.current.is_day===0 }
                 }
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Forecast estimate for "+Weather.clock(weather.current.time)+" "+weather.zone}
                 SectionHeader { text: "Hourly forecast · "+weather.zone }
                 SilicaFlickable {
                     width: parent.width
@@ -104,7 +105,7 @@ Page {
                 DetailItem { label: "Sunset"; value: weather.daily.length?Weather.clock(weather.daily[0].sunset):"—" }
                 Label {
                     x: Theme.horizontalPageMargin; width: parent.width-2*x
-                    text: "Met Office model via Open-Meteo\nRetrieved: "+weather.lastUpdated
+                    text: weather.sourceLabel+"\nForecast estimate · Retrieved: "+weather.lastUpdated
                     color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                 }
             }

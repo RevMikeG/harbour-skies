@@ -19,3 +19,6 @@ Replace rain probability graphs with hourly precipitation amounts (mm); keep pro
 
 ## Alpha 2 build 4 (0.2.0-4)
 Add aligned Min, Max and Precip. % headers to the daily forecast. Preserve fixed weather-icon column width in portrait and landscape. All existing provider, cache and icon behaviour retained. Device validation pending.
+
+## Alpha 3 (0.3.0-1)
+Official UK NSWWS warnings via DataHub v1.1; requires separate free subscription and local API key. Poll feed in foreground each minute, fetch issued GeoJSON only when link changes, compare point against MultiPolygon including holes, show warning detail and validity. Never treat stale/unavailable feed as clear. No background notification service yet. Based on public v1.0 schema documentation and v1.1 endpoint descriptions; authenticated v1.1 response and device validation pending. Retains Alpha 2 settings and icons.

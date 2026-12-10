@@ -6,6 +6,7 @@ import "../components/Precipitation.js" as Precip
 Page {
     id: page
     property var weather
+    property var warnings
     allowedOrientations: Orientation.All
     readonly property var amountHours:weather.hourly.slice(0,24)
     readonly property var amountSummary:Precip.summary(amountHours)
@@ -13,10 +14,11 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
+            MenuItem {text:"UK weather warnings";onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})}
             MenuItem { text: "Settings"; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),{weather:weather}) }
             MenuItem { text: "Locations"; onClicked: pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather}) }
             MenuItem { text: "About Skies"; onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
-            MenuItem { text: "Refresh weather"; onClicked: weather.refresh() }
+            MenuItem { text: "Refresh weather"; onClicked: {weather.refresh();warnings.refresh()} }
         }
         Column {
             id: content
@@ -28,6 +30,12 @@ Page {
                 IconButton {icon.source:"image://theme/icon-m-back"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+weather.locations.length-1)%weather.locations.length)}
                 Button {width:parent.width-2*Theme.itemSizeMedium; text:"Locations ("+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
                 IconButton {icon.source:"image://theme/icon-m-forward"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+1)%weather.locations.length)}
+            }
+            BackgroundItem {
+                width:parent.width;height:Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium)
+                onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})
+                Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
+                Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":"Last known · ")+page.warnings.localWarnings[0].level+" warning · "+page.warnings.localWarnings.length+" for "+weather.locationName:page.warnings.stateText}
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:"Cached forecast — retrieved "+weather.lastUpdated}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }

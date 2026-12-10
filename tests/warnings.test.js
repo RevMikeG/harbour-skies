@@ -1,0 +1,14 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync("qml/providers/Warnings.js","utf8").replace(/^\.pragma library\s*/,""),c);
+const url="https://data.hub.api.metoffice.gov.uk/nswws/v1.1/objects/issued/12345678-1234-1234-1234-123456789abc/";
+assert.equal(c.issuedUrl('<feed><link href="'+url+'" rel="related"/></feed>'),url);
+assert.throws(()=>c.issuedUrl('<feed><link href="https://evil.test/" rel="related"/></feed>'));
+const g={type:"MultiPolygon",coordinates:[[[[-3,53],[-1,53],[-1,55],[-3,55],[-3,53]],[[-2.1,53.9],[-1.9,53.9],[-1.9,54.1],[-2.1,54.1],[-2.1,53.9]]]]};
+assert(c.contains(g,-2.5,54));assert(!c.contains(g,-2,54));assert(c.contains(g,-3,54));assert(!c.contains(g,0,54));
+const p={warningId:"test",warningLevel:"YELLOW",validFromDate:"2026-12-10T00:00Z",validToDate:"2026-12-11T00:00Z",weatherType:["RAIN"]};
+const list=c.parseCollection({type:"FeatureCollection",features:[{type:"Feature",properties:p,geometry:g}]});
+assert.equal(c.matching(list,-2.5,54,Date.parse("2026-12-10T12:00Z")).length,1);
+assert.equal(c.matching(list,-2.5,54,Date.parse("2026-12-11T12:00Z")).length,0);
+assert.equal(c.parseCollection({type:"FeatureCollection",features:[]}).length,0);
+assert.throws(()=>c.parseCollection({type:"FeatureCollection",features:[{properties:p}]}));
+console.log("Warnings fixtures passed");

@@ -4,7 +4,7 @@
 <p align="center">Your weather, wherever life takes you.</p>
 
 <p align="center">
-  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: alpha" src="https://img.shields.io/badge/status-alpha-orange"></a>
+  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: beta" src="https://img.shields.io/badge/status-beta-orange"></a>
   <img alt="Platform: Sailfish OS" src="https://img.shields.io/badge/platform-Sailfish%20OS-1676a5">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
@@ -16,9 +16,9 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
-  <img src="docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
-  <img src="docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
+  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
+  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
+  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
 </p>
 
 <p align="center"><em>Forecast overview · Seven-day forecast · Animated rainfall radar</em></p>

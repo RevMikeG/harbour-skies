@@ -28,9 +28,9 @@ Page {
             try {
                 if(xhr.status!==200) throw new Error("Search failed")
                 var d=JSON.parse(xhr.responseText), list=[]
-                if(postcode && d.result) list.push({name:d.result.postcode,detail:d.result.admin_district||"",latitude:d.result.latitude,longitude:d.result.longitude})
+                if(postcode && d.result) list.push({name:d.result.postcode,detail:d.result.admin_district||"",latitude:d.result.latitude,longitude:d.result.longitude,timezone:"Europe/London"})
                 else if(d.results) for(var i=0;i<d.results.length;i++) {
-                    var r=d.results[i]; list.push({name:r.name,detail:[r.admin1,r.country].filter(function(v){return !!v}).join(", "),latitude:r.latitude,longitude:r.longitude})
+                    var r=d.results[i]; list.push({name:r.name,detail:[r.admin1,r.country].filter(function(v){return !!v}).join(", "),latitude:r.latitude,longitude:r.longitude,timezone:r.timezone||"UTC"})
                 }
                 results=list; if(!list.length)message="No matching locations."
             } catch(e) {message="Unable to find location. Check your connection or postcode."}
@@ -82,7 +82,7 @@ Page {
                         Label {width:parent.width;text:modelData.name;truncationMode:TruncationMode.Fade}
                         Label {width:parent.width;text:modelData.detail;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;truncationMode:TruncationMode.Fade}
                     }
-                    onClicked:{weather.add(modelData.name,modelData.latitude,modelData.longitude);pageStack.pop()}
+                    onClicked:{weather.add(modelData.name,modelData.latitude,modelData.longitude,modelData.timezone);pageStack.pop()}
                 }
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Town search: Open-Meteo/GeoNames. UK postcode search: Postcodes.io. GPS coordinates are used only when you choose to locate."}

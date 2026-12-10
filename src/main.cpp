@@ -1,4 +1,6 @@
 #include <sailfishapp.h>
+#include <QQmlContext>
+#include "platform.h"
 #include <QGuiApplication>
 #include <QQuickView>
 #include <QQmlEngine>
@@ -61,7 +63,7 @@ protected:
         const bool tile = host == QStringLiteral("tilecache.rainviewer.com");
         const bool radar = tile || host == QStringLiteral("api.rainviewer.com");
         if (osm || radar) {
-            req.setRawHeader("User-Agent", "Skies/0.5.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
+            req.setRawHeader("User-Agent", "Skies/0.6.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
         }
         if (osm || tile) {
             const auto meta = cache()->metaData(req.url());
@@ -95,9 +97,11 @@ public:
 
 int main(int argc, char *argv[]) {
     std::unique_ptr<QGuiApplication> app(SailfishApp::application(argc, argv));
+    SkiesPlatform platform;
     SkiesNetworkFactory factory;
     std::unique_ptr<QQuickView> view(SailfishApp::createView());
     view->engine()->setNetworkAccessManagerFactory(&factory);
+    view->rootContext()->setContextProperty(QStringLiteral("skiesPlatform"), &platform);
     view->setSource(SailfishApp::pathTo("qml/harbour-skies.qml"));
     view->show();
     return app->exec();

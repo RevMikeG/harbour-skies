@@ -6,6 +6,25 @@ QtObject {
     id: service
     property var weather
     property string apiKey:""
+    property bool keyBusy:false
+    property bool keyStored:false
+    property string legacyKey:""
+    property string keyError:""
+    property Connections keyEvents:Connections {
+        target:skiesPlatform
+        onKeyStored:if(slot==="warnings"){
+            service.keyBusy=false
+            if(ok){service.keyStored=true;service.legacyKey="";service.keyError="";service.saveSettings()}
+            else service.keyError="Secure storage failed. Existing legacy key retained if present; new key is session-only."
+            if(service.configured)service.refresh()
+        }
+        onKeyRead:if(slot==="warnings"){
+            service.keyBusy=false
+            if(ok){service.apiKey=value;service.keyError=""}
+            else service.keyError="Unable to unlock warnings key. Re-enter it in Warning settings."
+            if(service.configured)service.refresh()
+        }
+    }
     property bool enabled:false
     property bool ready:false
     property bool notificationsEnabled:false
@@ -46,7 +65,7 @@ QtObject {
     readonly property string stateText:!configured?"Set up UK weather warnings":errorMessage!==""?"Warning check unavailable":!fresh?(loading?"Checking UK warnings…":"Warnings not recently checked"):localWarnings.length?localWarnings.length+" UK warning"+(localWarnings.length===1?"":"s")+" for this location":"No matching UK warnings"
     property Timer timeout:Timer {
         interval:20000
-        onTriggered:{service.cancel();service.errorMessage="Warning request timed out."}
+        onTriggered:{service.cancel();service.failed("Warning request timed out.")}
     }
     property Timer polling:Timer {
         interval:Qt.application.state===Qt.ApplicationActive?60000:300000;repeat:true
@@ -60,17 +79,25 @@ QtObject {
     }
     function init(){
         var s=weather.get("warningSettings")
-        if(s){apiKey=s.apiKey||"";enabled=s.enabled===true}
+        if(s){legacyKey=s.apiKey||"";apiKey=legacyKey;keyStored=s.keyStored===true;enabled=s.enabled===true}
         var n=weather.get("warningNotificationSettings")
         if(n){notificationsEnabled=n.enabled===true;allLocations=n.allLocations!==false;minimumLevel=["YELLOW","AMBER","RED"].indexOf(n.minimumLevel)>=0?n.minimumLevel:"YELLOW"}
         alertLedger=weather.get("warningAlertLedger")||({})
         ready=true
-        if(configured)refresh()
+        if(legacyKey){keyBusy=true;skiesPlatform.storeKey("warnings",legacyKey)}
+        else if(keyStored){keyBusy=true;skiesPlatform.readKey("warnings")}
+        else if(configured)refresh()
+    }
+    function saveSettings(){
+        if(!weather.put("warningSettings",{apiKey:legacyKey,keyStored:keyStored,enabled:enabled}))keyError="Unable to save warning settings."
     }
     function configure(key,on){
-        cancel();apiKey=key.trim();enabled=on;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
-        if(!weather.put("warningSettings",{apiKey:apiKey,enabled:enabled}))errorMessage="Unable to save warning settings."
-        if(configured)refresh()
+        if(keyBusy)return
+        cancel();var next=key.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""
+        apiKey=next;enabled=on;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
+        saveSettings()
+        if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("warnings",next)}
+        else if(configured)refresh()
     }
     function configureAlerts(on,all,min){
         notificationsEnabled=on;allLocations=all;minimumLevel=min
@@ -136,7 +163,7 @@ QtObject {
     function success(){now=Date.now();checkedAt=now;errorMessage="";loading=false;retryAfter=0;try{notifyFresh()}catch(e){alertError="Unable to publish notification."}}
     function refresh(){
         now=Date.now()
-        if(!configured||loading||now<retryAfter)return
+        if(!configured||keyBusy||loading||now<retryAfter)return
         loading=true
         fetch("https://data.hub.api.metoffice.gov.uk/nswws/v1.1/objects/feed",function(xml){
             var link=NSWWS.issuedUrl(xml)

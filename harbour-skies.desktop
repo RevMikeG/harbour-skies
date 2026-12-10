@@ -8,4 +8,4 @@ Name=Skies
 [X-Sailjail]
 OrganizationName=uk.mike-green
 ApplicationName=harbour-skies
-Permissions=Internet;Location
+Permissions=Internet;Location;Secrets

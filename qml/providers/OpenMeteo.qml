@@ -6,7 +6,7 @@ import "../components/Weather.js" as Weather
 
 QtObject {
     id: provider
-    property var locations: [{name:"Kildwick",latitude:53.91,longitude:-1.99}]
+    property var locations: [{name:"Kildwick",latitude:53.91,longitude:-1.99,timezone:"Europe/London"}]
     property int selected: 0
     readonly property var place: locations[selected] || locations[0]
     readonly property string locationName: place.name
@@ -14,6 +14,34 @@ QtObject {
     readonly property real longitude: place.longitude
     property string source: "openmeteo"
     property string apiKey: ""
+    property bool keyBusy:false
+    property bool keyStored:false
+    property string legacyKey:""
+    property string keyError:""
+    property bool ready:false
+    property real retryAfter:0
+    readonly property string locationZone: place && place.timezone ? place.timezone : "UTC"
+    property Connections keyEvents: Connections {
+        target:skiesPlatform
+        onKeyStored:if(slot==="forecast"){
+            provider.keyBusy=false
+            if(ok){
+                provider.keyStored=true;provider.legacyKey="";provider.keyError=""
+                provider.save()
+            }else provider.keyError="Secure storage failed. Existing legacy key retained if present; new key is session-only."
+            provider.refresh()
+        }
+        onKeyRead:if(slot==="forecast"){
+            provider.keyBusy=false
+            if(ok){provider.apiKey=value;provider.keyError=""}
+            else provider.keyError="Unable to unlock forecast key. Re-enter it in Settings."
+            provider.refresh()
+        }
+    }
+    property Connections foreground:Connections {
+        target:Qt.application
+        onStateChanged:if(provider.ready && Qt.application.state===Qt.ApplicationActive && provider.autoRefresh && Date.now()-provider.savedAt>=1800000)provider.refresh()
+    }
     property string temperatureUnit: "C"
     property string windUnit: "mph"
     property string distanceUnit: "mi"
@@ -37,7 +65,7 @@ QtObject {
     property Timer automatic: Timer {
         interval: 3600000
         repeat: true
-        running: provider.autoRefresh
+        running: provider.autoRefresh && Qt.application.state===Qt.ApplicationActive
         onTriggered: provider.refresh()
     }
     function db() {
@@ -53,11 +81,12 @@ QtObject {
     function put(key,val) {
         try { db().transaction(function(tx) {
             tx.executeSql("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY,v TEXT)")
+            tx.executeSql("PRAGMA secure_delete=ON")
             tx.executeSql("INSERT OR REPLACE INTO kv (k,v) VALUES (?,?)",[key,JSON.stringify(val)])
         }); return true } catch(e) { return false }
     }
     function save() {
-        if(!put("settings",{locations:locations,selected:selected,source:source,apiKey:apiKey,temperatureUnit:temperatureUnit,windUnit:windUnit,distanceUnit:distanceUnit,autoRefresh:autoRefresh}))
+        if(!put("settings",{locations:locations,selected:selected,source:source,apiKey:legacyKey,keyStored:keyStored,temperatureUnit:temperatureUnit,windUnit:windUnit,distanceUnit:distanceUnit,autoRefresh:autoRefresh}))
             errorMessage="Unable to save local settings."
     }
     function init() {
@@ -66,12 +95,16 @@ QtObject {
             if(s.locations && s.locations.length) locations=s.locations
             selected=Math.max(0,Math.min(locations.length-1,s.selected||0))
             source=s.source==="metoffice"?"metoffice":"openmeteo"
-            apiKey=s.apiKey||""
+            legacyKey=s.apiKey||"";apiKey=legacyKey;keyStored=s.keyStored===true
+            locations=locations.map(function(p){if(!p.timezone&&p.name==="Kildwick"&&Math.abs(p.latitude-53.91)<0.001&&Math.abs(p.longitude+1.99)<0.001)p.timezone="Europe/London";return p})
             temperatureUnit=s.temperatureUnit==="F"?"F":"C"
             windUnit=s.windUnit||"mph"; distanceUnit=s.distanceUnit||"mi"
             autoRefresh=s.autoRefresh!==false
         }
-        restore(); refresh()
+        ready=true;restore()
+        if(legacyKey){keyBusy=true;skiesPlatform.storeKey("forecast",legacyKey)}
+        else if(keyStored){keyBusy=true;skiesPlatform.readKey("forecast")}
+        else refresh()
     }
     function key() { return "forecast:"+source+":"+latitude.toFixed(4)+","+longitude.toFixed(4) }
     function cancel() {
@@ -89,7 +122,18 @@ QtObject {
     }
     function assign(data,stamp,fromCache) {
         current=data.current
-        hourly=data.hourly.filter(function(h){return !isFinite(h.epoch)||h.epoch>=Date.now()})
+        if(source==="metoffice"){
+            var c={};for(var k in current)c[k]=current[k]
+            var currentMs=Date.parse(c.time+":00Z")
+            if(isFinite(currentMs))c.displayTime=skiesPlatform.localIso(currentMs,locationZone)
+            current=c
+        }
+        hourly=data.hourly.filter(function(h){return !isFinite(h.epoch)||h.epoch>=Date.now()}).map(function(h){
+            if(source!=="metoffice")return h
+            var c={};for(var k in h)c[k]=h[k]
+            c.displayTime=skiesPlatform.localIso(h.epoch,locationZone)
+            return c
+        })
         // Keep the retrieved daily periods; stale forecasts are explicitly labelled.
         daily=data.daily.map(function(d){
             if(source!=="metoffice")return d
@@ -98,7 +142,7 @@ QtObject {
             var sun=Solar.solarTimes(d.date,latitude,longitude)
             copy.sunrise=sun.sunrise;copy.sunset=sun.sunset;copy.solarStatus=sun.solarStatus
             return copy
-        }); zone=data.zone||""
+        }); zone=source==="metoffice"?locationZone:(data.zone||"")
         savedAt=stamp
         lastUpdated=Qt.formatDateTime(new Date(stamp),"dd MMM hh:mm")
         cached=fromCache
@@ -107,19 +151,19 @@ QtObject {
         var stamp=Date.now()
         assign(data,stamp,false)
         put(key(),{data:data,savedAt:stamp})
-        loading=false
+        loading=false;retryAfter=0
     }
     function choose(index) {
         if(index<0 || index>=locations.length) return
         cancel(); selected=index; errorMessage=""; save(); restore(); refresh()
     }
-    function add(name,lat,lon) {
+    function add(name,lat,lon,timezone) {
         if(!isFinite(lat)||!isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180) return
         for(var i=0;i<locations.length;i++) {
             if(Math.abs(locations[i].latitude-lat)<0.0001 && Math.abs(locations[i].longitude-lon)<0.0001) {choose(i);return}
         }
         if(locations.length>=20) {errorMessage="Maximum 20 saved locations.";return}
-        locations=locations.concat([{name:name,latitude:lat,longitude:lon}]); choose(locations.length-1)
+        locations=locations.concat([{name:name,latitude:lat,longitude:lon,timezone:timezone||"UTC"}]); choose(locations.length-1)
     }
     function remove(index) {
         if(locations.length<=1 || index<0 || index>=locations.length) return
@@ -127,9 +171,16 @@ QtObject {
         cancel(); locations=list; selected=Math.max(0,Math.min(selected-(index<selected?1:0),list.length-1))
         choose(selected)
     }
-    function configure(newSource,newKey,temp,wind,dist,automaticRefresh) {
-        cancel(); source=newSource; apiKey=newKey.trim(); temperatureUnit=temp; windUnit=wind; distanceUnit=dist; autoRefresh=automaticRefresh
-        save(); restore(); refresh()
+    function configure(newSource,newKey,temp,wind,dist,automaticRefresh,timezone) {
+        if(keyBusy)return
+        cancel();retryAfter=0;source=newSource;temperatureUnit=temp;windUnit=wind;distanceUnit=dist;autoRefresh=automaticRefresh
+        var list=locations.slice(),old=list[selected]
+        list[selected]={name:old.name,latitude:old.latitude,longitude:old.longitude,timezone:skiesPlatform.validZone(timezone)?timezone:"UTC"}
+        locations=list
+        var next=newKey.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""
+        apiKey=next;save();restore()
+        if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("forecast",next)}
+        else refresh()
     }
     function temp(n) { return Weather.value(n===null||n===undefined?null:temperatureUnit==="F"?n*1.8+32:n,"°"+temperatureUnit) }
     function wind(n) { return Weather.value(n===null||n===undefined?null:windUnit==="km/h"?n*1.609344:windUnit==="m/s"?n/2.236936292:n," "+windUnit) }
@@ -140,19 +191,22 @@ QtObject {
         if(t) {
             var clock=Weather.clock(t)
             if(source!=="metoffice")return clock
-            return clock+" UTC"+(t.substring(0,10)!==day.date?" ("+t.substring(8,10)+"/"+t.substring(5,7)+")":"")
+            var ms=Date.parse(t+":00Z")
+            var local=skiesPlatform.localIso(ms,locationZone)
+            return Weather.clock(local)+(local.substring(0,10)!==day.date?" ("+local.substring(8,10)+"/"+local.substring(5,7)+")":"")
         }
         if(day.solarStatus==="polar-day")return "Sun stays above horizon"
         if(day.solarStatus==="polar-night")return "Sun stays below horizon"
         return "—"
     }
-    function fail(message) { loading=false; errorMessage=message; if(available) cached=true }
+    function fail(message) { loading=false; errorMessage=message; if(available) cached=true; retryAfter=Math.max(retryAfter,Date.now()+120000) }
     function fetch(url,auth,callback) {
         var xhr=new XMLHttpRequest(); request=xhr
         xhr.onreadystatechange=function() {
             if(xhr.readyState!==XMLHttpRequest.DONE || provider.request!==xhr) return
             timeout.stop(); request=null
             if(xhr.status!==200) {
+                if(xhr.status===429)retryAfter=Date.now()+900000
                 fail(xhr.status===401||xhr.status===403?"API key rejected. Check your Global Spot subscription.":xhr.status===429?"Weather API quota reached.":"Weather request failed ("+xhr.status+").")
                 return
             }
@@ -166,7 +220,7 @@ QtObject {
         } catch(e) { cancel(); fail("Unable to send weather request.") }
     }
     function refresh() {
-        if(loading) return
+        if(loading||keyBusy||Date.now()<retryAfter) return
         errorMessage=""
         if(available && Date.now()-savedAt>3600000) cached=true
         if(source==="metoffice" && !apiKey) {fail("Enter your Met Office Global Spot API key in Settings.");return}

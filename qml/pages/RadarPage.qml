@@ -81,13 +81,15 @@ Page {
     Component.onCompleted:{
         recenter()
         radarEnabled=weather.get("radarOptIn")===true
+        var layers=weather.get("radarLayers")
+        if(layers){showWarnings=layers.warnings!==false;showCoverage=layers.coverage!==false}
         if(radarEnabled)refresh()
     }
     Component.onDestruction:stopRequest()
     onStatusChanged:if(status!==PageStatus.Active)playing=false
     Timer {id:retryTimer;interval:150;onTriggered:page.retrying=false}
     Timer {id:timeout;interval:20000;onTriggered:{page.stopRequest();page.errorMessage="Radar request timed out."}}
-    Timer {interval:60000;repeat:true;running:page.status===PageStatus.Active&&page.radarEnabled;onTriggered:{page.now=Date.now();if(!page.playing&&page.now-page.lastFetch>300000)page.refresh()}}
+    Timer {interval:60000;repeat:true;running:page.status===PageStatus.Active&&page.radarEnabled&&Qt.application.state===Qt.ApplicationActive;onTriggered:{page.now=Date.now();if(!page.playing&&page.now-page.lastFetch>300000)page.refresh()}}
     Timer {
         interval:650;repeat:true;running:page.playing&&page.status===PageStatus.Active&&Qt.application.state===Qt.ApplicationActive
         onTriggered:{
@@ -210,7 +212,7 @@ Page {
         }
         Rectangle {
             anchors.bottom:parent.bottom;anchors.right:parent.right;color:"#efffffff";width:Math.min(parent.width,attribution.implicitWidth+Theme.paddingSmall);height:attribution.implicitHeight+4
-            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.radarEnabled?" · RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
+            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.radarEnabled?" · Weather data by RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
             MouseArea {anchors.fill:parent;onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
     }

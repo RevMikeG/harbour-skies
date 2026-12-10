@@ -1,5 +1,5 @@
 Name: harbour-skies
-Version: 0.5.0
+Version: 0.6.0
 Release: 1
 Summary: Native weather for Sailfish OS
 License: MIT
@@ -8,12 +8,15 @@ Source0: %{name}-%{version}.tar.bz2
 BuildRequires: pkgconfig(sailfishapp)
 BuildRequires: pkgconfig(Qt5Core)
 BuildRequires: pkgconfig(Qt5Network)
+BuildRequires: pkgconfig(sailfishsecrets)
 BuildRequires: pkgconfig(Qt5Qml)
 BuildRequires: pkgconfig(Qt5Quick)
 Requires: sailfishsilica-qt5
 Requires: qt5-qtdeclarative-import-localstorageplugin
 Requires: qml(QtPositioning)
 Requires: nemo-qml-plugin-notifications-qt5
+Requires: sailfishsecretsdaemon
+Requires: sailfishsecretsdaemon-secretsplugins-default
 
 %description
 Native weather forecasts for Sailfish OS using Met Office DataHub or Open-Meteo.

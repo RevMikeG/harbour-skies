@@ -40,6 +40,7 @@ Page {
             }
             Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Weather map";onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:"Cached forecast — retrieved "+weather.lastUpdated}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?"Accessing forecast key…":weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: weather.errorMessage!==""; text: weather.errorMessage; wrapMode: Text.WordWrap; color: Theme.secondaryColor }
             Column {
@@ -58,7 +59,7 @@ Page {
                     }
                     WeatherIcon { width: parent.width*0.36; height: width; code: weather.current.weather_code; night: weather.current.is_day===0 }
                 }
-                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Forecast estimate for "+Weather.clock(weather.current.time)+" "+weather.zone}
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Forecast estimate for "+Weather.clock(weather.current.displayTime||weather.current.time)+" "+weather.zone}
                 SectionHeader { text: "Hourly forecast · "+weather.zone }
                 SilicaFlickable {
                     width: parent.width
@@ -75,7 +76,7 @@ Page {
                             delegate: Column {
                                 width: Theme.itemSizeLarge*0.85
                                 spacing: Theme.paddingSmall
-                                Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.clock(modelData.time); font.pixelSize: Theme.fontSizeExtraSmall }
+                                Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.clock(modelData.displayTime||modelData.time); font.pixelSize: Theme.fontSizeExtraSmall }
                                 WeatherIcon { anchors.horizontalCenter: parent.horizontalCenter; width: Theme.itemSizeSmall; height: width; code: modelData.code; night: modelData.night }
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: weather.temp(modelData.temperature) }
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.value(modelData.rain,"%"); color: Theme.highlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
@@ -90,7 +91,7 @@ Page {
                 SectionHeader { text: "Next 24 hours · Precipitation" }
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours}
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+" total across "+page.amountSummary.count+" forecast hours"+(page.amountSummary.count<24?" (partial)":""):"Precipitation amount unavailable"}
-                SectionHeader { text: "Daily forecast" }
+                SectionHeader { text: weather.source==="metoffice"?"Daily forecast · UTC periods":"Daily forecast" }
                 Row {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2*x
@@ -131,10 +132,10 @@ Page {
                 DetailItem { label: "UV index"; value: Weather.value(weather.current.uv,"") }
                 DetailItem { label: "Sunrise"; value: weather.sunTime(weather.daily[0],"sunrise") }
                 DetailItem { label: "Sunset"; value: weather.sunTime(weather.daily[0],"sunset") }
-                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated for the selected location (UTC; approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated for the selected location (approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                 Label {
                     x: Theme.horizontalPageMargin; width: parent.width-2*x
-                    text: weather.sourceLabel+"\nForecast estimate · Retrieved: "+weather.lastUpdated
+                    text: (weather.source==="metoffice"?"Powered by Met Office data":weather.sourceLabel)+"\nForecast estimate · Retrieved: "+weather.lastUpdated
                     color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                 }
             }

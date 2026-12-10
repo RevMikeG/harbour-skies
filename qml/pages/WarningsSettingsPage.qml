@@ -3,7 +3,7 @@ import Sailfish.Silica 1.0
 Dialog {
     id:dialog
     property var warnings
-    canAccept:!enable.checked||key.text.trim().length>0
+    canAccept:!warnings.keyBusy&&(!enable.checked||key.text.trim().length>0)
     onAccepted:{warnings.configureAlerts(notify.checked,scope.currentIndex===0,["YELLOW","AMBER","RED"][severity.currentIndex]);warnings.configure(key.text,enable.checked)}
     SilicaFlickable {
         anchors.fill:parent;contentHeight:content.height+Theme.paddingLarge
@@ -12,7 +12,8 @@ Dialog {
             DialogHeader {title:"UK weather warnings";acceptText:"Save"}
             TextSwitch {id:enable;text:"Enable official warnings";checked:warnings.enabled;description:"Check every minute in the foreground."}
             TextField {id:key;width:parent.width;label:"NSWWS API key";placeholderText:"Paste warnings subscription key";text:warnings.apiKey;echoMode:TextInput.Password;inputMethodHints:Qt.ImhSensitiveData|Qt.ImhNoPredictiveText|Qt.ImhNoAutoUppercase}
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall;text:"Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored locally in private, unencrypted app storage. All UK warning boundaries are downloaded; your saved coordinates are compared on-device."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall;text:"Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored using Sailfish Secrets. All UK warning boundaries are downloaded; your saved coordinates are compared on-device."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?"Accessing Sailfish Secrets…":warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             SectionHeader {text:"Notifications"}
             TextSwitch {id:notify;text:"Weather warning notifications";checked:warnings.notificationsEnabled;description:"Alert for new or updated official warnings while Skies is running."}
             ComboBox {id:scope;label:"Locations";currentIndex:warnings.allLocations?0:1;enabled:notify.checked;menu:ContextMenu {MenuItem{text:"All saved locations"} MenuItem{text:"Selected location only"}}}

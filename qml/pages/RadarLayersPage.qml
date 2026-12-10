@@ -9,6 +9,7 @@ Dialog {
         radarPage.showWarnings=warn.checked
         radarPage.showCoverage=coverage.checked
         radarPage.weather.put("radarOptIn",radar.checked)
+        radarPage.weather.put("radarLayers",{warnings:warn.checked,coverage:coverage.checked})
         if(radar.checked)radarPage.refresh()
         else {radarPage.stopRequest();radarPage.errorMessage=""}
     }

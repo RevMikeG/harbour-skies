@@ -69,7 +69,7 @@ Canvas {
         var tickCount=Math.min(hours.length,maxTicks)
         for(var k=0;k<tickCount;k++){
             var idx=tickCount===1?0:Math.round(k*(hours.length-1)/(tickCount-1))
-            var x=xAt(idx),time=hours[idx].time||""
+            var x=xAt(idx),time=hours[idx].displayTime||hours[idx].time||""
             c.strokeStyle=axisColor;c.globalAlpha=0.15;c.beginPath();c.moveTo(x,top);c.lineTo(x,bottom);c.stroke();c.globalAlpha=1
             c.fillStyle=axisColor;c.textAlign="center"
             var tx=Math.max(left+labelSize*1.3,Math.min(right-labelSize*1.3,x))

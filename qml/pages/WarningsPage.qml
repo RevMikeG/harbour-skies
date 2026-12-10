@@ -20,6 +20,7 @@ Page {
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:warnings.notificationsEnabled?"Notifications: "+(warnings.allLocations?"all saved locations":"selected location")+" · "+warnings.minimumLevel+" and above":"Notifications off"}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;visible:warnings.alertError!=="";text:warnings.alertError}
             Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Warning settings";visible:warnings.configured;onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?"Accessing warnings key…":warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;running:warnings.loading;visible:running;size:BusyIndicatorSize.Medium}
             Repeater {
                 model:warnings.localWarnings
@@ -35,7 +36,7 @@ Page {
                     }
                 }
             }
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:"Official Met Office NSWWS warnings cover the UK only. Skies checks the selected point against warning boundaries. No match is not a guarantee of safe weather. Notifications require Skies to remain running; delivery during suspend is not guaranteed."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:"Powered by Met Office data. Official NSWWS warnings cover the UK only. Skies checks the selected point against warning boundaries. No match is not a guarantee of safe weather. Notifications require Skies to remain running; delivery during suspend is not guaranteed."}
             Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Official warning website";onClicked:Qt.openUrlExternally("https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings")}
         }
         VerticalScrollDecorator {}

@@ -25,7 +25,7 @@ Page {
                 model:warning.areas
                 delegate:Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;textFormat:Text.PlainText;text:(modelData.regionName||"")+(Array.isArray(modelData.subRegions)?": "+modelData.subRegions.join(", "):"");font.pixelSize:Theme.fontSizeSmall}
             }
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeExtraSmall;text:"Source: Met Office National Severe Weather Warnings Service · Crown copyright"}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeExtraSmall;text:"Powered by Met Office data · National Severe Weather Warnings Service · Crown copyright"}
             Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Official warning website";onClicked:Qt.openUrlExternally("https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings")}
         }
         VerticalScrollDecorator {}

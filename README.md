@@ -13,3 +13,6 @@ Met Office DataHub Global Spot hourly + daily via user-supplied API key. Open-Me
 
 ## Alpha 2 build 2 (0.2.0-2)
 Both chart axes now show numeric values, units, forecast times and dates; temperature graphs follow the selected temperature unit. Direct Met Office sunrise/sunset calculated locally for each forecast date using standard solar-position equations, shown in UTC with date rollover when applicable. Handles polar day/night. Existing settings, cache and launcher artwork retained. All 15 Alpha 2 build 1 device tests passed according to maintainer report; build 2 device testing pending.
+
+## Alpha 2 build 3 (0.2.0-3)
+Replace rain probability graphs with hourly precipitation amounts (mm); keep probability percentages in the forecast rows. Amounts include liquid-equivalent frozen precipitation. Met Office hourly totalPrecipAmount and Open-Meteo precipitation; daily precipitation_sum from Open-Meteo only. Met Office daily page shows total across available hourly periods, not a fabricated full-day total. No additional API calls. Refresh after upgrading to populate precipitation fields in existing caches. Device validation pending.

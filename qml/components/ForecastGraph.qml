@@ -27,10 +27,11 @@ Canvas {
         c.fillStyle=axisColor; c.textBaseline="middle"
         var vals=[], validCount=0
         for(var i=0;i<hours.length;i++){
-            var v=mode==="rain"?hours[i].rain:hours[i].temperature
+            var v=mode==="rain"?hours[i].rain:mode==="amount"?hours[i].precipitation:hours[i].temperature
             if(typeof v==="number"&&isFinite(v)){
                 if(mode==="temperature"&&temperatureUnit==="F")v=v*1.8+32
                 if(mode==="rain")v=Math.max(0,Math.min(100,v))
+                if(mode==="amount"&&v<0){vals.push(null);continue}
                 validCount++
             }else v=null
             vals.push(v)
@@ -39,7 +40,7 @@ Canvas {
             c.textAlign="center";c.fillText("No forecast data",width/2,height/2);return
         }
         var scale=Scale.graphScale(vals,mode),lo=scale.low,hi=scale.high
-        var suffix=mode==="rain"?"%":"°"+temperatureUnit
+        var suffix=mode==="rain"?"%":mode==="amount"?" mm":"°"+temperatureUnit
         var longest=Math.max(c.measureText(lo+suffix).width,c.measureText(hi+suffix).width)
         var left=longest+labelSize*0.6, right=width-labelSize*0.6
         var top=labelSize*0.65, bottom=height-labelSize*2.8
@@ -60,7 +61,7 @@ Canvas {
             c.strokeStyle=axisColor;c.globalAlpha=0.25;c.lineWidth=1
             c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke()
             c.globalAlpha=1;c.fillStyle=axisColor;c.textAlign="right"
-            c.fillText(Math.round(tick)+suffix,left-labelSize*0.3,y)
+            c.fillText((mode==="amount"?Number(tick.toFixed(1)):Math.round(tick))+suffix,left-labelSize*0.3,y)
         }
         c.strokeStyle=axisColor;c.lineWidth=1;c.beginPath();c.moveTo(left,top);c.lineTo(left,bottom);c.lineTo(right,bottom);c.stroke()
         // Label actual forecast hours, with day/month below each tick.
@@ -82,12 +83,12 @@ Canvas {
         for(var j=0;j<vals.length;j++){
             if(vals[j]===null){started=false;continue}
             var px=xAt(j),py=yAt(vals[j])
-            if(mode==="rain"){
+            if(mode==="rain"||mode==="amount"){
                 var bar=Math.max(2,Math.min(labelSize*0.65,plotWidth/Math.max(1,vals.length)*0.65))
                 c.fillStyle=rainColor;c.fillRect(px-bar/2,py,bar,bottom-py)
             }else if(!started){c.moveTo(px,py);started=true}else c.lineTo(px,py)
         }
-        if(mode!=="rain"){
+        if(mode==="temperature"){
             c.stroke()
             for(var n=0;n<vals.length;n++)if(vals[n]!==null){
                 c.beginPath();c.arc(xAt(n),yAt(vals[n]),Math.max(2,labelSize*0.105),0,2*Math.PI);c.fill()

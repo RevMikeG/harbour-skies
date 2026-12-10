@@ -2,10 +2,13 @@ import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components"
 import "../components/Weather.js" as Weather
+import "../components/Precipitation.js" as Precip
 Page {
     id: page
     property var weather
     allowedOrientations: Orientation.All
+    readonly property var amountHours:weather.hourly.slice(0,24)
+    readonly property var amountSummary:Precip.summary(amountHours)
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
@@ -66,6 +69,7 @@ Page {
                                 WeatherIcon { anchors.horizontalCenter: parent.horizontalCenter; width: Theme.itemSizeSmall; height: width; code: modelData.code; night: modelData.night }
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: weather.temp(modelData.temperature) }
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.value(modelData.rain,"%"); color: Theme.highlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
+                                Label {anchors.horizontalCenter:parent.horizontalCenter;text:Precip.format(modelData.precipitation);font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                             }
                         }
                     }
@@ -73,8 +77,9 @@ Page {
                 }
                 SectionHeader { text: "Next 24 hours · Temperature" }
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;hours:weather.hourly.slice(0,24)}
-                SectionHeader { text: "Next 24 hours · Rain probability" }
-                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"rain";hours:weather.hourly.slice(0,24)}
+                SectionHeader { text: "Next 24 hours · Precipitation" }
+                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours}
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+" total across "+page.amountSummary.count+" forecast hours"+(page.amountSummary.count<24?" (partial)":""):"Precipitation amount unavailable"}
                 SectionHeader { text: "Daily forecast" }
                 Repeater {
                     model: weather.daily

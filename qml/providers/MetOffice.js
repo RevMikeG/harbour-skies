@@ -28,7 +28,7 @@ function parse(hdata,ddata,now) {
         if (Math.abs(t-now)<distance) { best=h; distance=Math.abs(t-now) }
         if(t<now) continue
         hours.push({time:iso(t),epoch:t,temperature:h.screenTemperature,feelsLike:h.feelsLikeTemperature,
-            code:code(h.significantWeatherCode),rain:h.probOfPrecipitation,visibility:h.visibility,
+            code:code(h.significantWeatherCode),rain:h.probOfPrecipitation,precipitation:valid(h.totalPrecipAmount)&&h.totalPrecipAmount>=0?h.totalPrecipAmount:null,visibility:h.visibility,
             wind:scale(h.windSpeed10m,2.236936292),gusts:scale(h.windGustSpeed10m,2.236936292),night:night(h.significantWeatherCode)})
     }
     for(var j=0;j<ds.length;j++) {

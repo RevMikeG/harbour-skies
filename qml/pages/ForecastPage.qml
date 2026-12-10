@@ -14,6 +14,7 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
+            MenuItem {text:"Weather map";onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             MenuItem {text:"UK weather warnings";onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})}
             MenuItem { text: "Settings"; onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),{weather:weather}) }
             MenuItem { text: "Locations"; onClicked: pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather}) }
@@ -37,6 +38,7 @@ Page {
                 Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
                 Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":"Last known · ")+page.warnings.localWarnings[0].level+" warning · "+page.warnings.localWarnings.length+" for "+weather.locationName:page.warnings.stateText}
             }
+            Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Weather map";onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:"Cached forecast — retrieved "+weather.lastUpdated}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: weather.errorMessage!==""; text: weather.errorMessage; wrapMode: Text.WordWrap; color: Theme.secondaryColor }

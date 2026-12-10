@@ -1,0 +1,11 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync("qml/components/RadarMap.js","utf8").replace(/^\.pragma library\s*/,""),c);
+const p=c.project(-1.99,53.91),q=c.point(-1.99,53.91,p.x,p.y,6,512,1000,800);
+assert(Math.abs(q.x-500)<1e-8);assert(Math.abs(q.y-400)<1e-8);
+assert(c.tiles(.999,.5,3,512,900,800).some(t=>t.x===0));
+assert(c.tiles(.5,0,3,512,900,800).every(t=>t.y>=0));
+const now=Date.parse("2026-12-10T12:00Z"),f={time:now/1000-600,path:"/v2/radar/abc"};
+assert.equal(c.manifest({host:"https://tilecache.rainviewer.com",radar:{past:[f,f]}},now).length,1);
+assert.throws(()=>c.manifest({host:"https://evil.test",radar:{past:[f]}},now));
+assert.equal(c.radarUrl(f,7,1,2),"https://tilecache.rainviewer.com/v2/radar/abc/256/7/1/2/2/0_0.png");
+console.log("Radar map fixtures passed");

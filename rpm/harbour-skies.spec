@@ -1,5 +1,5 @@
 Name: harbour-skies
-Version: 0.3.0
+Version: 0.4.0
 Release: 1
 Summary: Native weather for Sailfish OS
 License: MIT
@@ -7,6 +7,7 @@ URL: https://github.com/RevMikeG/harbour-skies
 Source0: %{name}-%{version}.tar.bz2
 BuildRequires: pkgconfig(sailfishapp)
 BuildRequires: pkgconfig(Qt5Core)
+BuildRequires: pkgconfig(Qt5Network)
 BuildRequires: pkgconfig(Qt5Qml)
 BuildRequires: pkgconfig(Qt5Quick)
 Requires: sailfishsilica-qt5

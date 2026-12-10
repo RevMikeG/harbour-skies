@@ -160,7 +160,12 @@ QtObject {
     function add(name,lat,lon,timezone) {
         if(!isFinite(lat)||!isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180) return
         for(var i=0;i<locations.length;i++) {
-            if(Math.abs(locations[i].latitude-lat)<0.0001 && Math.abs(locations[i].longitude-lon)<0.0001) {choose(i);return}
+            if(Math.abs(locations[i].latitude-lat)<0.0001 && Math.abs(locations[i].longitude-lon)<0.0001) {
+                if(locations[i].name==="Current location"&&name!=="Current location"){
+                    var updated=locations.slice();updated[i]={name:name,latitude:locations[i].latitude,longitude:locations[i].longitude,timezone:timezone&&timezone!=="UTC"?timezone:locations[i].timezone||"UTC"};locations=updated
+                }
+                choose(i);return
+            }
         }
         if(locations.length>=20) {errorMessage="Maximum 20 saved locations.";return}
         locations=locations.concat([{name:name,latitude:lat,longitude:lon,timezone:timezone||"UTC"}]); choose(locations.length-1)

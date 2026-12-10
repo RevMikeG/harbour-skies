@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import QtPositioning 5.2
+import "../components/ForecastUI.js" as UI
 Page {
     id: page
     property var weather
@@ -8,13 +9,32 @@ Page {
     property var request: null
     property bool searching: false
     property string message: ""
+    property bool resolving:false
+    property var fix:null
     function stopSearch() {
         timer.stop(); var old=request; request=null
         if(old) old.abort()
         searching=false
     }
+    function finishFix(name,zone){var p=fix;fix=null;resolving=false;if(!p)return;weather.add(name||"Current location",p.latitude,p.longitude,zone||"UTC");pageStack.pop()}
+    function resolveFix(lat,lon){
+        fix={latitude:lat,longitude:lon}
+        if(!nameLocation.checked){finishFix("Current location","UTC");return}
+        resolving=true;message="Finding nearby place…"
+        var xhr=new XMLHttpRequest();request=xhr
+        xhr.onreadystatechange=function(){
+            if(xhr.readyState!==XMLHttpRequest.DONE||page.request!==xhr)return
+            reverseTimer.stop();request=null
+            try{if(xhr.status!==200)throw Error("Lookup unavailable");var d=JSON.parse(xhr.responseText);finishFix(UI.locality(d)||"Current location",d.countryCode==="GB"?"Europe/London":"UTC")}
+            catch(e){finishFix("Current location","UTC")}
+        }
+        try{xhr.open("GET","https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat.toFixed(4)+"&longitude="+lon.toFixed(4)+"&localityLanguage=en");reverseTimer.start();xhr.send()}
+        catch(e){reverseTimer.stop();request=null;finishFix("Current location","UTC")}
+    }
+    Timer {id:reverseTimer;interval:12000;onTriggered:{var old=page.request;page.request=null;if(old)old.abort();page.finishFix("Current location","UTC")}}
     Timer { id:timer; interval:15000; onTriggered:{page.stopSearch();page.message="Search timed out."} }
     function search() {
+        if(resolving||gps.active)return
         stopSearch(); results=[]; message=""
         var q=query.text.trim()
         if(q.length<2) {message="Enter a town or UK postcode.";return}
@@ -45,11 +65,11 @@ Page {
             if(!gps.active || !position.latitudeValid || !position.longitudeValid)return
             var c=position.coordinate
             gps.stop(); gpsTimer.stop()
-            weather.add("Current location",c.latitude,c.longitude); pageStack.pop()
+            page.resolveFix(c.latitude,c.longitude)
         }
     }
     Timer { id:gpsTimer; interval:45000; onTriggered:{gps.stop();page.message="No GPS fix. Check location permissions and try outside."} }
-    Component.onDestruction: {stopSearch();gps.stop()}
+    Component.onDestruction: {reverseTimer.stop();stopSearch();gps.stop()}
     SilicaFlickable {
         anchors.fill:parent
         contentHeight:content.height+Theme.paddingLarge
@@ -67,10 +87,11 @@ Page {
                     menu: ContextMenu {MenuItem{text:"Remove"; enabled:weather.locations.length>1; onClicked:weather.remove(index)}}
                 }
             }
-            Button {anchors.horizontalCenter:parent.horizontalCenter; text:gps.active?"Locating…":"Use GPS location"; enabled:!gps.active; onClicked:{message="";gps.start();gpsTimer.start()}}
+            TextSwitch {id:nameLocation;text:"Find nearby place name";checked:false;enabled:!gps.active&&!resolving;description:"Optional: send this GPS fix (rounded to four decimals) to BigDataCloud to identify the locality. No background lookups."}
+            Button {anchors.horizontalCenter:parent.horizontalCenter; text:resolving?"Finding place…":gps.active?"Locating…":"Use GPS location"; enabled:!gps.active&&!resolving&&!searching; onClicked:{message="";gps.start();gpsTimer.start()}}
             SectionHeader {text:"Add a location"}
             SearchField {id:query; width:parent.width; placeholderText:"Town, village or UK postcode"; EnterKey.onClicked:page.search()}
-            Button {anchors.horizontalCenter:parent.horizontalCenter; text:"Search"; enabled:!searching; onClicked:page.search()}
+            Button {anchors.horizontalCenter:parent.horizontalCenter; text:"Search"; enabled:!searching&&!resolving&&!gps.active; onClicked:page.search()}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter; running:searching; visible:running; size:BusyIndicatorSize.Medium}
             Label {x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:message!==""; text:message; wrapMode:Text.WordWrap; color:Theme.secondaryColor}
             Repeater {
@@ -85,7 +106,7 @@ Page {
                     onClicked:{weather.add(modelData.name,modelData.latitude,modelData.longitude,modelData.timezone);pageStack.pop()}
                 }
             }
-            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Town search: Open-Meteo/GeoNames. UK postcode search: Postcodes.io. GPS coordinates are used only when you choose to locate."}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Town search: Open-Meteo/GeoNames. UK postcode search: Postcodes.io. GPS coordinates are used only when you choose to locate. Optional place naming: BigDataCloud."}
         }
         VerticalScrollDecorator {}
     }

@@ -29,18 +29,20 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 
 - Current forecast conditions, feels-like temperature and up to seven days of forecasts.
 - Scrollable hourly forecasts with precipitation probability and expected precipitation in millimetres.
-- Temperature and precipitation graphs with labelled axes.
+- Temperature and precipitation graphs with labelled axes and tap-to-inspect forecast values.
 - Detailed daily forecasts, wind direction, wind speed, gusts, humidity, pressure, visibility and UV index where supplied.
 - Sunrise and sunset times, including locally calculated times for Met Office forecasts.
 - Configurable Celsius/Fahrenheit, wind speed and distance units.
-- Native Sailfish active cover with a quick refresh action.
+- Native Sailfish active cover with a quick refresh action, high/low temperatures and the next measurable precipitation when available.
+- Distinct weather symbols, wind compass and UV indicator (when UV data is available).
 
 ### Your favourite places
 
 - Find towns and villages by name, search UK postcodes or use your phone's location.
-- Save up to 20 locations and switch between them.
+- Save up to 20 locations and switch between them using buttons or a swipe across the forecast heading.
+- Optional GPS locality naming, with explicit consent before contacting BigDataCloud.
 - Automatically refresh forecasts and retain the last retrieved forecast for offline viewing, for up to 24 hours.
-- Forecast times follow the provider's time convention. Alpha 6 adds configurable local timezones for Met Office hourly and solar times, including daylight saving; daily Met Office periods remain in UTC.
+- Forecast times follow the provider's time convention. Configurable local timezones for Met Office hourly and solar times, including daylight saving; daily Met Office periods remain in UTC.
 
 ### Official UK weather warnings
 
@@ -62,7 +64,7 @@ Radar is an experimental, opt-in feature intended for personal and small-scale c
 
 ## Getting started
 
-**Skies is currently in alpha development.** The 0.5.0 build has been device-tested; 0.6.0 introduces security and timezone improvements that are awaiting validation. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
+**Skies is currently in alpha development.** Version 0.6.0-3 passed device testing and Harbour RPM validation; 0.7.0 adds interface refinements and is awaiting device testing. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
 
 Development targets Sailfish OS 5.x on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. There are currently no published RPM releases; developers can [build from source](docs/BUILDING.md).
 
@@ -95,7 +97,7 @@ Open **Weather map** and select **Layers**. Enable rainfall radar to view recent
 
 Skies has no advertising or analytics and does not require a Skies account. Forecast requests go directly to the selected provider. Place searches use Open-Meteo/GeoNames or Postcodes.io; map requests use OpenStreetMap and, if enabled, RainViewer. These services receive the search terms, coordinates or map tiles necessary to fulfil requests. Warning boundaries are downloaded and matched to saved locations on your device.
 
-Saved locations and cached forecasts are stored locally. Alpha 6 introduces Sailfish Secrets for API credentials and migration from the older private local database; this migration is still undergoing validation. Older database copies or backups may contain earlier keys.
+Optional GPS place naming sends the current device coordinates, rounded to four decimals, directly to BigDataCloud when enabled for a GPS fix; there is no background reverse geocoding. Saved locations and cached forecasts are stored locally. Sailfish Secrets stores API credentials and supports migration from the older private local database. Older database copies or backups may contain earlier keys.
 
 ## Support and development
 
@@ -108,6 +110,7 @@ For developers, see the [build instructions](docs/BUILDING.md), [changelog](CHAN
 - **Powered by Met Office data** — [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/) for official forecasts and UK severe weather warnings, subject to its subscription terms.
 - [Open-Meteo](https://open-meteo.com/) — model-based forecasts and location search; data subject to applicable provider licences and [terms](https://open-meteo.com/en/terms).
 - [GeoNames](https://www.geonames.org/) and [Postcodes.io](https://postcodes.io/) — location and UK postcode search.
+- [BigDataCloud](https://www.bigdatacloud.com/geocoding-apis/free-reverse-geocode-to-city-api) — optional current-device locality lookup, subject to its fair use policy.
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Weather data by [RainViewer](https://www.rainviewer.com/) — optional observed radar, subject to its [API terms](https://www.rainviewer.com/api.html).
 

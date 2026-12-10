@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "GraphScale.js" as Scale
+import "ForecastUI.js" as UI
 Canvas {
     id: graph
     property var hours:[]
@@ -11,7 +12,10 @@ Canvas {
     property color rainColor: "#70bfff"
     property color axisColor: Theme.secondaryColor
     property real labelSize: Theme.fontSizeExtraSmall
-    onHoursChanged:requestPaint()
+    property int selectedIndex:-1
+    property var hitPositions:[]
+    onSelectedIndexChanged:requestPaint()
+    onHoursChanged:{selectedIndex=-1;hitPositions=[];requestPaint()}
     onModeChanged:requestPaint()
     onTemperatureUnitChanged:requestPaint()
     onZoneChanged:requestPaint()
@@ -43,7 +47,7 @@ Canvas {
         var suffix=mode==="rain"?"%":mode==="amount"?" mm":"°"+temperatureUnit
         var longest=Math.max(c.measureText(lo+suffix).width,c.measureText(hi+suffix).width)
         var left=longest+labelSize*0.6, right=width-labelSize*0.6
-        var top=labelSize*0.65, bottom=height-labelSize*2.8
+        var top=labelSize*2.0, bottom=height-labelSize*2.8
         if(right-left<20||bottom-top<20)return
         var plotWidth=right-left, plotHeight=bottom-top
         var first=hours[0].epoch,last=hours[hours.length-1].epoch
@@ -55,6 +59,14 @@ Canvas {
             return left+plotWidth*Math.max(0,Math.min(1,ratio))
         }
         function yAt(n){return top+(hi-n)/(hi-lo)*plotHeight}
+        var points=[]
+        for(var q=0;q<vals.length;q++)points.push(vals[q]===null?null:xAt(q))
+        hitPositions=points
+        c.fillStyle=axisColor;c.textAlign="center"
+        if(selectedIndex>=0 && selectedIndex<vals.length && vals[selectedIndex]!==null){
+            var selectedTime=hours[selectedIndex].displayTime||hours[selectedIndex].time||""
+            c.fillText(selectedTime.substring(8,10)+"/"+selectedTime.substring(5,7)+" "+selectedTime.substring(11,16)+" · "+vals[selectedIndex].toFixed(1)+suffix,width/2,labelSize*0.75)
+        }else c.fillText("Tap a point for details",width/2,labelSize*0.75)
         // Horizontal grid lines and value axis.
         for(var tick=lo;tick<=hi+0.00001;tick+=scale.step){
             var y=yAt(tick)
@@ -94,6 +106,15 @@ Canvas {
                 c.beginPath();c.arc(xAt(n),yAt(vals[n]),Math.max(2,labelSize*0.105),0,2*Math.PI);c.fill()
             }
         }
+        if(selectedIndex>=0&&selectedIndex<vals.length&&vals[selectedIndex]!==null){
+            var sx=xAt(selectedIndex),sy=yAt(vals[selectedIndex])
+            c.strokeStyle=axisColor;c.lineWidth=1;c.beginPath();c.moveTo(sx,top);c.lineTo(sx,bottom);c.stroke()
+            c.fillStyle=lineColor;c.beginPath();c.arc(sx,sy,Math.max(4,labelSize*0.25),0,2*Math.PI);c.fill()
+        }
         c.restore()
+    }
+    MouseArea {
+        anchors.fill:parent
+        onClicked:graph.selectedIndex=UI.nearest(graph.hitPositions,mouse.x)
     }
 }

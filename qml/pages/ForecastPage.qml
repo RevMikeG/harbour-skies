@@ -25,13 +25,28 @@ Page {
             id: content
             width: parent.width
             spacing: Theme.paddingMedium
-            PageHeader { title: weather.locationName; description: weather.sourceLabel }
+            Item {
+                width:parent.width;height:placeHeader.height
+                PageHeader {id:placeHeader;width:parent.width;title:weather.locationName;description:weather.sourceLabel}
+                MouseArea {
+                    anchors.fill:parent;anchors.leftMargin:Theme.paddingLarge;anchors.rightMargin:Theme.paddingLarge
+                    enabled:weather.locations.length>1
+                    property real startX:0;property real startY:0
+                    onPressed:{startX=mouse.x;startY=mouse.y}
+                    onReleased:{
+                        var dx=mouse.x-startX,dy=mouse.y-startY
+                        if(Math.abs(dx)>Theme.itemSizeSmall && Math.abs(dx)>Math.abs(dy)*1.5)
+                            weather.choose((weather.selected+(dx<0?1:-1)+weather.locations.length)%weather.locations.length)
+                    }
+                }
+            }
             Row {
                 x:Theme.horizontalPageMargin; width:parent.width-2*x
                 IconButton {icon.source:"image://theme/icon-m-back"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+weather.locations.length-1)%weather.locations.length)}
                 Button {width:parent.width-2*Theme.itemSizeMedium; text:"Locations ("+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
                 IconButton {icon.source:"image://theme/icon-m-forward"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+1)%weather.locations.length)}
             }
+            Label {width:parent.width;visible:weather.locations.length>1;text:"Swipe the place heading to switch locations";horizontalAlignment:Text.AlignHCenter;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
             BackgroundItem {
                 width:parent.width;height:Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium)
                 onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})
@@ -124,12 +139,12 @@ Page {
                     }
                 }
                 SectionHeader { text: "Weather details" }
-                DetailItem { label: "Wind"; value: Weather.direction(weather.current.wind_direction_10m)+" "+weather.wind(weather.current.wind_speed_10m) }
+                WindCompass {x:Theme.horizontalPageMargin;width:parent.width-2*x;bearing:weather.current.wind_direction_10m;speed:weather.wind(weather.current.wind_speed_10m)}
                 DetailItem { label: "Wind gusts"; value: weather.wind(weather.current.wind_gusts_10m) }
                 DetailItem { label: "Humidity"; value: Weather.value(weather.current.relative_humidity_2m,"%") }
                 DetailItem { label: "Pressure"; value: Weather.value(weather.current.pressure_msl," hPa") }
                 DetailItem { label: "Visibility"; value: weather.distance(weather.current.visibility) }
-                DetailItem { label: "UV index"; value: Weather.value(weather.current.uv,"") }
+                UvIndicator {x:Theme.horizontalPageMargin;width:parent.width-2*x;uv:weather.current.uv}
                 DetailItem { label: "Sunrise"; value: weather.sunTime(weather.daily[0],"sunrise") }
                 DetailItem { label: "Sunset"; value: weather.sunTime(weather.daily[0],"sunset") }
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated for the selected location (approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}

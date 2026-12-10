@@ -44,3 +44,6 @@ Explicitly declare both sailfishapp and sailfishsecrets in PKGCONFIG so the gene
 
 ## Alpha 6 build 3 (0.6.0-3)
 Harbour packaging correction: install the unmodified MIT LICENSE under /usr/share/harbour-skies/LICENSE instead of the RPM default /usr/share/licenses/harbour-skies-0.6.0/. The package retains its MIT metadata and licence text. Build 2 compiled successfully and the validator found all required launcher icons. Full validator rerun pending.
+
+## Alpha 7 (0.7.0-1)
+Alpha 6 build 3 passed device testing and Harbour validation, as reported by the maintainer. Refined Canvas weather symbols (drizzle/rain intensity, showers, sleet, hail, snow, thunder, day/night variants), wind-from compass, UV scale with unavailable state, tap-to-inspect temperature/precipitation graphs, heading-only swipe navigation, cover high/low and next measurable precipitation, and optional live GPS locality lookup through BigDataCloud with explicit opt-in. UK named GPS fixes use Europe/London; other fixes default to UTC unless configured. Existing Secrets, warning and radar features retained. Radar performance refinements deferred. Compile/device validation pending. BigDataCloud fair use: https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api .

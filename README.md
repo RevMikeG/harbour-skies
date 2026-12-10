@@ -1,36 +1,120 @@
-# Skies
+<h1 align="center">Skies</h1>
 
-Native weather for Sailfish OS. Initial development alpha using Met Office UKMO Seamless model forecasts via Open-Meteo. Independent, not affiliated with the Met Office or BBC. Forecast coordinates are sent to Open-Meteo. No API key is required for non-commercial use.
+<p align="center"><strong>A native weather app for Sailfish OS.</strong></p>
+<p align="center">Your weather, wherever life takes you.</p>
 
-## Build
-GitHub Actions builds aarch64 RPMs with the Sailfish platform SDK. The initial location is Kildwick. The forecast is model-derived, not a live observation or the official processed Met Office forecast.
+<p align="center">
+  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: alpha" src="https://img.shields.io/badge/status-alpha-orange"></a>
+  <img alt="Platform: Sailfish OS" src="https://img.shields.io/badge/platform-Sailfish%20OS-1676a5">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+</p>
 
-Launcher artwork: original simple sun/cloud motif, transparent canvas, two diagonally opposite rounded corners. Generated at 86, 108, 128 and 172 pixels. Run `bash scripts/render-icons.sh` before building locally (requires librsvg2-bin or equivalent rsvg-convert).
-Device testing and Harbour validation pending. Forecast data attribution: Met Office via Open-Meteo, CC BY-SA 4.0. See in-app About.
+Skies brings detailed weather forecasts, official UK severe weather warnings and interactive weather maps together in one application, designed specifically for Sailfish OS. Its native Silica interface follows your phone's ambience, with no advertising, analytics or Skies account required.
 
-## Alpha 2 (0.2.0-1)
-Met Office DataHub Global Spot hourly + daily via user-supplied API key. Open-Meteo remains default until configured. Settings and cached forecasts in app-local SQLite (not encrypted); do not distribute database or paste keys in issues. Direct provider times shown in UTC; missing daily sunrise/sunset are unavailable. Daily range depends on provider. GPS opt-in and saved places. Hourly refresh while running (2 calls per Met Office refresh). Build locally on fediverse; GitHub Actions is manual only. All four existing launcher icon sizes retained. Device testing and licence review pending.
+Choose official Met Office forecasts or use Open-Meteo without an API key. Keep track of the places that matter to you, see how the weather is expected to change throughout the day, and explore observed rainfall radar.
 
-## Alpha 2 build 2 (0.2.0-2)
-Both chart axes now show numeric values, units, forecast times and dates; temperature graphs follow the selected temperature unit. Direct Met Office sunrise/sunset calculated locally for each forecast date using standard solar-position equations, shown in UTC with date rollover when applicable. Handles polar day/night. Existing settings, cache and launcher artwork retained. All 15 Alpha 2 build 1 device tests passed according to maintainer report; build 2 device testing pending.
+## Screenshots
 
-## Alpha 2 build 3 (0.2.0-3)
-Replace rain probability graphs with hourly precipitation amounts (mm); keep probability percentages in the forecast rows. Amounts include liquid-equivalent frozen precipitation. Met Office hourly totalPrecipAmount and Open-Meteo precipitation; daily precipitation_sum from Open-Meteo only. Met Office daily page shows total across available hourly periods, not a fabricated full-day total. No additional API calls. Refresh after upgrading to populate precipitation fields in existing caches. Device validation pending.
+<p align="center">
+  <img src="docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
+  <img src="docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
+  <img src="docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
+</p>
 
-## Alpha 2 build 4 (0.2.0-4)
-Add aligned Min, Max and Precip. % headers to the daily forecast. Preserve fixed weather-icon column width in portrait and landscape. All existing provider, cache and icon behaviour retained. Device validation pending.
+<p align="center"><em>Forecast overview · Seven-day forecast · Animated rainfall radar</em></p>
 
-## Alpha 3 (0.3.0-1)
-Official UK NSWWS warnings via DataHub v1.1; requires separate free subscription and local API key. Poll feed in foreground each minute, fetch issued GeoJSON only when link changes, compare point against MultiPolygon including holes, show warning detail and validity. Never treat stale/unavailable feed as clear. No background notification service yet. Based on public v1.0 schema documentation and v1.1 endpoint descriptions; authenticated v1.1 response and device validation pending. Retains Alpha 2 settings and icons.
+## Features
 
-## Alpha 4 (0.4.0-1)
-Native QML weather map with OpenStreetMap base tiles, saved place markers, pan/pinch and zoom buttons, optional RainViewer observed radar (up to 2 hours, max zoom 7), timeline playback, coverage mask, reflectivity legend, and NSWWS polygon outlines. No nowcast or satellite imagery: RainViewer discontinued these on the free service in 2026. RainViewer opt-in for personal/small community testing; confirm permission before wider release. Qt Network disk cache and identifiable user agent; 85 radar requests/minute process limit. No additional Met Office calls. Met Office Map Images are model forecasts, not observed radar; possible separate future layer. Compilation and device testing pending. Sources: https://www.rainviewer.com/api/weather-maps-api.html ; https://www.rainviewer.com/api/transition-faq.html ; https://operations.osmfoundation.org/policies/tiles/ . Alpha 3 passed all 11 maintainer device tests.
+### Weather at a glance
 
-## Alpha 4 build 2 (0.4.0-2)
-Rename Canvas zoom property to mapZoom to avoid redeclaring inherited Item.z; guard warning data initialization and remove reliance on Slider.pressed. Device retest required.
+- Current forecast conditions, feels-like temperature and up to seven days of forecasts.
+- Scrollable hourly forecasts with precipitation probability and expected precipitation in millimetres.
+- Temperature and precipitation graphs with labelled axes.
+- Detailed daily forecasts, wind direction, wind speed, gusts, humidity, pressure, visibility and UV index where supplied.
+- Sunrise and sunset times, including locally calculated times for Met Office forecasts.
+- Configurable Celsius/Fahrenheit, wind speed and distance units.
+- Native Sailfish active cover with a quick refresh action.
 
-## Alpha 5 (0.5.0-1)
-Native opt-in warning notifications via Harbour-approved Nemo.Notifications 1.0. All saved places or selected place; minimum severity; grouped new/updated warnings; locally persisted deduplication until expiry. Test notification explicitly not a warning. Foreground polling 60 s; minimised best effort 300 s when enabled; no daemon, no wakeup guarantee and no alerts when closed. Retry backoff 2 min on failures / 15 min on HTTP 429. No additional Global Spot quota. Alpha 4 build 2 reported working by maintainer. New notification integration requires device validation.
+### Your favourite places
 
-## Alpha 6 (0.6.0-1)
-Sailfish Secrets owner-only device-lock storage for both provider keys; legacy settings retained until successful secure store, no new plaintext key persistence. Existing SQLite history/backups may retain old keys; rotation recommended if needed. Met Office hourly and solar display uses per-place IANA zones through Qt's DST rules; daily products remain UTC periods. Search and UK postcode results retain timezone; GPS/older unknown places default UTC and can be edited in Settings. Foreground forecast polling and resume refresh, request error backoff, persistent radar layer options, updated attribution, release checklist. No closed-app daemon; public radar permission and Harbour RPM validation outstanding. Alpha 5 passed all 14 maintainer tests; Alpha 6 build/device testing pending.
+- Find towns and villages by name, search UK postcodes or use your phone's location.
+- Save up to 20 locations and switch between them.
+- Automatically refresh forecasts and retain the last retrieved forecast for offline viewing, for up to 24 hours.
+- Forecast times follow the provider's time convention. Alpha 6 adds configurable local timezones for Met Office hourly and solar times, including daylight saving; daily Met Office periods remain in UTC.
+
+### Official UK weather warnings
+
+- Official yellow, amber and red warnings from the Met Office National Severe Weather Warnings Service.
+- Location-specific alerts based on the official geographical warning boundaries.
+- Warning details, validity periods, expected impacts and official advice.
+- Optional native notifications for the selected location or all saved places, with configurable severity and duplicate suppression.
+
+Notifications require Skies to remain running. Checks continue on a best-effort basis while the app is minimised, but delivery while suspended or closed is not guaranteed. Always consult [official Met Office warnings](https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings) for safety-critical decisions.
+
+### Explore the weather
+
+- Interactive OpenStreetMap weather map with panning, zooming and saved location markers.
+- Optional historical rainfall radar from RainViewer, with a timeline, playback and coverage mask.
+- Up to two hours of observed radar history, subject to service availability.
+- Overlay official UK severe weather warning boundaries.
+
+Radar is an experimental, opt-in feature intended for personal and small-scale community testing. It shows observations, not predicted rainfall. Wider distribution permission remains under review.
+
+## Getting started
+
+**Skies is currently in alpha development.** The 0.5.0 build has been device-tested; 0.6.0 introduces security and timezone improvements that are awaiting validation. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
+
+Development targets Sailfish OS 5.x on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. There are currently no published RPM releases; developers can [build from source](docs/BUILDING.md).
+
+Once an RPM is available, download it to your Sailfish device and open it from the file manager to install. You may need to allow installation of third-party applications in your device settings.
+
+### Choose your weather provider
+
+| | Open-Meteo | Met Office DataHub |
+|---|---|---|
+| API key | Not required for non-commercial use | Your own Global Spot key |
+| Forecasts | Model-based weather forecasts | Official Met Office spot forecasts |
+| Hourly and daily forecasts | Yes | Yes |
+| UK weather warnings | Separate NSWWS subscription | Separate NSWWS subscription |
+
+**Open-Meteo:** works by default without registration.
+
+**Met Office:** create an account at [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/), subscribe to the Global Spot Free Plan and obtain your API key. In Skies, open **Settings**, select **Met Office DataHub**, enter your key and save. Each refresh uses two Global Spot requests.
+
+### Enable UK weather warnings
+
+Subscribe separately to the [National Severe Weather Warnings Service](https://datahub.metoffice.gov.uk/pricing/warnings) free plan. In Skies, open **UK weather warnings → Warning settings**, enable warnings, enter your NSWWS API key and save. Enable notifications there if desired.
+
+Warnings work with either forecast provider. Keep both API keys private and never include them in a bug report.
+
+### Enable the weather map and radar
+
+Open **Weather map** and select **Layers**. Enable rainfall radar to view recent observed precipitation, and use the timeline or **Play** to animate the available frames. The map itself works without a Met Office subscription.
+
+## Privacy
+
+Skies has no advertising or analytics and does not require a Skies account. Forecast requests go directly to the selected provider. Place searches use Open-Meteo/GeoNames or Postcodes.io; map requests use OpenStreetMap and, if enabled, RainViewer. These services receive the search terms, coordinates or map tiles necessary to fulfil requests. Warning boundaries are downloaded and matched to saved locations on your device.
+
+Saved locations and cached forecasts are stored locally. Alpha 6 introduces Sailfish Secrets for API credentials and migration from the older private local database; this migration is still undergoing validation. Older database copies or backups may contain earlier keys.
+
+## Support and development
+
+Found a bug or have a suggestion? Please [open an issue](https://github.com/RevMikeG/harbour-skies/issues) with your Sailfish OS version, device model and Skies version. Do not include API keys or personal location information in logs or screenshots.
+
+For developers, see the [build instructions](docs/BUILDING.md), [changelog](CHANGELOG.md) and [release checklist](docs/RELEASE-CHECKLIST.md).
+
+## Data sources and acknowledgements
+
+- **Powered by Met Office data** — [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/) for official forecasts and UK severe weather warnings, subject to its subscription terms.
+- [Open-Meteo](https://open-meteo.com/) — model-based forecasts and location search; data subject to applicable provider licences and [terms](https://open-meteo.com/en/terms).
+- [GeoNames](https://www.geonames.org/) and [Postcodes.io](https://postcodes.io/) — location and UK postcode search.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- Weather data by [RainViewer](https://www.rainviewer.com/) — optional observed radar, subject to its [API terms](https://www.rainviewer.com/api.html).
+
+Skies is an independent application and is not affiliated with the Met Office, BBC, Jolla or the data providers. Forecasts are estimates, not guarantees of actual conditions.
+
+## Licence
+
+Skies is developed by **Mike Green** and distributed under the [MIT licence](LICENSE). Third-party weather and map data remain subject to their own licences and terms.
+
+<p align="center"><strong>Made for Sailfish OS.</strong></p>

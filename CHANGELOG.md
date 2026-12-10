@@ -1,0 +1,40 @@
+# Skies development history
+
+The entries below preserve the original development notes and test status at the time each build was prepared. Later device testing confirmed Alpha 2, 3, 4 build 2 and Alpha 5 functionality; Alpha 6 remains pending validation.
+
+## Alpha 1 (0.1.0-1)
+
+Native weather for Sailfish OS. Initial development alpha using Met Office UKMO Seamless model forecasts via Open-Meteo. Independent, not affiliated with the Met Office or BBC. Forecast coordinates are sent to Open-Meteo. No API key is required for non-commercial use.
+
+## Build
+GitHub Actions builds aarch64 RPMs with the Sailfish platform SDK. The initial location is Kildwick. The forecast is model-derived, not a live observation or the official processed Met Office forecast.
+
+Launcher artwork: original simple sun/cloud motif, transparent canvas, two diagonally opposite rounded corners. Generated at 86, 108, 128 and 172 pixels. Run `bash scripts/render-icons.sh` before building locally (requires librsvg2-bin or equivalent rsvg-convert).
+Device testing and Harbour validation pending. Forecast data attribution: Met Office via Open-Meteo, CC BY-SA 4.0. See in-app About.
+
+## Alpha 2 (0.2.0-1)
+Met Office DataHub Global Spot hourly + daily via user-supplied API key. Open-Meteo remains default until configured. Settings and cached forecasts in app-local SQLite (not encrypted); do not distribute database or paste keys in issues. Direct provider times shown in UTC; missing daily sunrise/sunset are unavailable. Daily range depends on provider. GPS opt-in and saved places. Hourly refresh while running (2 calls per Met Office refresh). Build locally on fediverse; GitHub Actions is manual only. All four existing launcher icon sizes retained. Device testing and licence review pending.
+
+## Alpha 2 build 2 (0.2.0-2)
+Both chart axes now show numeric values, units, forecast times and dates; temperature graphs follow the selected temperature unit. Direct Met Office sunrise/sunset calculated locally for each forecast date using standard solar-position equations, shown in UTC with date rollover when applicable. Handles polar day/night. Existing settings, cache and launcher artwork retained. All 15 Alpha 2 build 1 device tests passed according to maintainer report; build 2 device testing pending.
+
+## Alpha 2 build 3 (0.2.0-3)
+Replace rain probability graphs with hourly precipitation amounts (mm); keep probability percentages in the forecast rows. Amounts include liquid-equivalent frozen precipitation. Met Office hourly totalPrecipAmount and Open-Meteo precipitation; daily precipitation_sum from Open-Meteo only. Met Office daily page shows total across available hourly periods, not a fabricated full-day total. No additional API calls. Refresh after upgrading to populate precipitation fields in existing caches. Device validation pending.
+
+## Alpha 2 build 4 (0.2.0-4)
+Add aligned Min, Max and Precip. % headers to the daily forecast. Preserve fixed weather-icon column width in portrait and landscape. All existing provider, cache and icon behaviour retained. Device validation pending.
+
+## Alpha 3 (0.3.0-1)
+Official UK NSWWS warnings via DataHub v1.1; requires separate free subscription and local API key. Poll feed in foreground each minute, fetch issued GeoJSON only when link changes, compare point against MultiPolygon including holes, show warning detail and validity. Never treat stale/unavailable feed as clear. No background notification service yet. Based on public v1.0 schema documentation and v1.1 endpoint descriptions; authenticated v1.1 response and device validation pending. Retains Alpha 2 settings and icons.
+
+## Alpha 4 (0.4.0-1)
+Native QML weather map with OpenStreetMap base tiles, saved place markers, pan/pinch and zoom buttons, optional RainViewer observed radar (up to 2 hours, max zoom 7), timeline playback, coverage mask, reflectivity legend, and NSWWS polygon outlines. No nowcast or satellite imagery: RainViewer discontinued these on the free service in 2026. RainViewer opt-in for personal/small community testing; confirm permission before wider release. Qt Network disk cache and identifiable user agent; 85 radar requests/minute process limit. No additional Met Office calls. Met Office Map Images are model forecasts, not observed radar; possible separate future layer. Compilation and device testing pending. Sources: https://www.rainviewer.com/api/weather-maps-api.html ; https://www.rainviewer.com/api/transition-faq.html ; https://operations.osmfoundation.org/policies/tiles/ . Alpha 3 passed all 11 maintainer device tests.
+
+## Alpha 4 build 2 (0.4.0-2)
+Rename Canvas zoom property to mapZoom to avoid redeclaring inherited Item.z; guard warning data initialization and remove reliance on Slider.pressed. Device retest required.
+
+## Alpha 5 (0.5.0-1)
+Native opt-in warning notifications via Harbour-approved Nemo.Notifications 1.0. All saved places or selected place; minimum severity; grouped new/updated warnings; locally persisted deduplication until expiry. Test notification explicitly not a warning. Foreground polling 60 s; minimised best effort 300 s when enabled; no daemon, no wakeup guarantee and no alerts when closed. Retry backoff 2 min on failures / 15 min on HTTP 429. No additional Global Spot quota. Alpha 4 build 2 reported working by maintainer. New notification integration requires device validation.
+
+## Alpha 6 (0.6.0-1)
+Sailfish Secrets owner-only device-lock storage for both provider keys; legacy settings retained until successful secure store, no new plaintext key persistence. Existing SQLite history/backups may retain old keys; rotation recommended if needed. Met Office hourly and solar display uses per-place IANA zones through Qt's DST rules; daily products remain UTC periods. Search and UK postcode results retain timezone; GPS/older unknown places default UTC and can be edited in Settings. Foreground forecast polling and resume refresh, request error backoff, persistent radar layer options, updated attribution, release checklist. No closed-app daemon; public radar permission and Harbour RPM validation outstanding. Alpha 5 passed all 14 maintainer tests; Alpha 6 build/device testing pending.

@@ -24,6 +24,20 @@ jobs:
           mkdir -p diagnostics RPMS
           chmod a+w RPMS
           df -h | tee diagnostics/disk-before.txt
+      - name: Free disk space on hosted runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          df -h
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache
+          docker image prune -af
+          sudo apt-get clean
+          df -h | tee diagnostics/disk-after-cleanup.txt
+          available=$(df -B1 --output=avail / | tail -1)
+          if [ "$available" -lt 26843545600 ]; then
+            echo "::error::Less than 25 GiB available for Sailfish SDK"
+            exit 1
+          fi
       - name: Pull SDK image
         shell: bash
         run: |

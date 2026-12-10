@@ -81,6 +81,15 @@ Page {
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours}
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+" total across "+page.amountSummary.count+" forecast hours"+(page.amountSummary.count<24?" (partial)":""):"Precipitation amount unavailable"}
                 SectionHeader { text: "Daily forecast" }
+                Row {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2*x
+                    height: Math.max(minHeading.implicitHeight, maxHeading.implicitHeight, rainHeading.implicitHeight)
+                    Item { width: parent.width*0.53; height: 1 }
+                    Label { id: minHeading; width: parent.width*0.15; text: "Min"; horizontalAlignment: Text.AlignHCenter; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor }
+                    Label { id: maxHeading; width: parent.width*0.15; text: "Max"; horizontalAlignment: Text.AlignHCenter; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor }
+                    Label { id: rainHeading; width: parent.width*0.17; text: "Precip. %"; horizontalAlignment: Text.AlignRight; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; wrapMode: Text.WordWrap }
+                }
                 Repeater {
                     model: weather.daily
                     delegate: BackgroundItem {
@@ -92,7 +101,11 @@ Page {
                             anchors.leftMargin: Theme.horizontalPageMargin
                             anchors.rightMargin: Theme.horizontalPageMargin
                             Label { width: parent.width*0.35; anchors.verticalCenter: parent.verticalCenter; text: Weather.dayName(modelData.date); font.pixelSize: Theme.fontSizeSmall }
-                            WeatherIcon { width: Math.min(parent.width*0.18,parent.height); height: width; anchors.verticalCenter: parent.verticalCenter; code: modelData.code }
+                            Item {
+                                width: parent.width*0.18
+                                height: parent.height
+                                WeatherIcon { width: Math.min(parent.width,parent.height); height: width; anchors.centerIn: parent; code: modelData.code }
+                            }
                             Label { width: parent.width*0.15; anchors.verticalCenter: parent.verticalCenter; text: weather.temp(modelData.low); color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
                             Label { width: parent.width*0.15; anchors.verticalCenter: parent.verticalCenter; text: weather.temp(modelData.high); horizontalAlignment: Text.AlignHCenter }
                             Label { width: parent.width*0.17; anchors.verticalCenter: parent.verticalCenter; text: Weather.value(modelData.rain,"%"); color: Theme.highlightColor; horizontalAlignment: Text.AlignRight; font.pixelSize: Theme.fontSizeSmall }

@@ -10,7 +10,7 @@ Page {
             spacing: Theme.paddingLarge
             PageHeader { title: "About Skies" }
             Label { anchors.horizontalCenter: parent.horizontalCenter; text: "Skies"; font.pixelSize: Theme.fontSizeHuge }
-            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.2.0 · Alpha 2 (build 3)"; color: Theme.secondaryColor }
+            Label { anchors.horizontalCenter: parent.horizontalCenter; text: "0.2.0 · Alpha 2 (build 4)"; color: Theme.secondaryColor }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; text: "Native weather for Sailfish OS.\n\nDeveloped by Mike Green.\nNo advertising or tracking." }
             SectionHeader { text: "Weather data" }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeSmall; text: "Contains Met Office model data, licensed under CC BY-SA 4.0, provided and processed by Open-Meteo. Direct forecasts are supplied by Met Office DataHub, subject to its terms. Forecast values are estimates, not live observations.\n\nSkies is independent and not affiliated with the BBC or Met Office. Forecast coordinates are sent to the selected provider. Town search uses Open-Meteo/GeoNames; UK postcode search uses Postcodes.io. Met Office API keys are stored locally in app-private storage, not encrypted." }

@@ -16,3 +16,6 @@ Both chart axes now show numeric values, units, forecast times and dates; temper
 
 ## Alpha 2 build 3 (0.2.0-3)
 Replace rain probability graphs with hourly precipitation amounts (mm); keep probability percentages in the forecast rows. Amounts include liquid-equivalent frozen precipitation. Met Office hourly totalPrecipAmount and Open-Meteo precipitation; daily precipitation_sum from Open-Meteo only. Met Office daily page shows total across available hourly periods, not a fabricated full-day total. No additional API calls. Refresh after upgrading to populate precipitation fields in existing caches. Device validation pending.
+
+## Alpha 2 build 4 (0.2.0-4)
+Add aligned Min, Max and Precip. % headers to the daily forecast. Preserve fixed weather-icon column width in portrait and landscape. All existing provider, cache and icon behaviour retained. Device validation pending.

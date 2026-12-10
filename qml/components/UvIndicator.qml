@@ -6,7 +6,7 @@ Column {
     property var uv:null
     readonly property var category:UI.uvCategory(uv)
     width:parent.width;spacing:Theme.paddingSmall
-    Label {width:parent.width;text:indicator.category?"UV index: "+Number(indicator.uv.toFixed(1))+" · "+indicator.category.label:"UV index unavailable";wrapMode:Text.WordWrap;color:Theme.primaryColor;font.pixelSize:Theme.fontSizeSmall}
+    Label {width:parent.width;text:indicator.category?"UV index: "+Number(indicator.uv.toFixed(1))+" · "+indicator.category.label: qsTr("UV index unavailable");wrapMode:Text.WordWrap;color:Theme.primaryColor;font.pixelSize:Theme.fontSizeSmall}
     Row {
         width:parent.width;spacing:2;visible:indicator.category!==null
         Repeater {

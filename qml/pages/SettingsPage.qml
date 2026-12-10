@@ -11,10 +11,10 @@ Dialog {
         Column {
             id: content
             width: parent.width
-            DialogHeader { title: "Weather settings"; acceptText: "Save and refresh" }
+            DialogHeader { title: qsTr("Weather settings"); acceptText: qsTr("Save and refresh") }
             ComboBox {
                 id: provider
-                label: "Weather provider"
+                label: qsTr("Weather provider")
                 currentIndex: weather.source==="metoffice"?1:0
                 menu: ContextMenu { MenuItem {text:"Open-Meteo"} MenuItem {text:"Met Office DataHub"} }
             }
@@ -23,8 +23,8 @@ Dialog {
                 width: parent.width
                 visible: provider.currentIndex===1
                 text: weather.apiKey
-                label: "Global Spot API key"
-                placeholderText: "Paste your API key"
+                label: qsTr("Global Spot API key")
+                placeholderText: qsTr("Paste your API key")
                 echoMode: TextInput.Password
                 inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             }
@@ -36,10 +36,10 @@ Dialog {
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?"Accessing Sailfish Secrets…":weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             TextField {id:zoneField;width:parent.width;label:"Met Office time zone for "+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim())}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:"Use an IANA time zone, e.g. Europe/London, Europe/Berlin or UTC. Hourly and solar times follow its daylight saving rules; Met Office daily periods remain in UTC."}
-            ComboBox { id: temp; label:"Temperature"; currentIndex:weather.temperatureUnit==="F"?1:0; menu:ContextMenu {MenuItem{text:"Celsius"} MenuItem{text:"Fahrenheit"}} }
-            ComboBox { id: wind; label:"Wind speed"; currentIndex:Math.max(0,["mph","km/h","m/s"].indexOf(weather.windUnit)); menu:ContextMenu {MenuItem{text:"mph"} MenuItem{text:"km/h"} MenuItem{text:"m/s"}} }
-            ComboBox { id: distance; label:"Distance"; currentIndex:weather.distanceUnit==="km"?1:0; menu:ContextMenu {MenuItem{text:"Miles"} MenuItem{text:"Kilometres"}} }
-            TextSwitch { id: automatic; text:"Automatic refresh"; description:"Every hour while Skies is running"; checked:weather.autoRefresh }
+            ComboBox { id: temp; label: qsTr("Temperature"); currentIndex:weather.temperatureUnit==="F"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Celsius")} MenuItem{text: qsTr("Fahrenheit")}} }
+            ComboBox { id: wind; label: qsTr("Wind speed"); currentIndex:Math.max(0,["mph","km/h","m/s"].indexOf(weather.windUnit)); menu:ContextMenu {MenuItem{text:"mph"} MenuItem{text:"km/h"} MenuItem{text:"m/s"}} }
+            ComboBox { id: distance; label: qsTr("Distance"); currentIndex:weather.distanceUnit==="km"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Miles")} MenuItem{text: qsTr("Kilometres")}} }
+            TextSwitch { id: automatic; text: qsTr("Automatic refresh"); description: qsTr("Every hour while Skies is running"); checked:weather.autoRefresh }
         }
         VerticalScrollDecorator {}
     }

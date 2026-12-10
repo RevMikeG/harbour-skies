@@ -41,7 +41,7 @@ Canvas {
             vals.push(v)
         }
         if(!validCount){
-            c.textAlign="center";c.fillText("No forecast data",width/2,height/2);return
+            c.textAlign="center";c.fillText(qsTr("No forecast data"),width/2,height/2);return
         }
         var scale=Scale.graphScale(vals,mode),lo=scale.low,hi=scale.high
         var suffix=mode==="rain"?"%":mode==="amount"?" mm":"°"+temperatureUnit
@@ -66,7 +66,7 @@ Canvas {
         if(selectedIndex>=0 && selectedIndex<vals.length && vals[selectedIndex]!==null){
             var selectedTime=hours[selectedIndex].displayTime||hours[selectedIndex].time||""
             c.fillText(selectedTime.substring(8,10)+"/"+selectedTime.substring(5,7)+" "+selectedTime.substring(11,16)+" · "+vals[selectedIndex].toFixed(1)+suffix,width/2,labelSize*0.75)
-        }else c.fillText("Tap a point for details",width/2,labelSize*0.75)
+        }else c.fillText(qsTr("Tap a point for details"),width/2,labelSize*0.75)
         // Horizontal grid lines and value axis.
         for(var tick=lo;tick<=hi+0.00001;tick+=scale.step){
             var y=yAt(tick)

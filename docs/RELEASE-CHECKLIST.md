@@ -1,13 +1,15 @@
 # Skies release gates
 
-- [ ] Build and device-test 0.6.0 on Sailfish OS 5.1+; confirm Secrets permission and successful migration of both keys, including restart and device lock.
-- [ ] Run `sfdk check -s harbour RPMS/harbour-skies-0.6.0-1.aarch64.rpm` (adjust path if needed). Check other architectures before release.
-- [ ] Verify required permissions Internet, Location, Secrets; no daemon or wake locks.
-- [ ] Verify Met Office local hourly/solar display across DST, UTC daily periods, unknown locations and manual timezone entry.
-- [ ] Verify cached forecasts, notifications, radar, and existing settings.
-- [ ] Confirm RainViewer permission for public app distribution; current opt-in is for personal/small community testing. Do not enable public radar distribution without resolving this.
-- [ ] Review Met Office subscription terms and attribution (“Powered by Met Office data”), Open-Meteo CC BY 4.0 / model-specific terms, GeoNames, Postcodes.io and OSM tile policy. App MIT license does not license third-party data.
-- [ ] Verify launcher artwork using Harbour validator, app screenshots and packaging.
-- [ ] Rotate migrated API keys if concerned about historical SQLite traces/backups. New keys must never be committed or logged.
-
-References: https://docs.sailfishos.org/Develop/Apps/Harbour/Allowed_APIs/ ; https://docs.sailfishos.org/Develop/Apps/Harbour/Allowed_Permissions/ ; https://datahub.metoffice.gov.uk/support/faqs ; https://www.rainviewer.com/api.html ; https://operations.osmfoundation.org/policies/tiles/ .
+- [x] 0.6.0-3 device tests and Harbour validation (maintainer reported).
+- [x] 0.7.0-1 all 16 device tests and Harbour validation (maintainer reported).
+- [x] Initial provider terms review, [data sources](DATA-SOURCES.md) and [privacy notice](PRIVACY.md).
+- [x] Initial German catalogue and isolated multi-architecture build script prepared.
+- [ ] Compile 0.8.0; run existing JS fixtures and full Harbour validation on all intended architectures.
+- [ ] Test German system locale, English fallback, warning text, graph labels and text layout; complete remaining translations before claiming full German support.
+- [ ] Confirm Met Office bring-your-own-key arrangement and RainViewer public distribution permission, or revise/disable affected features before publishing.
+- [ ] Confirm current provider-specific credit, usage limits, cache behavior and terms.
+- [ ] Upload the three original screenshots to docs/screenshots; verify no sensitive locations or keys and current UI representation.
+- [ ] Run scripts/audit-release.sh locally; review complete history, branches/tags, artifacts, screenshots and issue content; rotate any exposed credentials.
+- [ ] Review privacy notice, provider terms and packaging permissions (Internet, Location, Secrets).
+- [ ] Review final GitHub release notes, store description, architecture compatibility and checksums.
+- [ ] Only after gates: make repository public and publish beta; submit to Harbour when stable. Passing the validator is not store approval.

@@ -28,3 +28,9 @@ for test in tests/*.test.js; do node "$test" || exit 1; done
 ```
 
 Device tests remain essential for Silica UI, Sailfish Secrets, location permissions, notification delivery, network behavior and maps. Never put API credentials in source code, logs, issues or test fixtures.
+
+## Release builds
+
+With all required SDK targets installed, run `bash scripts/build-release.sh aarch64 armv7hl i486` from a clean committed checkout. The script uses separate source snapshots, runs Harbour validation and writes RPMs, logs, source commit and SHA256SUMS to `$HOME/skies-release/<version>-<release>/`. Run aarch64 alone first to test the new release. `SDK_VERSION` and `OUTPUT_DIR` may override defaults. Nothing is uploaded automatically.
+
+Before making the repo public, install Gitleaks and run `bash scripts/audit-release.sh`; manually review the release checklist. The build script does not itself establish provider permission or store approval.

@@ -7,19 +7,19 @@ Page {
     SilicaFlickable {
         anchors.fill:parent;contentHeight:content.height+Theme.paddingLarge
         PullDownMenu {
-            MenuItem {text:"Warning settings";onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
-            MenuItem {text:"Refresh warnings";enabled:page.warnings.configured;onClicked:page.warnings.refresh()}
+            MenuItem {text: qsTr("Warning settings");onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
+            MenuItem {text: qsTr("Refresh warnings");enabled:page.warnings.configured;onClicked:page.warnings.refresh()}
         }
         Column {
             id:content;width:parent.width;spacing:Theme.paddingMedium
-            PageHeader {title:"UK weather warnings";description:weather.locationName}
+            PageHeader {title: qsTr("UK weather warnings");description:weather.locationName}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;text:warnings.stateText}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;visible:warnings.errorMessage!=="";text:warnings.errorMessage;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;visible:warnings.checkedAt>0;text:(warnings.fresh?"Checked: ":"Last checked (may be stale): ")+warnings.dateTime(warnings.checkedAt);color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall}
-            Button {anchors.horizontalCenter:parent.horizontalCenter;visible:!warnings.configured;text:"Set up warnings";onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
+            Button {anchors.horizontalCenter:parent.horizontalCenter;visible:!warnings.configured;text: qsTr("Set up warnings");onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:warnings.notificationsEnabled?"Notifications: "+(warnings.allLocations?"all saved locations":"selected location")+" · "+warnings.minimumLevel+" and above":"Notifications off"}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;visible:warnings.alertError!=="";text:warnings.alertError}
-            Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Warning settings";visible:warnings.configured;onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
+            Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Warning settings");visible:warnings.configured;onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?"Accessing warnings key…":warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;running:warnings.loading;visible:running;size:BusyIndicatorSize.Medium}
             Repeater {
@@ -37,7 +37,7 @@ Page {
                 }
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:"Powered by Met Office data. Official NSWWS warnings cover the UK only. Skies checks the selected point against warning boundaries. No match is not a guarantee of safe weather. Notifications require Skies to remain running; delivery during suspend is not guaranteed."}
-            Button {anchors.horizontalCenter:parent.horizontalCenter;text:"Official warning website";onClicked:Qt.openUrlExternally("https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings")}
+            Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Official warning website");onClicked:Qt.openUrlExternally("https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings")}
         }
         VerticalScrollDecorator {}
     }

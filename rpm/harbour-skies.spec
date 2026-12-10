@@ -1,11 +1,12 @@
 Name: harbour-skies
-Version: 0.7.0
+Version: 0.8.0
 Release: 1
 Summary: Native weather for Sailfish OS
 License: MIT
 URL: https://github.com/RevMikeG/harbour-skies
 Source0: %{name}-%{version}.tar.bz2
 BuildRequires: pkgconfig(sailfishapp)
+BuildRequires: qt5-qttools-linguist
 BuildRequires: pkgconfig(Qt5Core)
 BuildRequires: pkgconfig(Qt5Network)
 BuildRequires: pkgconfig(sailfishsecrets)
@@ -27,11 +28,15 @@ Native weather forecasts for Sailfish OS using Met Office DataHub or Open-Meteo.
 %build
 %qmake5
 %make_build
+lrelease translations/harbour-skies-de.ts -qm harbour-skies-de.qm
 
 %install
 %qmake5_install
 # Harbour permits application-owned files beneath the app's data directory.
 install -D -m 0644 LICENSE %{buildroot}%{_datadir}/%{name}/LICENSE
+install -D -m 0644 harbour-skies-de.qm %{buildroot}%{_datadir}/%{name}/translations/harbour-skies-de.qm
+install -D -m 0644 docs/PRIVACY.md %{buildroot}%{_datadir}/%{name}/PRIVACY.md
+install -D -m 0644 docs/DATA-SOURCES.md %{buildroot}%{_datadir}/%{name}/DATA-SOURCES.md
 
 %files
 %{_bindir}/%{name}

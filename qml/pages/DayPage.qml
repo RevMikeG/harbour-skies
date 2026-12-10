@@ -17,18 +17,18 @@ Page {
             PageHeader {title:Weather.dayName(day.date);description:day.date+(weather.source==="metoffice"?" · UTC period":"")}
             WeatherIcon {anchors.horizontalCenter:parent.horizontalCenter;width:Theme.itemSizeHuge*1.5;height:width;code:day.code}
             Label {anchors.horizontalCenter:parent.horizontalCenter;text:Weather.description(day.code)}
-            DetailItem {label:"High";value:weather.temp(day.high)}
-            DetailItem {label:"Low";value:weather.temp(day.low)}
-            DetailItem {label:"Rain probability";value:Weather.value(day.rain,"%")}
+            DetailItem {label: qsTr("High");value:weather.temp(day.high)}
+            DetailItem {label: qsTr("Low");value:weather.temp(day.low)}
+            DetailItem {label: qsTr("Rain probability");value:Weather.value(day.rain,"%")}
             DetailItem {label:Precip.amount(day.precipitation)!==null?"Daily precipitation":"Available forecast precipitation";value:Precip.amount(day.precipitation)!==null?Precip.format(day.precipitation):page.amountSummary.count?Precip.format(page.amountSummary.total)+" ("+page.amountSummary.count+" h)":"—"}
             DetailItem {label:day.windLabel||"Maximum wind";value:weather.wind(day.wind)}
-            DetailItem {label:"Maximum gusts";value:weather.wind(day.gusts)}
-            DetailItem {label:"Sunrise";value:weather.sunTime(day,"sunrise")}
-            DetailItem {label:"Sunset";value:weather.sunTime(day,"sunset")}
+            DetailItem {label: qsTr("Maximum gusts");value:weather.wind(day.gusts)}
+            DetailItem {label: qsTr("Sunrise");value:weather.sunTime(day,"sunrise")}
+            DetailItem {label: qsTr("Sunset");value:weather.sunTime(day,"sunset")}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated (approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
-            SectionHeader {text:"Temperature";visible:page.hours.length>0}
+            SectionHeader {text: qsTr("Temperature");visible:page.hours.length>0}
             ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;hours:page.hours;visible:page.hours.length>0}
-            SectionHeader {text:"Precipitation amount";visible:page.amountHours.length>0}
+            SectionHeader {text: qsTr("Precipitation amount");visible:page.amountHours.length>0}
             ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours;visible:page.amountHours.length>0}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeExtraSmall;visible:page.amountHours.length>0;text:"Amounts include rain and melted snow, measured over the hour ending at the indicated time."}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;text:page.hours.length?"Hourly times: "+weather.zone:"No hourly forecast available for this day."}

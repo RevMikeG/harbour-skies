@@ -75,8 +75,8 @@ Page {
         contentHeight:content.height+Theme.paddingLarge
         Column {
             id:content; width:parent.width; spacing:Theme.paddingSmall
-            PageHeader {title:"Locations"}
-            SectionHeader {text:"Saved locations"}
+            PageHeader {title: qsTr("Locations")}
+            SectionHeader {text: qsTr("Saved locations")}
             Repeater {
                 model:weather.locations
                 delegate:ListItem {
@@ -84,14 +84,14 @@ Page {
                     contentHeight:Theme.itemSizeMedium
                     Label {x:Theme.horizontalPageMargin; anchors.verticalCenter:parent.verticalCenter; width:parent.width-2*x; truncationMode:TruncationMode.Fade; text:modelData.name+(index===weather.selected?"  •":"")}
                     onClicked: {weather.choose(index);pageStack.pop()}
-                    menu: ContextMenu {MenuItem{text:"Remove"; enabled:weather.locations.length>1; onClicked:weather.remove(index)}}
+                    menu: ContextMenu {MenuItem{text: qsTr("Remove"); enabled:weather.locations.length>1; onClicked:weather.remove(index)}}
                 }
             }
-            TextSwitch {id:nameLocation;text:"Find nearby place name";checked:false;enabled:!gps.active&&!resolving;description:"Optional: send this GPS fix (rounded to four decimals) to BigDataCloud to identify the locality. No background lookups."}
+            TextSwitch {id:nameLocation;text: qsTr("Find nearby place name");checked:false;enabled:!gps.active&&!resolving;description:"Optional: send this GPS fix (rounded to four decimals) to BigDataCloud to identify the locality. No background lookups."}
             Button {anchors.horizontalCenter:parent.horizontalCenter; text:resolving?"Finding place…":gps.active?"Locating…":"Use GPS location"; enabled:!gps.active&&!resolving&&!searching; onClicked:{message="";gps.start();gpsTimer.start()}}
-            SectionHeader {text:"Add a location"}
-            SearchField {id:query; width:parent.width; placeholderText:"Town, village or UK postcode"; EnterKey.onClicked:page.search()}
-            Button {anchors.horizontalCenter:parent.horizontalCenter; text:"Search"; enabled:!searching&&!resolving&&!gps.active; onClicked:page.search()}
+            SectionHeader {text: qsTr("Add a location")}
+            SearchField {id:query; width:parent.width; placeholderText: qsTr("Town, village or UK postcode"); EnterKey.onClicked:page.search()}
+            Button {anchors.horizontalCenter:parent.horizontalCenter; text: qsTr("Search"); enabled:!searching&&!resolving&&!gps.active; onClicked:page.search()}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter; running:searching; visible:running; size:BusyIndicatorSize.Medium}
             Label {x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:message!==""; text:message; wrapMode:Text.WordWrap; color:Theme.secondaryColor}
             Repeater {

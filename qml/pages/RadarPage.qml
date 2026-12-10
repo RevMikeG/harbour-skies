@@ -99,11 +99,11 @@ Page {
     }
     Column {
         id:header;width:parent.width
-        PageHeader {title:"Weather map";description:weather.locationName}
+        PageHeader {title: qsTr("Weather map");description:weather.locationName}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
-            Button {width:(parent.width-parent.spacing)/2;text:"Centre";onClicked:{page.playing=false;page.recenter()}}
-            Button {width:(parent.width-parent.spacing)/2;text:"Layers";onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
+            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Centre");onClicked:{page.playing=false;page.recenter()}}
+            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Layers");onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
@@ -222,7 +222,7 @@ Page {
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
             Button {width:(parent.width-parent.spacing)/2;enabled:page.radarEnabled&&page.frames.length>1;text:page.playing?"Pause":"Play";onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.tileState("radar")==="error"){page.playing=false;page.errorMessage="Radar tiles unavailable; try refreshing after a minute."}}}}
-            Button {width:(parent.width-parent.spacing)/2;text:"Latest";enabled:page.radarEnabled;onClicked:{page.playing=false;if(page.frames.length)page.frameIndex=page.frames.length-1;page.retryTiles();page.refresh()}}
+            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Latest");enabled:page.radarEnabled;onClicked:{page.playing=false;if(page.frames.length)page.frameIndex=page.frames.length-1;page.retryTiles();page.refresh()}}
         }
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.radarEnabled

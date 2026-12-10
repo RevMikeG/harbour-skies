@@ -1,5 +1,7 @@
 #include <sailfishapp.h>
 #include <QQmlContext>
+#include <QTranslator>
+#include <QLocale>
 #include "platform.h"
 #include <QGuiApplication>
 #include <QQuickView>
@@ -63,7 +65,7 @@ protected:
         const bool tile = host == QStringLiteral("tilecache.rainviewer.com");
         const bool radar = tile || host == QStringLiteral("api.rainviewer.com");
         if (osm || radar) {
-            req.setRawHeader("User-Agent", "Skies/0.7.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
+            req.setRawHeader("User-Agent", "Skies/0.8.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
         }
         if (osm || tile) {
             const auto meta = cache()->metaData(req.url());
@@ -97,6 +99,10 @@ public:
 
 int main(int argc, char *argv[]) {
     std::unique_ptr<QGuiApplication> app(SailfishApp::application(argc, argv));
+    QTranslator translator;
+    if (QLocale().language() == QLocale::German &&
+        translator.load(QStringLiteral("harbour-skies-de"), QStringLiteral("/usr/share/harbour-skies/translations")))
+        app->installTranslator(&translator);
     SkiesPlatform platform;
     SkiesNetworkFactory factory;
     std::unique_ptr<QQuickView> view(SailfishApp::createView());

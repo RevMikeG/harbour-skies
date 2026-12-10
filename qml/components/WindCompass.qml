@@ -31,6 +31,6 @@ Item {
         anchors.left:dial.right;anchors.leftMargin:Theme.paddingMedium;anchors.right:parent.right;anchors.verticalCenter:parent.verticalCenter;spacing:Theme.paddingSmall
         Label {width:parent.width;text:"Wind from "+Weather.direction(compass.bearing);wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall}
         Label {width:parent.width;text:compass.speed;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeLarge}
-        Label {width:parent.width;text:compass.known?Math.round((compass.bearing%360+360)%360)+"°":"Direction unavailable";color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeExtraSmall}
+        Label {width:parent.width;text:compass.known?Math.round((compass.bearing%360+360)%360)+"°":qsTr("Direction unavailable");color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeExtraSmall}
     }
 }

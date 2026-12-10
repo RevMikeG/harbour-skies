@@ -4,7 +4,7 @@
 <p align="center">Your weather, wherever life takes you.</p>
 
 <p align="center">
-  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: beta" src="https://img.shields.io/badge/status-beta-orange"></a>
+  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: beta preparation" src="https://img.shields.io/badge/status-beta-orange"></a>
   <img alt="Platform: Sailfish OS" src="https://img.shields.io/badge/platform-Sailfish%20OS-1676a5">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
@@ -16,9 +16,9 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ## Screenshots
 
 <p align="center">
-  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
-  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
-  <img src="https://github.com/RevMikeG/harbour-skies/docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
+  <img src="docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
+  <img src="docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
+  <img src="docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
 </p>
 
 <p align="center"><em>Forecast overview · Seven-day forecast · Animated rainfall radar</em></p>
@@ -64,9 +64,9 @@ Radar is an experimental, opt-in feature intended for personal and small-scale c
 
 ## Getting started
 
-**Skies is currently in alpha development.** Version 0.6.0-3 passed device testing and Harbour RPM validation; 0.7.0 adds interface refinements and is awaiting device testing. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
+**Skies is preparing for public beta.** Version 0.7.0-1 passed all 16 device tests and Harbour RPM validation. Version 0.8.0 is being prepared for release, with initial German translations. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
 
-Development targets Sailfish OS 5.x on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. There are currently no published RPM releases; developers can [build from source](docs/BUILDING.md).
+Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. There are currently no published RPM releases; developers can [build from source](docs/BUILDING.md).
 
 Once an RPM is available, download it to your Sailfish device and open it from the file manager to install. You may need to allow installation of third-party applications in your device settings.
 
@@ -95,9 +95,15 @@ Open **Weather map** and select **Layers**. Enable rainfall radar to view recent
 
 ## Privacy
 
+Read the [full privacy notice](docs/PRIVACY.md) for local storage, permissions and provider requests.
+
 Skies has no advertising or analytics and does not require a Skies account. Forecast requests go directly to the selected provider. Place searches use Open-Meteo/GeoNames or Postcodes.io; map requests use OpenStreetMap and, if enabled, RainViewer. These services receive the search terms, coordinates or map tiles necessary to fulfil requests. Warning boundaries are downloaded and matched to saved locations on your device.
 
 Optional GPS place naming sends the current device coordinates, rounded to four decimals, directly to BigDataCloud when enabled for a GPS fix; there is no background reverse geocoding. Saved locations and cached forecasts are stored locally. Sailfish Secrets stores API credentials and supports migration from the older private local database. Older database copies or backups may contain earlier keys.
+
+## Languages
+
+English is the default. Alpha 8 introduces an initial German interface translation; some text remains in English. See [translation instructions](docs/TRANSLATING.md).
 
 ## Support and development
 
@@ -106,6 +112,8 @@ Found a bug or have a suggestion? Please [open an issue](https://github.com/RevM
 For developers, see the [build instructions](docs/BUILDING.md), [changelog](CHANGELOG.md) and [release checklist](docs/RELEASE-CHECKLIST.md).
 
 ## Data sources and acknowledgements
+
+See the [data source and licensing review](docs/DATA-SOURCES.md) for details and outstanding permissions. DataHub access is subject to account eligibility and subscription terms; the distributed user-key arrangement is awaiting clarification.
 
 - **Powered by Met Office data** — [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/) for official forecasts and UK severe weather warnings, subject to its subscription terms.
 - [Open-Meteo](https://open-meteo.com/) — model-based forecasts and location search; data subject to applicable provider licences and [terms](https://open-meteo.com/en/terms).

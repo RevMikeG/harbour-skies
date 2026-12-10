@@ -7,7 +7,11 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SDK_IMAGE: coderus/sailfishos-platform-sdk:5.0.0.43
+      SDK_TARGET: SailfishOS-5.0.0.43-aarch64
     steps:
       - uses: actions/checkout@v4
       - name: Render launcher icons
@@ -15,11 +19,37 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
           bash scripts/render-icons.sh
+      - name: Prepare diagnostics
+        run: |
+          mkdir -p diagnostics RPMS
+          chmod a+w RPMS
+          df -h | tee diagnostics/disk-before.txt
+      - name: Pull SDK image
+        shell: bash
+        run: |
+          set -o pipefail
+          docker pull "$SDK_IMAGE" 2>&1 | tee diagnostics/sdk-pull.log
       - name: Build aarch64 RPM
-        uses: coderus/github-sfos-build@sfos5
+        shell: bash
+        run: |
+          set -o pipefail
+          docker run --rm --privileged \
+            -v "$PWD:/workspace" \
+            -e SDK_TARGET \
+            "$SDK_IMAGE" /bin/bash -exc '
+              mkdir -p build
+              cd build
+              cp -r /workspace/harbour-skies.pro /workspace/harbour-skies.desktop /workspace/LICENSE /workspace/rpm /workspace/src /workspace/qml /workspace/icons .
+              mb2 -t "$SDK_TARGET" build
+              find RPMS -type f -name "*.rpm" -exec cp {} /workspace/RPMS/ \;
+            ' 2>&1 | tee diagnostics/sdk-build.log
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          release: 5.0.0.43
-          arch: aarch64
+          name: skies-build-diagnostics
+          path: diagnostics/
+          if-no-files-found: warn
       - name: Upload RPM
         uses: actions/upload-artifact@v4
         with:

@@ -25,6 +25,7 @@ Page {
     property real panX:0
     property real panY:0
     property bool pinching:false
+    property bool retrying:false
     property int revision:0
     readonly property real tileSize:Math.max(384,Math.ceil(Math.max(map.width,map.height)/2.3))
     readonly property real world:Math.pow(2,zoom)*tileSize
@@ -75,6 +76,7 @@ Page {
         revision++
         if(radarEnabled&&frame&&tileState("radar")==="error")playing=false
     }
+    function retryTiles(){retrying=true;retryTimer.restart()}
     function stopRequest(){timeout.stop();var old=request;request=null;if(old)old.abort();loading=false}
     Component.onCompleted:{
         recenter()
@@ -83,6 +85,7 @@ Page {
     }
     Component.onDestruction:stopRequest()
     onStatusChanged:if(status!==PageStatus.Active)playing=false
+    Timer {id:retryTimer;interval:150;onTriggered:page.retrying=false}
     Timer {id:timeout;interval:20000;onTriggered:{page.stopRequest();page.errorMessage="Radar request timed out."}}
     Timer {interval:60000;repeat:true;running:page.status===PageStatus.Active&&page.radarEnabled;onTriggered:{page.now=Date.now();if(!page.playing&&page.now-page.lastFetch>300000)page.refresh()}}
     Timer {
@@ -123,12 +126,12 @@ Page {
                     }
                     Image {
                         id:radarTile;anchors.fill:parent;cache:true;asynchronous:true
-                        source:page.radarEnabled&&page.frame?Geo.radarUrl(page.frame,page.zoom,modelData.x,modelData.y):""
+                        source:page.radarEnabled&&!page.retrying&&page.frame?Geo.radarUrl(page.frame,page.zoom,modelData.x,modelData.y):""
                         opacity:0.82;onStatusChanged:page.updateTiles()
                     }
                     Image {
                         id:coverageTile;anchors.fill:parent;cache:true;asynchronous:true
-                        source:page.radarEnabled&&page.showCoverage&&page.frame?Geo.coverageUrl(page.zoom,modelData.x,modelData.y):""
+                        source:page.radarEnabled&&!page.retrying&&page.showCoverage&&page.frame?Geo.coverageUrl(page.zoom,modelData.x,modelData.y):""
                         opacity:0.42;onStatusChanged:page.updateTiles()
                     }
                 }
@@ -200,7 +203,7 @@ Page {
                     if(base==="error")return "Base map unavailable"
                     if(page.radarEnabled&&page.frame&&radar==="error")return "Radar tiles unavailable / rate limited"
                     if(page.radarEnabled&&page.frame&&radar==="loading")return "Loading radar tiles…"
-                    if(page.radarEnabled&&page.showCoverage&&coverage==="error")return "Radar coverage unknown"
+                    if(page.radarEnabled&&page.frame&&page.showCoverage&&coverage==="error")return "Radar coverage unknown"
                     return "Zoom "+page.zoom+(page.showWarnings&&!warnings.fresh?" · warning data not current":"")
                 }
             }
@@ -208,20 +211,21 @@ Page {
         Rectangle {
             anchors.bottom:parent.bottom;anchors.right:parent.right;color:"#efffffff";width:Math.min(parent.width,attribution.implicitWidth+Theme.paddingSmall);height:attribution.implicitHeight+4
             Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.radarEnabled?" · RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
+            MouseArea {anchors.fill:parent;onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
     }
     Column {
         id:controls;anchors.bottom:parent.bottom;width:parent.width;spacing:Theme.paddingSmall
-        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):"Radar history";onValueChanged:if(pressed&&page.frames.length){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
+        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.radarEnabled&&page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):"Radar history";onValueChanged:if(pressed&&page.frames.length){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
-            Button {width:(parent.width-parent.spacing)/2;enabled:page.frames.length>1;text:page.playing?"Pause":"Play";onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.tileState("radar")==="error"){page.playing=false;page.errorMessage="Radar tiles unavailable; try refreshing after a minute."}}}}
-            Button {width:(parent.width-parent.spacing)/2;text:"Latest";enabled:page.radarEnabled;onClicked:{page.playing=false;if(page.frames.length)page.frameIndex=page.frames.length-1;page.refresh()}}
+            Button {width:(parent.width-parent.spacing)/2;enabled:page.radarEnabled&&page.frames.length>1;text:page.playing?"Pause":"Play";onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.tileState("radar")==="error"){page.playing=false;page.errorMessage="Radar tiles unavailable; try refreshing after a minute."}}}}
+            Button {width:(parent.width-parent.spacing)/2;text:"Latest";enabled:page.radarEnabled;onClicked:{page.playing=false;if(page.frames.length)page.frameIndex=page.frames.length-1;page.retryTiles();page.refresh()}}
         }
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.radarEnabled
             Repeater {model:[{c:"#88ddee",t:"15"},{c:"#00a3e0",t:"20"},{c:"#005588",t:"30"},{c:"#ffaa00",t:"40"},{c:"#ff4400",t:"45"}];delegate:Column {width:(controls.width-2*Theme.horizontalPageMargin)/5;Rectangle {width:parent.width;height:Theme.paddingSmall;color:modelData.c}Label {anchors.horizontalCenter:parent.horizontalCenter;text:modelData.t;font.pixelSize:Theme.fontSizeExtraSmall}}}
         }
-        Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:page.radarEnabled?"Radar reflectivity (dBZ) · shaded areas: no coverage · not a forecast":"Pan or pinch to zoom. Warning boundaries appear when available."}
+        Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:page.radarEnabled?"Radar reflectivity (dBZ) · "+(page.showCoverage?"shaded areas: no coverage":"coverage mask off")+" · not a forecast":"Pan or pinch to zoom. Warning boundaries appear when available."}
     }
 }

@@ -72,6 +72,7 @@ protected:
         } else {
             // Do not add authenticated weather or warning responses to the tile cache.
             req.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
+            req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
             if (radar && !allowRadar()) return new LimitedReply(req, this);
         }
         return QNetworkAccessManager::createRequest(op, req, outgoing);

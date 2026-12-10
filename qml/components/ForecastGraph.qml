@@ -1,40 +1,98 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import "GraphScale.js" as Scale
 Canvas {
     id: graph
     property var hours:[]
     property string mode:"temperature"
+    property string temperatureUnit:"C"
+    property string zone:""
     property color lineColor: Theme.highlightColor
     property color rainColor: "#70bfff"
     property color axisColor: Theme.secondaryColor
+    property real labelSize: Theme.fontSizeExtraSmall
     onHoursChanged:requestPaint()
     onModeChanged:requestPaint()
+    onTemperatureUnitChanged:requestPaint()
+    onZoneChanged:requestPaint()
     onLineColorChanged:requestPaint()
+    onRainColorChanged:requestPaint()
     onAxisColorChanged:requestPaint()
+    onLabelSizeChanged:requestPaint()
     onWidthChanged:requestPaint()
     onHeightChanged:requestPaint()
     onPaint:{
         var c=getContext("2d"); c.clearRect(0,0,width,height)
-        if(hours.length<1)return
-        var vals=[], lo=Infinity, hi=-Infinity
+        c.font=Math.round(labelSize)+"px sans-serif"
+        c.fillStyle=axisColor; c.textBaseline="middle"
+        var vals=[], validCount=0
         for(var i=0;i<hours.length;i++){
             var v=mode==="rain"?hours[i].rain:hours[i].temperature
+            if(typeof v==="number"&&isFinite(v)){
+                if(mode==="temperature"&&temperatureUnit==="F")v=v*1.8+32
+                if(mode==="rain")v=Math.max(0,Math.min(100,v))
+                validCount++
+            }else v=null
             vals.push(v)
-            if(typeof v==="number" && isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
         }
-        if(!isFinite(lo))return
-        if(mode==="rain"){lo=0;hi=100}
-        if(hi===lo){hi+=1;lo-=1}
-        var pad=6, step=(width-2*pad)/Math.max(1,vals.length-1), h=height-2*pad
-        c.strokeStyle=axisColor;c.lineWidth=1;c.beginPath();c.moveTo(pad,height-pad);c.lineTo(width-pad,height-pad);c.stroke()
-        c.strokeStyle=lineColor;c.lineWidth=3;c.beginPath();var started=false
+        if(!validCount){
+            c.textAlign="center";c.fillText("No forecast data",width/2,height/2);return
+        }
+        var scale=Scale.graphScale(vals,mode),lo=scale.low,hi=scale.high
+        var suffix=mode==="rain"?"%":"°"+temperatureUnit
+        var longest=Math.max(c.measureText(lo+suffix).width,c.measureText(hi+suffix).width)
+        var left=longest+labelSize*0.6, right=width-labelSize*0.6
+        var top=labelSize*0.65, bottom=height-labelSize*2.8
+        if(right-left<20||bottom-top<20)return
+        var plotWidth=right-left, plotHeight=bottom-top
+        var first=hours[0].epoch,last=hours[hours.length-1].epoch
+        var useEpoch=typeof first==="number"&&typeof last==="number"&&last>first
+        function xAt(i){
+            if(hours.length===1)return (left+right)/2
+            var t=hours[i].epoch
+            var ratio=useEpoch&&typeof t==="number"?(t-first)/(last-first):i/(hours.length-1)
+            return left+plotWidth*Math.max(0,Math.min(1,ratio))
+        }
+        function yAt(n){return top+(hi-n)/(hi-lo)*plotHeight}
+        // Horizontal grid lines and value axis.
+        for(var tick=lo;tick<=hi+0.00001;tick+=scale.step){
+            var y=yAt(tick)
+            c.strokeStyle=axisColor;c.globalAlpha=0.25;c.lineWidth=1
+            c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke()
+            c.globalAlpha=1;c.fillStyle=axisColor;c.textAlign="right"
+            c.fillText(Math.round(tick)+suffix,left-labelSize*0.3,y)
+        }
+        c.strokeStyle=axisColor;c.lineWidth=1;c.beginPath();c.moveTo(left,top);c.lineTo(left,bottom);c.lineTo(right,bottom);c.stroke()
+        // Label actual forecast hours, with day/month below each tick.
+        var maxTicks=Math.max(2,Math.min(5,Math.floor(plotWidth/(labelSize*4.2))+1))
+        var tickCount=Math.min(hours.length,maxTicks)
+        for(var k=0;k<tickCount;k++){
+            var idx=tickCount===1?0:Math.round(k*(hours.length-1)/(tickCount-1))
+            var x=xAt(idx),time=hours[idx].time||""
+            c.strokeStyle=axisColor;c.globalAlpha=0.15;c.beginPath();c.moveTo(x,top);c.lineTo(x,bottom);c.stroke();c.globalAlpha=1
+            c.fillStyle=axisColor;c.textAlign="center"
+            var tx=Math.max(left+labelSize*1.3,Math.min(right-labelSize*1.3,x))
+            c.fillText(time.substring(11,16),tx,bottom+labelSize*0.85)
+            c.fillText(time.substring(8,10)+"/"+time.substring(5,7),tx,bottom+labelSize*1.9)
+        }
+        // Draw inside the chart bounds; no invented values across missing data.
+        c.save();c.beginPath();c.rect(left,top,plotWidth,plotHeight);c.clip()
+        c.strokeStyle=lineColor;c.fillStyle=lineColor;c.lineWidth=Math.max(2,labelSize*0.13)
+        c.beginPath();var started=false
         for(var j=0;j<vals.length;j++){
-            var n=vals[j]
-            if(typeof n!=="number"||!isFinite(n)){started=false;continue}
-            var x=pad+j*step,y=pad+(hi-n)/(hi-lo)*h
-            if(mode==="rain"){c.fillStyle=rainColor;c.fillRect(x-Math.max(1,step*0.3),y,Math.max(2,step*0.6),height-pad-y)}
-            else if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)
+            if(vals[j]===null){started=false;continue}
+            var px=xAt(j),py=yAt(vals[j])
+            if(mode==="rain"){
+                var bar=Math.max(2,Math.min(labelSize*0.65,plotWidth/Math.max(1,vals.length)*0.65))
+                c.fillStyle=rainColor;c.fillRect(px-bar/2,py,bar,bottom-py)
+            }else if(!started){c.moveTo(px,py);started=true}else c.lineTo(px,py)
         }
-        if(mode!=="rain")c.stroke()
+        if(mode!=="rain"){
+            c.stroke()
+            for(var n=0;n<vals.length;n++)if(vals[n]!==null){
+                c.beginPath();c.arc(xAt(n),yAt(vals[n]),Math.max(2,labelSize*0.105),0,2*Math.PI);c.fill()
+            }
+        }
+        c.restore()
     }
 }

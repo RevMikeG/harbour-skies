@@ -19,12 +19,13 @@ Page {
             DetailItem {label:"Rain probability";value:Weather.value(day.rain,"%")}
             DetailItem {label:day.windLabel||"Maximum wind";value:weather.wind(day.wind)}
             DetailItem {label:"Maximum gusts";value:weather.wind(day.gusts)}
-            DetailItem {label:"Sunrise";value:Weather.clock(day.sunrise)}
-            DetailItem {label:"Sunset";value:Weather.clock(day.sunset)}
-            SectionHeader {text:"Temperature"}
-            ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge;hours:page.hours;visible:page.hours.length>0}
-            SectionHeader {text:"Rain probability"}
-            ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge;mode:"rain";hours:page.hours;visible:page.hours.length>0}
+            DetailItem {label:"Sunrise";value:weather.sunTime(day,"sunrise")}
+            DetailItem {label:"Sunset";value:weather.sunTime(day,"sunset")}
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated (UTC; approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
+            SectionHeader {text:"Temperature";visible:page.hours.length>0}
+            ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;hours:page.hours;visible:page.hours.length>0}
+            SectionHeader {text:"Rain probability";visible:page.hours.length>0}
+            ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"rain";hours:page.hours;visible:page.hours.length>0}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;text:page.hours.length?"Hourly times: "+weather.zone:"No hourly forecast available for this day."}
             Repeater {
                 model:page.hours

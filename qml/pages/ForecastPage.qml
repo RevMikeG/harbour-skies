@@ -72,9 +72,9 @@ Page {
                     HorizontalScrollDecorator {}
                 }
                 SectionHeader { text: "Next 24 hours · Temperature" }
-                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge;hours:weather.hourly.slice(0,24)}
+                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;hours:weather.hourly.slice(0,24)}
                 SectionHeader { text: "Next 24 hours · Rain probability" }
-                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge;mode:"rain";hours:weather.hourly.slice(0,24)}
+                ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"rain";hours:weather.hourly.slice(0,24)}
                 SectionHeader { text: "Daily forecast" }
                 Repeater {
                     model: weather.daily
@@ -101,8 +101,9 @@ Page {
                 DetailItem { label: "Pressure"; value: Weather.value(weather.current.pressure_msl," hPa") }
                 DetailItem { label: "Visibility"; value: weather.distance(weather.current.visibility) }
                 DetailItem { label: "UV index"; value: Weather.value(weather.current.uv,"") }
-                DetailItem { label: "Sunrise"; value: weather.daily.length?Weather.clock(weather.daily[0].sunrise):"—" }
-                DetailItem { label: "Sunset"; value: weather.daily.length?Weather.clock(weather.daily[0].sunset):"—" }
+                DetailItem { label: "Sunrise"; value: weather.sunTime(weather.daily[0],"sunrise") }
+                DetailItem { label: "Sunset"; value: weather.sunTime(weather.daily[0],"sunset") }
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:"Sunrise and sunset are calculated for the selected location (UTC; approximate).";wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                 Label {
                     x: Theme.horizontalPageMargin; width: parent.width-2*x
                     text: weather.sourceLabel+"\nForecast estimate · Retrieved: "+weather.lastUpdated

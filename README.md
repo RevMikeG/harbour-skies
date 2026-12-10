@@ -10,3 +10,6 @@ Device testing and Harbour validation pending. Forecast data attribution: Met Of
 
 ## Alpha 2 (0.2.0-1)
 Met Office DataHub Global Spot hourly + daily via user-supplied API key. Open-Meteo remains default until configured. Settings and cached forecasts in app-local SQLite (not encrypted); do not distribute database or paste keys in issues. Direct provider times shown in UTC; missing daily sunrise/sunset are unavailable. Daily range depends on provider. GPS opt-in and saved places. Hourly refresh while running (2 calls per Met Office refresh). Build locally on fediverse; GitHub Actions is manual only. All four existing launcher icon sizes retained. Device testing and licence review pending.
+
+## Alpha 2 build 2 (0.2.0-2)
+Both chart axes now show numeric values, units, forecast times and dates; temperature graphs follow the selected temperature unit. Direct Met Office sunrise/sunset calculated locally for each forecast date using standard solar-position equations, shown in UTC with date rollover when applicable. Handles polar day/night. Existing settings, cache and launcher artwork retained. All 15 Alpha 2 build 1 device tests passed according to maintainer report; build 2 device testing pending.

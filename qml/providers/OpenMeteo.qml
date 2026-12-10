@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import QtQuick.LocalStorage 2.0
 import "MetOffice.js" as Met
+import "Solar.js" as Solar
 import "../components/Weather.js" as Weather
 
 QtObject {
@@ -90,7 +91,14 @@ QtObject {
         current=data.current
         hourly=data.hourly.filter(function(h){return !isFinite(h.epoch)||h.epoch>=Date.now()})
         // Keep the retrieved daily periods; stale forecasts are explicitly labelled.
-        daily=data.daily; zone=data.zone||""
+        daily=data.daily.map(function(d){
+            if(source!=="metoffice")return d
+            var copy={}
+            for(var k in d)copy[k]=d[k]
+            var sun=Solar.solarTimes(d.date,latitude,longitude)
+            copy.sunrise=sun.sunrise;copy.sunset=sun.sunset;copy.solarStatus=sun.solarStatus
+            return copy
+        }); zone=data.zone||""
         savedAt=stamp
         lastUpdated=Qt.formatDateTime(new Date(stamp),"dd MMM hh:mm")
         cached=fromCache
@@ -126,6 +134,18 @@ QtObject {
     function temp(n) { return Weather.value(n===null||n===undefined?null:temperatureUnit==="F"?n*1.8+32:n,"°"+temperatureUnit) }
     function wind(n) { return Weather.value(n===null||n===undefined?null:windUnit==="km/h"?n*1.609344:windUnit==="m/s"?n/2.236936292:n," "+windUnit) }
     function distance(n) { return Weather.value(n===null||n===undefined?null:n/(distanceUnit==="mi"?1609.344:1000)," "+distanceUnit) }
+    function sunTime(day,event) {
+        if(!day)return "—"
+        var t=day[event]
+        if(t) {
+            var clock=Weather.clock(t)
+            if(source!=="metoffice")return clock
+            return clock+" UTC"+(t.substring(0,10)!==day.date?" ("+t.substring(8,10)+"/"+t.substring(5,7)+")":"")
+        }
+        if(day.solarStatus==="polar-day")return "Sun stays above horizon"
+        if(day.solarStatus==="polar-night")return "Sun stays below horizon"
+        return "—"
+    }
     function fail(message) { loading=false; errorMessage=message; if(available) cached=true }
     function fetch(url,auth,callback) {
         var xhr=new XMLHttpRequest(); request=xhr

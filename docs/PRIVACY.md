@@ -1,6 +1,6 @@
 # Skies privacy notice
 
-Last updated: 11 December 2026 · Version 1.0.0
+Last updated: 11 December 2026 · Version 1.2.0 (development)
 
 Skies is an independent Sailfish OS weather application maintained by Mike Green. It has no Skies account, advertising, analytics SDK or developer-operated weather proxy. It communicates directly with the services needed for the features you choose.
 
@@ -19,6 +19,7 @@ Location permission enables an explicitly requested GPS fix. Skies does not cont
 | Postcodes.io | UK postcode | Location lookup |
 | BigDataCloud | Current GPS coordinates rounded to four decimal places, only when optional place naming is enabled for a fix | Nearby locality name |
 | OpenStreetMap tile service | Map tile coordinates | Base map |
+| Met Office Map Images (optional) | Map Images API key, order and forecast file identifiers | Regional forecast images |
 | RainViewer (optional) | Radar frame and tile coordinates | Observed radar |
 
 All these services may also receive your IP address and ordinary network metadata. Their own privacy policies, retention and terms apply. Skies does not control their logging. Links to provider information are in [Data sources](DATA-SOURCES.md). Opening external links invokes the browser; GitHub handles issues and downloads independently of Skies.
@@ -30,3 +31,5 @@ Disable optional warnings, notifications and radar in the app; decline location 
 Do not include API keys, precise coordinates, home locations or unredacted logs in public issue reports. For privacy questions, contact the maintainer via [GitHub](https://github.com/RevMikeG). Please do not post sensitive information in an issue.
 
 Skies is not an emergency warning system. Notifications are best effort while running; there is no closed-app delivery guarantee.
+
+The separate Map Images credential is stored using Sailfish Secrets. The app retrieves only subscribed orders and selected images over HTTPS. Redirected image requests never carry the API key. PNG files are kept in a bounded temporary session cache; the local request counter and a non-secret key reference may persist. Signed download URLs and authenticated response metadata are not persisted.

@@ -55,3 +55,13 @@ Maintainer-reported on-device test results for 1.3.0-1 (development candidate). 
 - [x] German localisation.
 
 The broader release gates above remain open until the remaining specific scenarios, automated tests, provider review and architecture-specific build/Harbour results are confirmed. No public release or merge is implied by this record.
+
+### Architecture validation — 11 December 2026
+
+Maintainer reports all three 1.3.0-1 architecture builds passed Harbour validation:
+
+- [x] aarch64
+- [x] armv7hl
+- [x] i486
+
+This does not imply physical-device testing on all architectures or a completed provider review. The scheduled publication still requires an approved draft with matching build commit and checksums.

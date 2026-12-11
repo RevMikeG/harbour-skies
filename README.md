@@ -64,7 +64,7 @@ Radar is an optional feature showing observed rainfall rather than predicted rai
 
 ## Getting started
 
-**Skies 1.1.0** adds wind speeds and directions to hourly and daily forecasts, and wind details to each day's forecast.
+**Skies 1.2.0** adds automatic international weather model selection, optional per-location model overrides, a configurable UK warnings banner and a shorter main pulley menu.
 
 Skies targets Sailfish OS 5.x. Packages target aarch64, armv7hl and i486. Physical device testing has focused on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -79,13 +79,13 @@ Once an RPM is available, download it to your Sailfish device and open it from t
 | Hourly and daily forecasts | Yes | Yes |
 | UK weather warnings | Separate NSWWS subscription | Separate NSWWS subscription |
 
-**Open-Meteo:** works by default without registration.
+**Open-Meteo:** works by default without registration. Automatic (recommended) selects suitable models for the selected coordinates; choose an individual model in Settings for each saved location. Individual models can have limited coverage or missing variables. Model choices are stored separately for each place, and cached forecasts are isolated by model. Existing locations migrate to Automatic.
 
 **Met Office:** create an account at [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/), subscribe to the Global Spot Free Plan and obtain your API key. In Skies, open **Settings**, select **Met Office DataHub**, enter your key and save. Each refresh uses two Global Spot requests.
 
 ### Enable UK weather warnings
 
-Subscribe separately to the [National Severe Weather Warnings Service](https://datahub.metoffice.gov.uk/pricing/warnings) free plan. In Skies, open **UK weather warnings → Warning settings**, enable warnings, enter your NSWWS API key and save. Enable notifications there if desired.
+Subscribe separately to the [National Severe Weather Warnings Service](https://datahub.metoffice.gov.uk/pricing/warnings) free plan. In Skies, open **UK weather warnings → Warning settings**, enable warnings, enter your NSWWS API key and save. Enable notifications there if desired. The Show warnings banner switch is independent of notifications and warning polling; the warnings page remains accessible from the forecast pulley. For new users the banner is initially hidden until warnings are enabled.
 
 Warnings work with either forecast provider. Keep both API keys private and never include them in a bug report.
 
@@ -105,7 +105,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[1.1.0 release notes](docs/releases/1.1.0.md) · [1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
+[1.2.0 release notes](docs/releases/1.2.0.md) · [1.1.0 release notes](docs/releases/1.1.0.md) · [1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 

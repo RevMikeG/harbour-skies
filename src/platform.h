@@ -84,7 +84,7 @@ signals:
 private:
     Sailfish::Secrets::SecretManager manager;
     static bool validSlot(const QString &slot) {
-        return slot == QStringLiteral("forecast") || slot == QStringLiteral("warnings");
+        return slot == QStringLiteral("forecast") || slot == QStringLiteral("warnings") || slot == QStringLiteral("maps");
     }
     static QString nameFor(const QString &slot) {
         return QStringLiteral("uk.mike-green.harbour-skies.") + slot;

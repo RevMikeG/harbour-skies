@@ -28,9 +28,9 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ### Weather at a glance
 
 - Current forecast conditions, feels-like temperature and up to seven days of forecasts.
-- Scrollable hourly forecasts with precipitation probability and expected precipitation in millimetres.
+- Scrollable hourly forecasts with precipitation probability, expected precipitation in millimetres, wind speed and compass direction.
 - Temperature and precipitation graphs with labelled axes and tap-to-inspect forecast values.
-- Detailed daily forecasts, wind direction, wind speed, gusts, humidity, pressure, visibility and UV index where supplied.
+- Seven-day wind summaries: Met Office midday wind, or Open-Meteo maximum wind and dominant direction. Daily detail includes wind gusts and individual hourly wind readings.
 - Sunrise and sunset times, including locally calculated times for Met Office forecasts.
 - Configurable Celsius/Fahrenheit, wind speed and distance units.
 - Native Sailfish active cover with a quick refresh action, high/low temperatures and the next measurable precipitation when available.
@@ -64,7 +64,7 @@ Radar is an optional feature showing observed rainfall rather than predicted rai
 
 ## Getting started
 
-**Skies 1.0.0** is the first stable production version of Skies.
+**Skies 1.1.0** adds wind speeds and directions to hourly and daily forecasts, and wind details to each day's forecast.
 
 Skies targets Sailfish OS 5.x. Packages target aarch64, armv7hl and i486. Physical device testing has focused on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -105,7 +105,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
+[1.1.0 release notes](docs/releases/1.1.0.md) · [1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 

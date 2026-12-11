@@ -29,7 +29,7 @@ function parse(hdata,ddata,now) {
         if(t<now) continue
         hours.push({time:iso(t),epoch:t,temperature:h.screenTemperature,feelsLike:h.feelsLikeTemperature,
             code:code(h.significantWeatherCode),rain:h.probOfPrecipitation,precipitation:valid(h.totalPrecipAmount)&&h.totalPrecipAmount>=0?h.totalPrecipAmount:null,visibility:h.visibility,
-            wind:scale(h.windSpeed10m,2.236936292),gusts:scale(h.windGustSpeed10m,2.236936292),night:night(h.significantWeatherCode)})
+            wind:scale(h.windSpeed10m,2.236936292),windDirection:valid(h.windDirectionFrom10m)?h.windDirectionFrom10m:null,gusts:scale(h.windGustSpeed10m,2.236936292),night:night(h.significantWeatherCode)})
     }
     for(var j=0;j<ds.length;j++) {
         var d=ds[j], dt=epoch(d.time)
@@ -40,7 +40,7 @@ function parse(hdata,ddata,now) {
         days.push({date:date,code:code(valid(d.daySignificantWeatherCode)?d.daySignificantWeatherCode:d.nightSignificantWeatherCode),
             high:d.dayMaxScreenTemperature,low:d.nightMinScreenTemperature,
             rain:valid(a)&&valid(b)?Math.max(a,b):valid(a)?a:valid(b)?b:null,
-            sunrise:null,sunset:null,wind:scale(d.midday10MWindSpeed,2.236936292),gusts:null,windLabel:"Midday wind"})
+            sunrise:null,sunset:null,wind:scale(d.midday10MWindSpeed,2.236936292),windDirection:valid(d.midday10MWindDirection)?d.midday10MWindDirection:null,gusts:scale(d.midday10MWindGust,2.236936292),windLabel:"Midday wind"})
     }
     if(!best || distance>5400000 || !hours.length || !days.length) throw new Error("Met Office forecast is incomplete or out of date")
     var c={time:iso(epoch(best.time)),temperature_2m:best.screenTemperature,apparent_temperature:best.feelsLikeTemperature,

@@ -7,8 +7,9 @@ function description(code) {
 }
 function value(n,suffix) { return n === null || n === undefined || !isFinite(n) ? "—" : Math.round(n)+(suffix||"") }
 function temperature(n) { return value(n,"°") }
+function knownDirection(n) { return typeof n === "number" && isFinite(n) && n >= 0 && n <= 360 }
 function direction(n) {
-    if (n === null || n === undefined || !isFinite(n)) return "—"
+    if (!knownDirection(n)) return "—"
     return ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(((n%360+360)%360)/22.5)%16]
 }
 function clock(t) { return t ? t.substring(11,16) : "—" }

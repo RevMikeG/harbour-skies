@@ -83,3 +83,6 @@ Guard the active cover warning label when no warning exists. Log numeric Sailfis
 
 ### 1.1.0 (build 3)
 Handle Sailfish Secrets error 47 (standalone secret already exists). Read existing credentials before saving; unchanged values succeed without rewriting. Changed values are stored under a fresh owner-only encrypted identifier before atomically committing a non-secret reference and retiring the old entry. Original identifiers remain readable for upgrades. Failed saves can be retried even if the entered key has not changed. No new plaintext credential storage. SDK and device regression checks pending.
+
+## 1.2.0 (build 1, development)
+Add a separate native forecast map viewer using the Met Office DataHub Map Images API, a third encrypted key slot, order and layer discovery, dated run-aware frames, timeline playback, HTTPS downloads with no credential forwarding on redirects, and a bounded session image cache. Retain the existing RainViewer/OSM map. Catalogue fixtures cover hourly and coarser time steps. SDK, authenticated image rendering, legends, provider-specific release permissions and device validation pending.

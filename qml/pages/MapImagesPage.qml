@@ -215,9 +215,9 @@ Page {
             }
             Row {
                 anchors.horizontalCenter:parent.horizontalCenter;spacing:Theme.paddingSmall;visible:page.frames.length>0
-                Button {text:"−";enabled:page.mapZoom>1;onClicked:page.mapZoom=Math.max(1,page.mapZoom-0.5)}
-                Button {text:qsTr("Reset zoom");onClicked:page.mapZoom=1}
-                Button {text:"+";enabled:page.mapZoom<4;onClicked:page.mapZoom=Math.min(4,page.mapZoom+0.5)}
+                Button {width:Theme.itemSizeMedium;text:"−";enabled:page.mapZoom>1;onClicked:page.mapZoom=Math.max(1,page.mapZoom-0.5)}
+                Button {text:qsTr("Reset zoom");onClicked:{page.mapZoom=1;mapViewport.contentX=0;mapViewport.contentY=0}}
+                Button {width:Theme.itemSizeMedium;text:"+";enabled:page.mapZoom<4;onClicked:page.mapZoom=Math.min(4,page.mapZoom+0.5)}
             }
             Slider {
                 id:timeline;width:parent.width;visible:page.frames.length>1
@@ -235,7 +235,7 @@ Page {
                 x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
                 visible:page.frames.length>0
                 Button {width:(parent.width-2*parent.spacing)/3;text:qsTr("Previous");enabled:page.frameIndex>0;onClicked:{page.playing=false;page.showFrame(page.frameIndex-1)}}
-                Button {width:(parent.width-2*parent.spacing)/3;text:page.playing?qsTr("Pause"):qsTr("Play");enabled:page.frames.length>1&&!page.loading&&forecastImage.status===Image.Ready;onClicked:{if(page.playing)page.playing=false;else{if(page.frameIndex===page.frames.length-1)page.showFrame(0);page.playing=true}}}
+                Button {width:(parent.width-2*parent.spacing)/3;text:page.playing?qsTr("Pause"):qsTr("Play");enabled:page.playing||(page.frames.length>1&&!page.loading&&forecastImage.status===Image.Ready);onClicked:{if(page.playing)page.playing=false;else{if(page.frameIndex===page.frames.length-1)page.showFrame(0);page.playing=true}}}
                 Button {width:(parent.width-2*parent.spacing)/3;text:qsTr("Next");enabled:page.frameIndex+1<page.frames.length;onClicked:{page.playing=false;page.showFrame(page.frameIndex+1)}}
             }
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;size:BusyIndicatorSize.Large;running:page.keyBusy||(page.loading&&page.frames.length===0);visible:running}

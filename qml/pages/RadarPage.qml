@@ -8,6 +8,7 @@ Page {
     property var weather
     property var warnings
     allowedOrientations: Orientation.All
+    // Forecast images have their own projection; open them in a separate view.
     property bool radarEnabled:false
     property bool showWarnings:true
     property bool showCoverage:true

@@ -4,13 +4,14 @@ Dialog {
     id:dialog
     property var warnings
     canAccept:!warnings.keyBusy&&(!enable.checked||key.text.trim().length>0)
-    onAccepted:{warnings.configureAlerts(notify.checked,scope.currentIndex===0,["YELLOW","AMBER","RED"][severity.currentIndex]);warnings.configure(key.text,enable.checked)}
+    onAccepted:{warnings.configureAlerts(notify.checked,scope.currentIndex===0,["YELLOW","AMBER","RED"][severity.currentIndex]);warnings.configure(key.text,enable.checked,banner.checked)}
     SilicaFlickable {
         anchors.fill:parent;contentHeight:content.height+Theme.paddingLarge
         Column {
             id:content;width:parent.width;spacing:Theme.paddingMedium
             DialogHeader {title: qsTr("UK weather warnings");acceptText: qsTr("Save")}
             TextSwitch {id:enable;text: qsTr("Enable official warnings");checked:warnings.enabled;description: qsTr("Check every minute in the foreground.")}
+            TextSwitch {id:banner;text:qsTr("Show warnings banner");description:qsTr("Display UK weather warnings on the main forecast page. Notifications are unchanged.");checked:warnings.bannerPreference===null?enable.checked:warnings.showBanner}
             TextField {id:key;width:parent.width;label: qsTr("NSWWS API key");placeholderText: qsTr("Paste warnings subscription key");text:warnings.apiKey;echoMode:TextInput.Password;inputMethodHints:Qt.ImhSensitiveData|Qt.ImhNoPredictiveText|Qt.ImhNoAutoUppercase}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall;text:qsTr("Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored using Sailfish Secrets. All UK warning boundaries are downloaded; your saved coordinates are compared on-device.")}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?qsTr("Accessing Sailfish Secrets…"):warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}

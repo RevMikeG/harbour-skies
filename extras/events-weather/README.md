@@ -1,16 +1,16 @@
-# Skies Events Integration 1.0.0 — device-test candidate
+# Skies Events Integration 1.0.0
 
 An optional, independent weather backend for the native Sailfish OS Events view and Weather app. Based on the maintainer's working device backend, adapted from Sailfish Weather. Open-Meteo automatically selects suitable models for the requested coordinates. No Met Office API key or standalone Skies RPM is needed. Provider icons use Sailfish's native Open-Meteo theme assets.
 
 ## Compatibility
 
-Requires Sailfish Weather's dynamically discovered backend API and installed helpers BackendUtils.js, GeoNames.js and WeatherTypeDescriptions.js. The original UKMO backend was tested by the maintainer on Sailfish OS 5.2.0.22; this revised automatic-model version and the installer still require device validation. Older releases may not support this API. The installer checks prerequisites, not full OS compatibility. If the stock Weather app already offers a suitable Open-Meteo provider, this add-on is optional.
+Requires Sailfish Weather's dynamically discovered backend API and installed helpers BackendUtils.js, GeoNames.js and WeatherTypeDescriptions.js. The maintainer reports successful device testing of the revised automatic-model integration on the Jolla used for development (Sailfish OS 5.2.0.22). Broader OS and device compatibility is not established. Older releases may not support this API. The installer checks prerequisites, not full OS compatibility. If the stock Weather app already offers a suitable Open-Meteo provider, this add-on is optional.
 
 This is a separate manual system add-on, not part of the Harbour-validated Skies RPM. It needs developer mode/root to install. It adds only SkiesBackend.qml to the native backend directory; it does not patch Lipstick, WeatherBanner, existing system QML, or the kernel. No background GPS checks, per-location model override, UK warnings or standalone Skies settings integration are included.
 
 ## Install
 
-Download/extract this directory (all files together) onto the Jolla, e.g. Downloads/skies-events-weather. Review the scripts before running them. In Terminal:
+Download the separate Events integration ZIP from [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) when available, or obtain this directory from the repository. Extract this directory (all files together) onto the Jolla, e.g. Downloads/skies-events-weather. Review the scripts before running them. In Terminal:
 
     cd ~/Downloads/skies-events-weather
     devel-su sh install.sh
@@ -34,7 +34,7 @@ Weather coordinates are sent to Open-Meteo; town searches use Open-Meteo geocodi
 
 Backend: BSD-3-Clause, copyright notices and full terms in SkiesBackend.qml; original project https://github.com/sailfishos/sailfish-weather. Installer scripts: MIT (repository LICENSE). Independent project, not endorsed by Jolla or Open-Meteo.
 
-## Device test before public distribution
+## Recommended checks on other devices
 
 - Install over an existing working custom backend, reboot, confirm provider/locations still present.
 - Verify UK and international current/hourly/daily forecasts, search and Events view.

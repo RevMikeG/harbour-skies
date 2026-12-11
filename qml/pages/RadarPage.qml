@@ -102,6 +102,7 @@ Page {
     Column {
         id:header;width:parent.width
         PageHeader {title: qsTr("Weather map");description:weather.locationName}
+        Button {anchors.horizontalCenter:parent.horizontalCenter;text:qsTr("Forecast maps");onClicked:{page.playing=false;pageStack.push(Qt.resolvedUrl("MapImagesPage.qml"),{weather:page.weather})}}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
             Button {width:(parent.width-parent.spacing)/2;text: qsTr("Centre");onClicked:{page.playing=false;page.recenter()}}

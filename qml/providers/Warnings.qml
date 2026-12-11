@@ -93,7 +93,7 @@ QtObject {
     }
     function configure(key,on){
         if(keyBusy)return
-        cancel();var next=key.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""
+        cancel();var next=key.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
         apiKey=next;enabled=on;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
         saveSettings()
         if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("warnings",next)}

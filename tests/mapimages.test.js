@@ -20,6 +20,7 @@ for(const [hours,count] of [[hourly,534],[coarse,318]]){
     assert.equal(data.orderDetails.files.length,count);
     const result=maps.catalogue(data);
     assert.equal(result.length,3);
+    assert.equal(maps.catalogue(data.orderDetails)[0].frames.length,hours.length);
     assert.equal(result[0].frames.length,hours.length);
     assert.equal(result[0].frames.at(-1).hour,168);
     assert.equal(result[0].frames[0].id,"mean_sea_level_pressure_ts0_"+stamp);

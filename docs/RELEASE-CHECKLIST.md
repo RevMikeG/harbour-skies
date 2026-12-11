@@ -35,3 +35,23 @@
 - [ ] DWD opt-in defaults off; no calls when disabled. Test forecast-only, radar-only, combined timeline, Latest, play/pause, scrub, panning, zoom, landscape, outside/partial domain, model-run changes and stale/failed/empty responses. Verify exact Web Mercator alignment and PNG palette against legend, GPU shader fallback and performance. Confirm one-hour accumulation labels, no false radar/forecast equivalence.
 - [ ] Check DWD and RainViewer independent request budgets, cache behaviour, user agent and credits; no credential transmission to map providers. Review German translations and privacy. No changes to optional native Events integration.
 - [ ] Release only after on-device regression checks and Harbour validation; main remains stable until explicit approval.
+
+### 1.3.0 Beta 1 device results — 11 December 2026
+
+Maintainer-reported on-device test results for 1.3.0-1 (development candidate). All 13 listed checks passed:
+
+- [x] Existing saved locations and settings retained.
+- [x] Existing Met Office keys retained.
+- [x] Ordinary weather forecasts working.
+- [x] Historical radar still working.
+- [x] Predicted precipitation displays.
+- [x] Timeline moves between observed and predicted frames.
+- [x] Forecast colours and legend match.
+- [x] Map alignment correct when panning and zooming.
+- [x] UK warning polygons still display.
+- [x] Playback works correctly.
+- [x] Minimise and restore without losing imagery.
+- [x] Offline and unavailable-data handling.
+- [x] German localisation.
+
+The broader release gates above remain open until the remaining specific scenarios, automated tests, provider review and architecture-specific build/Harbour results are confirmed. No public release or merge is implied by this record.

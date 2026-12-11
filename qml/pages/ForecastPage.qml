@@ -18,7 +18,6 @@ Page {
             MenuItem {text: qsTr("UK weather warnings");onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})}
             MenuItem { text: qsTr("Settings"); onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),{weather:weather}) }
             MenuItem { text: qsTr("Locations"); onClicked: pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather}) }
-            MenuItem { text: qsTr("About Skies"); onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml")) }
             MenuItem { text: qsTr("Refresh weather"); onClicked: {weather.refresh();warnings.refresh()} }
         }
         Column {
@@ -48,7 +47,8 @@ Page {
             }
             Label {width:parent.width;visible:weather.locations.length>1;text: qsTr("Swipe the place heading to switch locations");horizontalAlignment:Text.AlignHCenter;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
             BackgroundItem {
-                width:parent.width;height:Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium)
+                visible:page.warnings.showBanner
+                width:parent.width;height:visible?Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium):0
                 onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})
                 Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
                 Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":qsTr("Last known · "))+page.warnings.localWarnings[0].level+qsTr(" warning · ")+page.warnings.localWarnings.length+qsTr(" for ")+weather.locationName:page.warnings.stateText}

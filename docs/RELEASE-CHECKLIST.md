@@ -25,3 +25,43 @@
 - [ ] Compare new icon in app grid with native Sailfish icons. Rerun Harbour validator and build matching RPMs before replacing store submissions.
 
 - [ ] Publish v0.9.1 as a normal GitHub release titled Skies 0.9.1 after validating the final RPMs. Use plain 0.9.1 in store listings.
+
+## 1.3.0 precipitation regression gate (unreleased)
+
+- [ ] Run every existing JS fixture plus dwd-forecast.test.js; build and validate all intended architectures before release.
+- [ ] Upgrade from 1.2.0: retain saved places, per-location automatic/manual model choice and isolated caches; Met Office direct forecasts unaffected. Verify GPS, offline data, units, wind/UV, graphs and cover.
+- [ ] Verify both secure key slots survive upgrade, unchanged and replaced keys can be saved, notifications open the warning, duplicate alerts suppressed, warning banner can be hidden independently; main pulley still at most five items, About in Settings.
+- [ ] Check observed radar opt-in/coverage/attribution, map pan/pinch/rotation, warning polygons and marker alignment; minimise/restore/lock and offline cases.
+- [ ] DWD opt-in defaults off; no calls when disabled. Test forecast-only, radar-only, combined timeline, Latest, play/pause, scrub, panning, zoom, landscape, outside/partial domain, model-run changes and stale/failed/empty responses. Verify exact Web Mercator alignment and PNG palette against legend, GPU shader fallback and performance. Confirm one-hour accumulation labels, no false radar/forecast equivalence.
+- [ ] Check DWD and RainViewer independent request budgets, cache behaviour, user agent and credits; no credential transmission to map providers. Review German translations and privacy. No changes to optional native Events integration.
+- [ ] Release only after on-device regression checks and Harbour validation; main remains stable until explicit approval.
+
+### 1.3.0 Beta 1 device results — 11 December 2026
+
+Maintainer-reported on-device test results for 1.3.0-1 (development candidate). All 13 listed checks passed:
+
+- [x] Existing saved locations and settings retained.
+- [x] Existing Met Office keys retained.
+- [x] Ordinary weather forecasts working.
+- [x] Historical radar still working.
+- [x] Predicted precipitation displays.
+- [x] Timeline moves between observed and predicted frames.
+- [x] Forecast colours and legend match.
+- [x] Map alignment correct when panning and zooming.
+- [x] UK warning polygons still display.
+- [x] Playback works correctly.
+- [x] Minimise and restore without losing imagery.
+- [x] Offline and unavailable-data handling.
+- [x] German localisation.
+
+The broader release gates above remain open until the remaining specific scenarios, automated tests, provider review and architecture-specific build/Harbour results are confirmed. No public release or merge is implied by this record.
+
+### Architecture validation — 11 December 2026
+
+Maintainer reports all three 1.3.0-1 architecture builds passed Harbour validation:
+
+- [x] aarch64
+- [x] armv7hl
+- [x] i486
+
+This does not imply physical-device testing on all architectures or a completed provider review. The scheduled publication still requires an approved draft with matching build commit and checksums.

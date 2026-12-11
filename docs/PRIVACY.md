@@ -1,6 +1,6 @@
 # Skies privacy notice
 
-Last updated: 11 December 2026 · Version 1.0.0
+Last updated: 11 December 2026 · Version 1.3.0 (development)
 
 Skies is an independent Sailfish OS weather application maintained by Mike Green. It has no Skies account, advertising, analytics SDK or developer-operated weather proxy. It communicates directly with the services needed for the features you choose.
 
@@ -20,12 +20,13 @@ Location permission enables an explicitly requested GPS fix. Skies does not cont
 | BigDataCloud | Current GPS coordinates rounded to four decimal places, only when optional place naming is enabled for a fix | Nearby locality name |
 | OpenStreetMap tile service | Map tile coordinates | Base map |
 | RainViewer (optional) | Radar frame and tile coordinates | Observed radar |
+| DWD (optional, separately enabled) | Map bounds, image size, model-run and forecast timestamps | Predicted precipitation (ICON-EU) |
 
 All these services may also receive your IP address and ordinary network metadata. Their own privacy policies, retention and terms apply. Skies does not control their logging. Links to provider information are in [Data sources](DATA-SOURCES.md). Opening external links invokes the browser; GitHub handles issues and downloads independently of Skies.
 
 ## Your choices
 
-Disable optional warnings, notifications and radar in the app; decline location permission or use manual search. Remove unwanted saved locations from Locations. Change or revoke API keys in DataHub. Application data and the Sailfish Secrets entries have separate lifecycles: use device storage controls and revoke credentials at the provider if you are retiring the app. Uninstallation alone is not a verified secure-erasure procedure.
+Disable optional warnings, notifications, radar and predicted precipitation in the app; decline location permission or use manual search. Remove unwanted saved locations from Locations. Change or revoke API keys in DataHub. Application data and the Sailfish Secrets entries have separate lifecycles: use device storage controls and revoke credentials at the provider if you are retiring the app. Uninstallation alone is not a verified secure-erasure procedure.
 
 Do not include API keys, precise coordinates, home locations or unredacted logs in public issue reports. For privacy questions, contact the maintainer via [GitHub](https://github.com/RevMikeG). Please do not post sensitive information in an issue.
 

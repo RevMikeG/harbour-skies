@@ -2,6 +2,7 @@ import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components"
 import "../components/RadarMap.js" as Geo
+import "../components/DwdForecast.js" as Dwd
 
 Page {
     id: page
@@ -11,6 +12,17 @@ Page {
     property bool radarEnabled:false
     property bool showWarnings:true
     property bool showCoverage:true
+    property bool forecastEnabled:false
+    property var pastFrames:[]
+    property var forecastFrames:[]
+    property var forecastRequest:null
+    property bool forecastLoading:false
+    property string forecastError:""
+    property real lastForecastFetch:0
+    property bool updatingFrames:false
+    readonly property bool mapEnabled:radarEnabled||forecastEnabled
+    readonly property bool predicted:!!frame&&frame.kind==="forecast"
+    readonly property var forecastView:Dwd.viewport(centerX,centerY,world,map.width,map.height)
     property var frames:[]
     property int frameIndex:-1
     property bool playing:false
@@ -46,6 +58,55 @@ Page {
         playing=false
         zoom=Math.max(2,Math.min(7,zoom+delta))
     }
+    function rebuildFrames(preferLatest){
+        var old=frame
+        updatingFrames=true
+        frames=(radarEnabled?pastFrames:[]).concat(forecastEnabled?forecastFrames:[])
+        var target=radarEnabled&&pastFrames.length?pastFrames.length-1:frames.length?0:-1
+        if(!preferLatest&&old)for(var i=0;i<frames.length;i++)
+            if(frames[i].time===old.time&&frames[i].kind===old.kind){target=i;break}
+        frameIndex=target
+        updatingFrames=false
+    }
+    function refreshForecast(){
+        if(!forecastEnabled||forecastLoading||Date.now()-lastForecastFetch<60000)return
+        forecastLoading=true;forecastError="";lastForecastFetch=Date.now()
+        var xhr=new XMLHttpRequest();forecastRequest=xhr
+        xhr.onreadystatechange=function(){
+            if(xhr.readyState!==XMLHttpRequest.DONE||page.forecastRequest!==xhr)return
+            forecastTimeout.stop();forecastRequest=null;forecastLoading=false
+            try{
+                if(xhr.status!==200)throw Error("HTTP "+xhr.status)
+                forecastFrames=Dwd.manifest(xhr.responseText,Date.now())
+                rebuildFrames(false)
+            }catch(e){forecastError=qsTr("DWD forecast unavailable")}
+        }
+        try{xhr.open("GET",Dwd.capabilitiesUrl);forecastTimeout.start();xhr.send()}
+        catch(e){stopForecast();forecastError=qsTr("DWD forecast unavailable")}
+    }
+    function stopForecast(){
+        forecastTimeout.stop()
+        var old=forecastRequest;forecastRequest=null
+        if(old)old.abort()
+        forecastLoading=false
+    }
+    function applyLayers(radar,forecast,warn,coverage){
+        playing=false
+        radarEnabled=radar;forecastEnabled=forecast;showWarnings=warn;showCoverage=coverage
+        weather.put("radarOptIn",radar)
+        weather.put("radarLayers",{warnings:warn,coverage:coverage,forecast:forecast})
+        if(!radar){stopRequest();pastFrames=[];errorMessage="";lastFetch=0}
+        if(!forecast){stopForecast();forecastFrames=[];forecastError="";lastForecastFetch=0}
+        rebuildFrames(false)
+        if(radar)refresh()
+        if(forecast)refreshForecast()
+    }
+    function activeFrameState(){
+        if(!frame)return "unavailable"
+        if(!predicted)return tileState("radar")
+        if(!forecastView)return "unavailable"
+        return forecastTile.status===Image.Error?"error":forecastTile.status===Image.Ready?"ready":"loading"
+    }
     function refresh(){
         if(!radarEnabled||loading||Date.now()-lastFetch<60000)return
         playing=false;errorMessage="";loading=true;lastFetch=Date.now()
@@ -56,7 +117,8 @@ Page {
             try{
                 if(xhr.status!==200)throw Error(qsTr("Radar feed unavailable (")+xhr.status+")")
                 var updated=Geo.manifest(JSON.parse(xhr.responseText),Date.now())
-                frames=updated;frameIndex=frames.length-1;now=Date.now()
+                var firstRadar=!pastFrames.length
+                pastFrames=updated;rebuildFrames(firstRadar);now=Date.now()
             }catch(e){errorMessage=e.message}
         }
         try{xhr.open("GET","https://api.rainviewer.com/public/weather-maps.json");timeout.start();xhr.send()}
@@ -75,7 +137,7 @@ Page {
     }
     function updateTiles(){
         revision++
-        if(radarEnabled&&frame&&tileState("radar")==="error")playing=false
+        if(frame&&activeFrameState()==="error")playing=false
     }
     function retryTiles(){retrying=true;retryTimer.restart()}
     function stopRequest(){timeout.stop();var old=request;request=null;if(old)old.abort();loading=false}
@@ -83,19 +145,26 @@ Page {
         recenter()
         radarEnabled=weather.get("radarOptIn")===true
         var layers=weather.get("radarLayers")
-        if(layers){showWarnings=layers.warnings!==false;showCoverage=layers.coverage!==false}
+        if(layers){showWarnings=layers.warnings!==false;showCoverage=layers.coverage!==false;forecastEnabled=layers.forecast===true}
         if(radarEnabled)refresh()
+        if(forecastEnabled)refreshForecast()
     }
-    Component.onDestruction:stopRequest()
+    Component.onDestruction:{stopRequest();stopForecast()}
     onStatusChanged:if(status!==PageStatus.Active)playing=false
     Timer {id:retryTimer;interval:150;onTriggered:page.retrying=false}
     Timer {id:timeout;interval:20000;onTriggered:{page.stopRequest();page.errorMessage=qsTr("Radar request timed out.")}}
-    Timer {interval:60000;repeat:true;running:page.status===PageStatus.Active&&page.radarEnabled&&Qt.application.state===Qt.ApplicationActive;onTriggered:{page.now=Date.now();if(!page.playing&&page.now-page.lastFetch>300000)page.refresh()}}
+    Timer {id:forecastTimeout;interval:45000;onTriggered:{page.stopForecast();page.forecastError=qsTr("DWD forecast request timed out.")}}
+    Timer {interval:60000;repeat:true;running:page.status===PageStatus.Active&&page.mapEnabled&&Qt.application.state===Qt.ApplicationActive;onTriggered:{
+        page.now=Date.now()
+        if(!page.playing&&page.now-page.lastFetch>300000)page.refresh()
+        if(!page.playing&&page.now-page.lastForecastFetch>900000)page.refreshForecast()
+    }}
     Timer {
-        interval:650;repeat:true;running:page.playing&&page.status===PageStatus.Active&&Qt.application.state===Qt.ApplicationActive
+        interval:page.predicted?1500:650;repeat:true;running:page.playing&&page.status===PageStatus.Active&&Qt.application.state===Qt.ApplicationActive
         onTriggered:{
-            if(page.tileState("radar")==="error"){page.playing=false;return}
-            if(page.tileState("radar")==="ready")page.frameIndex=(page.frameIndex+1)%page.frames.length
+            var state=page.activeFrameState()
+            if(state==="error"||state==="unavailable"){page.playing=false;return}
+            if(state==="ready"&&page.frames.length>1)page.frameIndex=(page.frameIndex+1)%page.frames.length
         }
     }
     Column {
@@ -108,7 +177,13 @@ Page {
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
-            text:page.radarEnabled?(page.errorMessage!==""?page.errorMessage:page.loading?qsTr("Checking radar…"):page.frame?qsTr("Observed radar · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.frames[page.frames.length-1].time*1000>1800000?qsTr(" · stale"):""):qsTr("No radar available")):qsTr("Radar disabled · enable in Layers")
+            text:page.predicted?qsTr("ICON-EU forecast · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.frame.run*1000>43200000?qsTr(" · stale"):""):page.radarEnabled?(page.errorMessage!==""?page.errorMessage:page.loading?qsTr("Checking radar…"):page.frame?qsTr("Observed radar · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.pastFrames[page.pastFrames.length-1].time*1000>1800000?qsTr(" · stale"):""):qsTr("No radar available")):page.forecastEnabled?qsTr("No forecast available"):qsTr("Radar disabled · enable in Layers")
+        }
+        Label {
+            x:Theme.horizontalPageMargin;width:parent.width-2*x
+            visible:page.forecastEnabled
+            wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
+            text:page.forecastError!==""?page.forecastError:page.forecastLoading?qsTr("Checking DWD forecast…"):page.predicted?qsTr("Model run · ")+Qt.formatDateTime(new Date(page.frame.run*1000),"ddd hh:mm")+qsTr(" (device time)"):qsTr("DWD forecast enabled")
         }
     }
     Rectangle {
@@ -129,14 +204,40 @@ Page {
                     }
                     Image {
                         id:radarTile;anchors.fill:parent;cache:true;asynchronous:true
-                        source:page.radarEnabled&&!page.retrying&&page.frame?Geo.radarUrl(page.frame,page.zoom,modelData.x,modelData.y):""
+                        source:page.radarEnabled&&!page.retrying&&page.frame&&!page.predicted?Geo.radarUrl(page.frame,page.zoom,modelData.x,modelData.y):""
                         opacity:0.82;onStatusChanged:page.updateTiles()
                     }
                     Image {
                         id:coverageTile;anchors.fill:parent;cache:true;asynchronous:true
-                        source:page.radarEnabled&&!page.retrying&&page.showCoverage&&page.frame?Geo.coverageUrl(page.zoom,modelData.x,modelData.y):""
+                        source:page.radarEnabled&&!page.retrying&&page.showCoverage&&page.frame&&!page.predicted?Geo.coverageUrl(page.zoom,modelData.x,modelData.y):""
                         opacity:0.42;onStatusChanged:page.updateTiles()
                     }
+                }
+            }
+            Item {
+                id:forecastOverlay
+                visible:page.predicted&&page.forecastEnabled&&!!page.forecastView
+                x:page.forecastView?page.forecastView.x:0
+                y:page.forecastView?page.forecastView.y:0
+                width:page.forecastView?page.forecastView.w:0
+                height:page.forecastView?page.forecastView.h:0
+                opacity:0.82
+                Image {
+                    id:forecastTile;anchors.fill:parent
+                    source:page.predicted&&page.forecastEnabled&&!page.retrying?Dwd.mapUrl(page.frame,page.forecastView):""
+                    cache:true;asynchronous:true;smooth:false
+                    visible:forecastPalette.status===ShaderEffect.Error
+                    onStatusChanged:page.updateTiles()
+                }
+                ShaderEffect {
+                    id:forecastPalette;anchors.fill:parent
+                    property variant source:forecastTile
+                    visible:forecastTile.status===Image.Ready&&status!==ShaderEffect.Error
+                    fragmentShader:Dwd.shader()
+                }
+                Rectangle {
+                    anchors.fill:parent;color:"transparent";border.width:2;border.color:"#505050"
+                    visible:!!page.forecastView&&page.forecastView.partial
                 }
             }
             ResumeCanvas {
@@ -204,6 +305,13 @@ Page {
                     var r=page.revision
                     var base=page.tileState("base"),radar=page.tileState("radar"),coverage=page.tileState("coverage")
                     if(base==="error")return qsTr("Base map unavailable")
+                    if(page.predicted){
+                        if(!page.forecastView)return qsTr("Outside ICON-EU forecast coverage")
+                        if(forecastTile.status===Image.Error)return qsTr("Forecast map unavailable / rate limited")
+                        if(forecastTile.status!==Image.Ready)return qsTr("Loading forecast map…")
+                        if(page.forecastView.partial)return qsTr("Forecast only inside outlined area")
+                        return qsTr("Zoom ")+page.zoom+(page.showWarnings&&!warnings.fresh?qsTr(" · warning data not current"):"")
+                    }
                     if(page.radarEnabled&&page.frame&&radar==="error")return qsTr("Radar tiles unavailable / rate limited")
                     if(page.radarEnabled&&page.frame&&radar==="loading")return qsTr("Loading radar tiles…")
                     if(page.radarEnabled&&page.frame&&page.showCoverage&&coverage==="error")return qsTr("Radar coverage unknown")
@@ -213,22 +321,43 @@ Page {
         }
         Rectangle {
             anchors.bottom:parent.bottom;anchors.right:parent.right;color:"#efffffff";width:Math.min(parent.width,attribution.implicitWidth+Theme.paddingSmall);height:attribution.implicitHeight+4
-            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.radarEnabled?" · Weather data by RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
+            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.predicted?" · DWD / ICON-EU"+(forecastPalette.status===ShaderEffect.Error?"":" · "+qsTr("Recoloured")):page.radarEnabled?" · Weather data by RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
             MouseArea {anchors.fill:parent;onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
     }
     Column {
         id:controls;anchors.bottom:parent.bottom;width:parent.width;spacing:Theme.paddingSmall
-        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.radarEnabled&&page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):qsTr("Radar history");onValueChanged:if(page.frames.length && Math.round(value)!==page.frameIndex){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
+        Slider {id:timeline;width:parent.width;minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1;enabled:page.mapEnabled&&page.frames.length>1;value:Math.max(0,page.frameIndex);label:page.frame?Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm"):qsTr("Precipitation timeline");onValueChanged:if(!page.updatingFrames&&page.frames.length && Math.round(value)!==page.frameIndex){page.playing=false;page.frameIndex=Math.min(page.frames.length-1,Math.round(value))}}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
-            Button {width:(parent.width-parent.spacing)/2;enabled:page.radarEnabled&&page.frames.length>1;text:page.playing?qsTr("Pause"):qsTr("Play");onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.tileState("radar")==="error"){page.playing=false;page.errorMessage=qsTr("Radar tiles unavailable; try refreshing after a minute.")}}}}
-            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Latest");enabled:page.radarEnabled;onClicked:{page.playing=false;if(page.frames.length)page.frameIndex=page.frames.length-1;page.retryTiles();page.refresh()}}
+            Button {width:(parent.width-parent.spacing)/2;enabled:page.mapEnabled&&page.frames.length>1;text:page.playing?qsTr("Pause"):qsTr("Play");onClicked:{if(page.playing){page.playing=false}else{page.playing=true;if(page.activeFrameState()==="error"||page.activeFrameState()==="unavailable")page.playing=false}}}
+            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Latest");enabled:page.mapEnabled;onClicked:{page.playing=false;page.rebuildFrames(true);page.retryTiles();page.refresh();page.refreshForecast()}}
         }
         Row {
-            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.radarEnabled
+            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.radarEnabled&&!page.predicted
             Repeater {model:[{c:"#88ddee",t:"15"},{c:"#00a3e0",t:"20"},{c:"#005588",t:"30"},{c:"#ffaa00",t:"40"},{c:"#ff4400",t:"45"}];delegate:Column {width:(controls.width-2*Theme.horizontalPageMargin)/5;Rectangle {width:parent.width;height:Theme.paddingSmall;color:modelData.c}Label {anchors.horizontalCenter:parent.horizontalCenter;text:modelData.t;font.pixelSize:Theme.fontSizeExtraSmall}}}
         }
-        Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:page.radarEnabled?qsTr("Radar reflectivity (dBZ) · ")+(page.showCoverage?qsTr("shaded areas: no coverage"):qsTr("coverage mask off"))+qsTr(" · not a forecast"):qsTr("Pan or pinch to zoom. Warning boundaries appear when available.")}
+        Row {
+            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastPalette.status!==ShaderEffect.Error
+            Repeater {model:Dwd.forecastColours;delegate:Column {
+                width:(controls.width-2*Theme.horizontalPageMargin)/7
+                Rectangle {width:parent.width;height:Theme.paddingSmall;color:modelData}
+                Label {anchors.horizontalCenter:parent.horizontalCenter;text:Dwd.levels[index];font.pixelSize:Theme.fontSizeExtraSmall}
+            }}
+        }
+        Column {
+            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastPalette.status===ShaderEffect.Error
+            Repeater {model:2;delegate:Row {
+                id:nativeRow
+                property int offset:index*7
+                width:parent.width
+                Repeater {model:7;delegate:Column {
+                    width:(controls.width-2*Theme.horizontalPageMargin)/7
+                    Rectangle {width:parent.width;height:Theme.paddingSmall;color:Dwd.nativeColours[nativeRow.offset+index]}
+                    Label {anchors.horizontalCenter:parent.horizontalCenter;text:Dwd.levels[nativeRow.offset+index];font.pixelSize:Theme.fontSizeExtraSmall}
+                }}
+            }}
+        }
+        Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:page.predicted?qsTr("Predicted precipitation (mm/1h) · not observed radar"):page.radarEnabled?qsTr("Radar reflectivity (dBZ) · ")+(page.showCoverage?qsTr("shaded areas: no coverage"):qsTr("coverage mask off"))+qsTr(" · not a forecast"):qsTr("Pan or pinch to zoom. Warning boundaries appear when available.")}
     }
 }

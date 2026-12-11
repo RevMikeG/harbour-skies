@@ -16,10 +16,12 @@
 - [ ] Review checksums, final release notes and store descriptions.
 - [ ] Only after gates: make repository public and publish beta; submit to Harbour when stable. Passing validator is not store approval.
 
-## Beta 2 regression gate
+## 0.9.1 regression gate
 
 - [x] 0.9.0-1: all 17 reported validation checks and seven automated suites passed; all three architectures built; automated credential scans passed.
 - [x] Maintainer reports submission to Harpoon and Jolla Store.
 - [ ] Verify 0.9.1 icons remain visible after repeated minimise/restore, switching apps, cover transitions and lock/unlock, including offline use.
 - [ ] Check daily/hourly symbols, graphs, compass, active cover and map warning outlines; no location switch or extra network refresh should be needed for repaint.
 - [ ] Compare new icon in app grid with native Sailfish icons. Rerun Harbour validator and build matching RPMs before replacing store submissions.
+
+- [ ] Publish v0.9.1 as a normal GitHub release titled Skies 0.9.1 after validating the final RPMs. Use plain 0.9.1 in store listings.

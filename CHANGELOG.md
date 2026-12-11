@@ -54,8 +54,11 @@ Initial German translations (97 messages), English fallback, privacy notice, dat
 ## Beta 1 (0.9.0-1)
 Alpha 8 passed all 11 maintainer-reported device tests, including German and English interfaces, retained keys, maps, warnings and Harbour validation. Expanded German catalogue from 97 to 267 messages, including weather descriptions, UV categories, provider errors, map controls, notification text and help. Official warning text, API identifiers, persisted place identifiers and required attribution are preserved. Updated customer-facing README and illustrated release notes. No new weather features or changed provider permissions. Beta build, device testing, other architecture validation, repository scan and provider permission checks remain pending. No release published.
 
-## Beta 2 (0.9.1-1)
+## 0.9.1 (build 1)
 Fix reported disappearance of weather icons after minimising and restoring Skies. Shared ResumeCanvas repaints on restored availability, visibility and application state, with one coalesced delayed repaint; applies also to active cover, graphs, wind compass and radar warning outline. No extra weather requests are required for this repaint. Redesign launcher artwork using Jolla's circle/square hybrid shape, near-edge base geometry and simple gradient metaphor. Continue generating 86/108/128/172 px PNGs. Previous 0.9.0-1 passed all seven fixture suites, all 17 maintainer validation checks and Harbour validation on aarch64, and built all three architectures. 0.9.1-1 device regression validation pending.
 
-### Beta 2 build 2 (0.9.1-2)
+### 0.9.1 (build 2)
 Refine launcher icon using the maintainer-supplied original Sailfish Apps SVG template and icon library. Rounded hybrid base geometry, radial gradient and translucent overlapping artwork replace the generic badge-style icon. Document template provenance and CC BY 3.0 icon licensing separately from MIT code. Preserve all resume-rendering fixes; device and Harbour regression tests pending.
+
+### 0.9.1 (build 3)
+Use the plain 0.9.1 version in the About page, release notes and store update text; prepare a normal GitHub release rather than a pre-release. Increment RPM release for the changed About page. No additional functional changes. Device regression and packaging checks remain required.

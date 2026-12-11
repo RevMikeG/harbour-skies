@@ -4,7 +4,7 @@
 <p align="center">Your weather, wherever life takes you.</p>
 
 <p align="center">
-  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Development status: beta preparation" src="https://img.shields.io/badge/status-beta-orange"></a>
+  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/RevMikeG/harbour-skies"></a>
   <img alt="Platform: Sailfish OS" src="https://img.shields.io/badge/platform-Sailfish%20OS-1676a5">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
@@ -64,7 +64,7 @@ Radar is an experimental, opt-in feature intended for personal and small-scale c
 
 ## Getting started
 
-**Skies 0.9.0 Beta 1 has passed device testing and Harbour validation on aarch64.** Beta 2 (0.9.1) addresses weather icon restoration after minimising and updates the launcher artwork; testing is pending. Submitted to Harpoon and Jolla Store; approval status not independently confirmed.
+**Skies 0.9.1** addresses weather icon restoration after minimising and introduces revised launcher artwork. The preceding 0.9.0 passed device testing and Harbour validation on aarch64. Submitted to Harpoon and Jolla Store; approval status not independently confirmed.
 
 Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -105,7 +105,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[Beta 2 release notes](docs/releases/0.9.1.md) · [Beta 1 release notes](docs/releases/0.9.0.md)
+[0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 

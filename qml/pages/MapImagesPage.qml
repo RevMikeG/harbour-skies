@@ -87,7 +87,7 @@ Page {
             keyBusy=true;skiesPlatform.readKey("maps")
         }
     }
-    Component.onDestruction:stop()
+    Component.onDestruction:mapImages.cancel()
     onStatusChanged:if(status!==PageStatus.Active){playing=false;scrubTimer.stop()}
     Connections {
         target:skiesPlatform
@@ -218,11 +218,11 @@ Page {
                 }
             }
             Row {
-                anchors.horizontalCenter:parent.horizontalCenter;spacing:Theme.paddingMedium
+                x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
                 visible:page.frames.length>0
-                Button {text:qsTr("Previous");enabled:page.frameIndex>0;onClicked:{page.playing=false;page.showFrame(page.frameIndex-1)}}
-                Button {text:page.playing?qsTr("Pause"):qsTr("Play");enabled:page.frames.length>1&&!page.loading&&forecastImage.status===Image.Ready;onClicked:{if(page.playing)page.playing=false;else{if(page.frameIndex===page.frames.length-1)page.showFrame(0);page.playing=true}}}
-                Button {text:qsTr("Next");enabled:page.frameIndex+1<page.frames.length;onClicked:{page.playing=false;page.showFrame(page.frameIndex+1)}}
+                Button {width:(parent.width-2*parent.spacing)/3;text:qsTr("Previous");enabled:page.frameIndex>0;onClicked:{page.playing=false;page.showFrame(page.frameIndex-1)}}
+                Button {width:(parent.width-2*parent.spacing)/3;text:page.playing?qsTr("Pause"):qsTr("Play");enabled:page.frames.length>1&&!page.loading&&forecastImage.status===Image.Ready;onClicked:{if(page.playing)page.playing=false;else{if(page.frameIndex===page.frames.length-1)page.showFrame(0);page.playing=true}}}
+                Button {width:(parent.width-2*parent.spacing)/3;text:qsTr("Next");enabled:page.frameIndex+1<page.frames.length;onClicked:{page.playing=false;page.showFrame(page.frameIndex+1)}}
             }
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;size:BusyIndicatorSize.Medium;running:page.keyBusy||(page.loading&&page.frames.length===0);visible:running}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.errorMessage!=="";text:page.errorMessage;wrapMode:Text.WordWrap;color:Theme.highlightColor}

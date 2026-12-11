@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="172" viewBox="0 0 172 172">
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="172" viewBox="0 0 86 86">
   <defs>
-    <linearGradient id="sky" x1="12%" y1="5%" x2="95%" y2="100%">
-      <stop offset="0" stop-color="#23C5EB"/>
-      <stop offset="0.56" stop-color="#098AC9"/>
-      <stop offset="1" stop-color="#1556AA"/>
+    <radialGradient id="sky" cx="35%" cy="29%" r="83%">
+      <stop stop-color="#57E2E8"/>
+      <stop offset=".53" stop-color="#18ACDE"/>
+      <stop offset="1" stop-color="#0877D0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#FFFDE3"/>
+      <stop offset="1" stop-color="#FFE29A"/>
     </linearGradient>
-    <linearGradient id="sun" x1="0%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0" stop-color="#FFF5B4"/>
-      <stop offset="1" stop-color="#FFCD5B"/>
+    <linearGradient id="cloud" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#D4F4FC" stop-opacity=".78"/>
     </linearGradient>
-    <linearGradient id="cloud" x1="0%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#CBEAF5"/>
-    </linearGradient>
+    <clipPath id="base"><path d="M84.277 .3H43C19.417 .3 .3 19.418 .3 43v41.277c0 .786 .637 1.423 1.423 1.423H43c23.583 0 42.7-19.118 42.7-42.7V1.723c0-.786-.637-1.423-1.423-1.423z" transform="translate(86 0) scale(-1 1)"/></clipPath>
   </defs>
-  <!-- Sailfish circle/square hybrid; 0.6 px inset at 172 px = 0.3 at 86 px. -->
-  <path d="M0.6 0.6 H86 A85.4 85.4 0 0 1 171.4 86 V171.4 H86 A85.4 85.4 0 0 1 0.6 86 Z" fill="url(#sky)"/>
-  <!-- Distinct sun and flowing cloud, kept within the base shape. -->
-  <g stroke="#FFE6A0" stroke-width="5.4" stroke-linecap="round">
-    <path d="M64 25V17 M64 109V117 M22 67H14 M106 67H114 M34 37L28 31 M94 37L100 31 M34 97L28 103 M94 97L100 103"/>
+  <g clip-path="url(#base)">
+    <rect width="86" height="86" fill="url(#sky)"/>
+    <circle cx="32" cy="30" r="23" fill="#FFF8C6" opacity=".22"/>
+    <circle cx="32" cy="30" r="17" fill="url(#sun)"/>
+    <path d="M12 60c0-7 6-13 13-13 2 0 4 .5 6 1.5 2-10 11-17 21-17 12 0 22 10 22 22v1c7 0 13 6 13 13v10H29C19 77.5 12 70 12 60z" fill="#D5F8FF" opacity=".43"/>
+    <path d="M16 62c0-7 6-12 13-12 2 0 4 .5 6 1.5 3-9 10-14.5 19-14.5 11 0 20 9 20 20h12v13H29c-7 0-13-3-13-8z" fill="url(#cloud)"/>
   </g>
-  <circle cx="64" cy="67" r="29" fill="url(#sun)"/>
-  <path d="M49 132 C35 132 25 122 25 109 C25 97 34 88 46 87 C51 72 65 64 79 65 C96 65 109 76 113 90 C117 88 121 87 126 87 C140 87 151 98 151 111 C151 123 141 132 127 132 Z" fill="url(#cloud)"/>
 </svg>

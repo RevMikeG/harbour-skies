@@ -1,8 +1,8 @@
 Name: harbour-skies
 Version: 0.9.1
-Release: 1
+Release: 2
 Summary: Native weather for Sailfish OS
-License: MIT
+License: MIT and CC-BY-3.0
 URL: https://github.com/RevMikeG/harbour-skies
 Source0: %{name}-%{version}.tar.bz2
 BuildRequires: pkgconfig(sailfishapp)
@@ -34,6 +34,7 @@ lrelease translations/harbour-skies-de.ts -qm harbour-skies-de.qm
 %qmake5_install
 # Harbour permits application-owned files beneath the app's data directory.
 install -D -m 0644 LICENSE %{buildroot}%{_datadir}/%{name}/LICENSE
+install -D -m 0644 docs/ICON-DESIGN.md %{buildroot}%{_datadir}/%{name}/ICON-DESIGN.md
 install -D -m 0644 harbour-skies-de.qm %{buildroot}%{_datadir}/%{name}/translations/harbour-skies-de.qm
 install -D -m 0644 docs/PRIVACY.md %{buildroot}%{_datadir}/%{name}/PRIVACY.md
 install -D -m 0644 docs/DATA-SOURCES.md %{buildroot}%{_datadir}/%{name}/DATA-SOURCES.md

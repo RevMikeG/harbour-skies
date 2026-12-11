@@ -128,6 +128,6 @@ Skies is an independent application and is not affiliated with the Met Office, B
 
 ## Licence
 
-Skies is developed by **Mike Green** and distributed under the [MIT licence](LICENSE). Third-party weather and map data remain subject to their own licences and terms.
+Skies is developed by **Mike Green** and distributed under the [MIT licence](LICENSE). The launcher artwork uses Jolla template geometry and is licensed under CC BY 3.0; see [icon design and credits](docs/ICON-DESIGN.md). Third-party weather and map data remain subject to their own licences and terms.
 
 <p align="center"><strong>Made for Sailfish OS.</strong></p>

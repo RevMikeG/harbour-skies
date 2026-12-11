@@ -4,7 +4,7 @@
 <p align="center">Your weather, wherever life takes you.</p>
 
 <p align="center">
-  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/RevMikeG/harbour-skies"></a>
+  <a href="https://github.com/RevMikeG/harbour-skies/releases"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/RevMikeG/harbour-skies?filter=v*"></a>
   <img alt="Platform: Sailfish OS" src="https://img.shields.io/badge/platform-Sailfish%20OS-1676a5">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
@@ -93,6 +93,12 @@ Warnings work with either forecast provider. Keep both API keys private and neve
 
 Open **Weather map** and select **Layers**. Enable rainfall radar to view recent observed precipitation, and use the timeline or **Play** to animate the available frames. The map itself works without a Met Office subscription.
 
+## Optional native Events weather integration
+
+[Skies Events Integration 1.0.0](extras/events-weather/README.md) adds Skies (Open-Meteo) as a provider for the native Sailfish Weather app and Events view, on compatible Sailfish versions. It uses automatic international model selection and requires no Met Office API key or standalone Skies installation.
+
+This is a separate manual system add-on requiring developer mode, not part of the Harbour-validated RPM. It leaves Lipstick and existing system QML untouched, includes backup and uninstall scripts, and uses the native Weather app's selected location. Automatic GPS tracking is not included. See the [installation and compatibility guide](extras/events-weather/README.md).
+
 ## Privacy
 
 Read the [full privacy notice](docs/PRIVACY.md) for local storage, permissions and provider requests.
@@ -128,6 +134,6 @@ Skies is an independent application and is not affiliated with the Met Office, B
 
 ## Licence
 
-Skies is developed by **Mike Green** and distributed under the [MIT licence](LICENSE). The launcher artwork uses Jolla template geometry and is licensed under CC BY 3.0; see [icon design and credits](docs/ICON-DESIGN.md). Third-party weather and map data remain subject to their own licences and terms.
+Skies is developed by **Mike Green** and distributed under the [MIT licence](LICENSE). The launcher artwork uses Jolla template geometry and is licensed under CC BY 3.0; see [icon design and credits](docs/ICON-DESIGN.md). The optional Events backend is BSD-3-Clause, with its own retained copyright notices. Third-party weather and map data remain subject to their own licences and terms.
 
 <p align="center"><strong>Made for Sailfish OS.</strong></p>

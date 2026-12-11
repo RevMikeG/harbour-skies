@@ -80,3 +80,6 @@ Show hourly wind speeds and wind-from compass directions on the overview, daily 
 
 ### 1.1.0 (build 2)
 Guard the active cover warning label when no warning exists. Log numeric Sailfish Secrets read/store failure codes and the affected credential slot only; never log credential values. Keep existing storage identifiers and encryption settings unchanged. Device diagnosis pending.
+
+### 1.1.0 (build 3)
+Handle Sailfish Secrets error 47 (standalone secret already exists). Read existing credentials before saving; unchanged values succeed without rewriting. Changed values are stored under a fresh owner-only encrypted identifier before atomically committing a non-secret reference and retiring the old entry. Original identifiers remain readable for upgrades. Failed saves can be retried even if the entered key has not changed. No new plaintext credential storage. SDK and device regression checks pending.

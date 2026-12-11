@@ -2,6 +2,7 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de" sourcelanguage="en">
 <context><name>ForecastPage</name>
+  <message><source>Forecast maps</source><translation>Vorhersagekarten</translation></message>
   <message><source>Wind speed and direction from which the wind blows.</source><translation>Windgeschwindigkeit und Richtung, aus der der Wind weht.</translation></message>
   <message><source>Midday wind: %1 · from %2</source><translation>Mittagswind: %1 · aus %2</translation></message>
   <message><source>Max wind: %1 · dominant %2</source><translation>Max. Wind: %1 · vorwiegend %2</translation></message>
@@ -164,6 +165,7 @@ Gültig bis: </translation></message>
   <message><source>Official warning website</source><translation>Offizielle Warnungswebsite</translation></message>
 </context>
 <context><name>RadarPage</name>
+  <message><source>Forecast maps</source><translation>Vorhersagekarten</translation></message>
   <message><source>Radar feed unavailable (</source><translation>Radardaten nicht verfügbar (</translation></message>
   <message><source>Unable to request radar</source><translation>Radarabfrage fehlgeschlagen</translation></message>
   <message><source>Radar request timed out.</source><translation>Zeitüberschreitung bei der Radarabfrage.</translation></message>
@@ -326,5 +328,40 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>High</source><translation>Hoch</translation></message>
   <message><source>Very high</source><translation>Sehr hoch</translation></message>
   <message><source>Extreme</source><translation>Extrem</translation></message>
+</context>
+<context><name>MapImagesPage</name>
+  <message><source>Forecast maps</source><translation>Vorhersagekarten</translation></message>
+  <message><source>Mean sea level pressure</source><translation>Luftdruck auf Meereshöhe</translation></message>
+  <message><source>Surface temperature</source><translation>Temperatur an der Oberfläche</translation></message>
+  <message><source>Precipitation rate</source><translation>Niederschlagsrate</translation></message>
+  <message><source>Cloud cover</source><translation>Bewölkung</translation></message>
+  <message><source>Map Images API key or subscription rejected.</source><translation>Map-Images-API-Schlüssel oder Abonnement abgelehnt.</translation></message>
+  <message><source>Forecast image or order unavailable. Refresh orders.</source><translation>Vorhersagebild oder Datenauftrag nicht verfügbar. Aufträge aktualisieren.</translation></message>
+  <message><source>Map image download limit reached.</source><translation>Downloadlimit für Kartenbilder erreicht.</translation></message>
+  <message><source>Map request timed out.</source><translation>Zeitüberschreitung bei der Kartenabfrage.</translation></message>
+  <message><source>The provider did not return a supported PNG image.</source><translation>Der Anbieter hat kein unterstütztes PNG-Bild geliefert.</translation></message>
+  <message><source>Unable to save the forecast image.</source><translation>Vorhersagebild konnte nicht gespeichert werden.</translation></message>
+  <message><source>Map request failed.</source><translation>Kartenabfrage fehlgeschlagen.</translation></message>
+  <message><source>Unable to read Map Images key. Re-enter it below.</source><translation>Map-Images-Schlüssel konnte nicht gelesen werden. Bitte erneut eingeben.</translation></message>
+  <message><source>Unable to save local settings.</source><translation>Lokale Einstellungen konnten nicht gespeichert werden.</translation></message>
+  <message><source>Secure storage failed. Map Images key was not saved.</source><translation>Sichere Speicherung fehlgeschlagen. Map-Images-Schlüssel wurde nicht gespeichert.</translation></message>
+  <message><source>No Map Images orders. Create an order in DataHub.</source><translation>Keine Map-Images-Aufträge. Erstellen Sie einen Auftrag in DataHub.</translation></message>
+  <message><source>No supported dated forecast images in this order.</source><translation>Keine unterstützten datierten Vorhersagebilder in diesem Auftrag.</translation></message>
+  <message><source>Unexpected Map Images catalogue.</source><translation>Unerwarteter Map-Images-Katalog.</translation></message>
+  <message><source>Refresh map orders</source><translation>Kartenaufträge aktualisieren</translation></message>
+  <message><source>Map Images API key</source><translation>Map-Images-API-Schlüssel</translation></message>
+  <message><source>Paste your Map Images key</source><translation>Map-Images-Schlüssel einfügen</translation></message>
+  <message><source>Save key and load maps</source><translation>Schlüssel speichern und Karten laden</translation></message>
+  <message><source>Create Map Images data orders in your DataHub account. The key is stored using Sailfish Secrets.</source><translation>Erstellen Sie Map-Images-Aufträge in Ihrem DataHub-Konto. Der Schlüssel wird mit Sailfish Secrets gespeichert.</translation></message>
+  <message><source>Data order</source><translation>Datenauftrag</translation></message>
+  <message><source>Weather layer</source><translation>Wetterebene</translation></message>
+  <message><source>Valid: %1 UTC · +%2 h</source><translation>Gültig: %1 UTC · +%2 h</translation></message>
+  <message><source>Model run: %1 UTC</source><translation>Modelllauf: %1 UTC</translation></message>
+  <message><source>Unable to display forecast image.</source><translation>Vorhersagebild konnte nicht angezeigt werden.</translation></message>
+  <message><source>Previous</source><translation>Zurück</translation></message>
+  <message><source>Next</source><translation>Weiter</translation></message>
+  <message><source>Play</source><translation>Abspielen</translation></message>
+  <message><source>Pause</source><translation>Pause</translation></message>
+  <message><source>Powered by Met Office data. Forecast imagery, not observed radar.</source><translation>Mit Daten des Met Office. Vorhersagebilder, keine Radarbeobachtungen.</translation></message>
 </context>
 </TS>

@@ -83,3 +83,7 @@ Guard the active cover warning label when no warning exists. Log numeric Sailfis
 
 ### 1.1.0 (build 3)
 Handle Sailfish Secrets error 47 (standalone secret already exists). Read existing credentials before saving; unchanged values succeed without rewriting. Changed values are stored under a fresh owner-only encrypted identifier before atomically committing a non-secret reference and retiring the old entry. Original identifiers remain readable for upgrades. Failed saves can be retried even if the entered key has not changed. No new plaintext credential storage. SDK and device regression checks pending.
+
+## 1.2.0 — International forecasts and UI refinements
+
+Open-Meteo uses best_match by default for existing and new locations, with per-place overrides for UKMO, ECMWF IFS, DWD ICON, NOAA GFS, Météo-France, Canada GEM and JMA. Provider attribution follows the selected model; Automatic can blend sources. Open-Meteo caches are separated by model (old hardcoded UKMO caches are not reused); direct Met Office cache keys and Secrets storage unchanged. UK warnings banner is independently configurable and defaults to enabled only when warnings are enabled. About moves to the Settings pulley, leaving five main pulley items. German strings and regression fixtures added. SDK, device, and live international forecast validation pending.

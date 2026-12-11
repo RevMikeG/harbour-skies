@@ -4,7 +4,7 @@ vm.runInContext(fs.readFileSync("qml/providers/MapImages.js","utf8").replace(/^\
 const run="2026-12-11T00:00:00Z";
 const stamp="2026121100";
 const layers=["mean_sea_level_pressure","precipitation_rate","temperature_at_surface"];
-const orders=maps.orders({orders:[{orderId:"o090210850547",name:"Europe"},{orderId:"o085956344032",name:"UK"}]});
+const orders=maps.orders({orders:[{orderId:"test-europe",name:"Europe"},{orderId:"test-uk",name:"UK"}]});
 assert.equal(orders.length,2);
 assert.equal(orders[1].name,"UK");
 function make(hours) {

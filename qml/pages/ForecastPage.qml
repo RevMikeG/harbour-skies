@@ -15,6 +15,7 @@ Page {
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
             MenuItem {text:qsTr("Forecast maps");onClicked:pageStack.push(Qt.resolvedUrl("MapImagesPage.qml"),{weather:page.weather})}
+            MenuItem {text: qsTr("Forecast maps");onClicked:pageStack.push(Qt.resolvedUrl("MapImagesPage.qml"),{weather:page.weather})}
             MenuItem {text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             MenuItem {text: qsTr("UK weather warnings");onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})}
             MenuItem { text: qsTr("Settings"); onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),{weather:weather}) }
@@ -54,6 +55,7 @@ Page {
                 Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
                 Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":qsTr("Last known · "))+page.warnings.localWarnings[0].level+qsTr(" warning · ")+page.warnings.localWarnings.length+qsTr(" for ")+weather.locationName:page.warnings.stateText}
             }
+            Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Forecast maps");onClicked:pageStack.push(Qt.resolvedUrl("MapImagesPage.qml"),{weather:page.weather})}
             Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:qsTr("Cached forecast — retrieved ")+weather.lastUpdated}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing forecast key…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}

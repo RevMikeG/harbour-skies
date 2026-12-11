@@ -86,3 +86,6 @@ Handle Sailfish Secrets error 47 (standalone secret already exists). Read existi
 
 ## 1.2.0 (build 1, development)
 Add a separate native forecast map viewer using the Met Office DataHub Map Images API, a third encrypted key slot, order and layer discovery, dated run-aware frames, timeline playback, HTTPS downloads with no credential forwarding on redirects, and a bounded session image cache. Retain the existing RainViewer/OSM map. Catalogue fixtures cover hourly and coarser time steps. SDK, authenticated image rendering, legends, provider-specific release permissions and device validation pending.
+
+## 1.2.0 (build 1 — device-test candidate)
+Optional Met Office Map Images page with separate securely stored API key, dynamic data-order and weather-layer discovery, dated run identifiers, actual forecast valid times, manual zoom and pan, frame slider and playback. On-demand HTTPS PNG retrieval, no key forwarding on image redirects, bounded temporary cache, conservative local quota. Existing observed radar remains separate. Fixtures cover 534- and 318-identifier catalogues. Live image display, legend verification, device and Harbour validation pending.

@@ -77,3 +77,6 @@ Final architecture builds and regression validation required.
 ## 1.1.0 — Forecast wind details
 
 Show hourly wind speeds and wind-from compass directions on the overview, daily midday wind for Met Office and maximum speed with dominant direction for Open-Meteo, plus daily and hourly wind details and gusts on the day page. Respect existing speed units; unavailable wind data is shown as a dash. Existing cache, keys and provider request counts are retained. German text and regression fixtures included. Build and device validation pending.
+
+### 1.1.0 (build 2)
+Guard the active cover warning label when no warning exists. Log numeric Sailfish Secrets read/store failure codes and the affected credential slot only; never log credential values. Keep existing storage identifiers and encryption settings unchanged. Device diagnosis pending.

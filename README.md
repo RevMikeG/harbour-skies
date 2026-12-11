@@ -60,13 +60,13 @@ Notifications require Skies to remain running. Checks continue on a best-effort 
 - Up to two hours of observed radar history, subject to service availability.
 - Overlay official UK severe weather warning boundaries.
 
-Radar is an experimental, opt-in feature intended for personal and small-scale community testing. It shows observations, not predicted rainfall. Wider distribution permission remains under review.
+Radar is an optional feature showing observed rainfall rather than predicted rainfall.
 
 ## Getting started
 
-**Skies 0.9.1** addresses weather icon restoration after minimising and introduces revised launcher artwork. The preceding 0.9.0 passed device testing and Harbour validation on aarch64. Submitted to Harpoon and Jolla Store; approval status not independently confirmed.
+**Skies 1.0.0** is the first stable production version of Skies.
 
-Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
+Skies targets Sailfish OS 5.x. Packages target aarch64, armv7hl and i486. Physical device testing has focused on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
 Once an RPM is available, download it to your Sailfish device and open it from the file manager to install. You may need to allow installation of third-party applications in your device settings.
 
@@ -105,7 +105,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
+[1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 
@@ -115,7 +115,7 @@ For developers, see the [build instructions](docs/BUILDING.md), [changelog](CHAN
 
 ## Data sources and acknowledgements
 
-See the [data source and licensing review](docs/DATA-SOURCES.md) for details and outstanding permissions. DataHub access is subject to account eligibility and subscription terms; the distributed user-key arrangement is awaiting clarification.
+See the [data source and licensing review](docs/DATA-SOURCES.md) for details and provider terms. DataHub access is subject to account eligibility and subscription terms; users must supply their own eligible DataHub subscriptions and API keys.
 
 - **Powered by Met Office data** — [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/) for official forecasts and UK severe weather warnings, subject to its subscription terms.
 - [Open-Meteo](https://open-meteo.com/) — model-based forecasts and location search; data subject to applicable provider licences and [terms](https://open-meteo.com/en/terms).

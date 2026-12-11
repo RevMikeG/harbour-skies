@@ -1,4 +1,4 @@
-# Store listing draft
+# Store listing
 
 ## Name
 
@@ -22,11 +22,11 @@ Repository: https://github.com/RevMikeG/harbour-skies
 
 ## Maintainer checklist
 
-Do not submit until the release gates are resolved. Include the three verified screenshots and matching architecture RPMs. Describe radar only if permitted in the public build. Harbour validator success does not imply store acceptance.
+Do not submit until the release gates are resolved. Include the three verified screenshots and matching architecture RPMs. Include optional RainViewer rainfall radar in the public description. Harbour validator success does not imply store acceptance.
 
-## What's new in 0.9.1
+## What's new in 1.0.0
 
 - Addressed weather symbols disappearing after minimising and restoring Skies.
 - Improved restoration of forecast graphs, wind compass and warning-map overlays.
 - Redesigned launcher icon using the original Jolla icon template and design language.
-- Retained existing weather, radar, warning and localisation features.
+- First stable production release, retaining all weather, radar, warning and localisation features.

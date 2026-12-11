@@ -1,6 +1,6 @@
 # Skies privacy notice
 
-Last updated: 10 December 2026 · Beta 1
+Last updated: 11 December 2026 · Version 1.0.0
 
 Skies is an independent Sailfish OS weather application maintained by Mike Green. It has no Skies account, advertising, analytics SDK or developer-operated weather proxy. It communicates directly with the services needed for the features you choose.
 
@@ -19,7 +19,7 @@ Location permission enables an explicitly requested GPS fix. Skies does not cont
 | Postcodes.io | UK postcode | Location lookup |
 | BigDataCloud | Current GPS coordinates rounded to four decimal places, only when optional place naming is enabled for a fix | Nearby locality name |
 | OpenStreetMap tile service | Map tile coordinates | Base map |
-| RainViewer (optional, development only) | Radar frame and tile coordinates | Observed radar |
+| RainViewer (optional) | Radar frame and tile coordinates | Observed radar |
 
 All these services may also receive your IP address and ordinary network metadata. Their own privacy policies, retention and terms apply. Skies does not control their logging. Links to provider information are in [Data sources](DATA-SOURCES.md). Opening external links invokes the browser; GitHub handles issues and downloads independently of Skies.
 

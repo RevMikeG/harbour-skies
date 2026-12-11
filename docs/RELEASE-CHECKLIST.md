@@ -8,7 +8,7 @@
 - [x] Beta 1 expanded German catalogue and release notes prepared.
 - [ ] Run JavaScript fixtures; compile 0.9.0-1 and test English and German on aarch64, including translated weather descriptions, graphs, notification text and existing keys.
 - [ ] Validate intended armv7hl and i486 RPMs separately; only advertise tested compatibility.
-- [ ] Confirm Met Office bring-your-own-key arrangement and RainViewer public distribution permission, or revise/disable affected features before publishing.
+- [x] Provider permissions confirmed by the maintainer on 11 December 2026.
 - [ ] Confirm current provider-specific credits, usage limits and cache behaviour.
 - [ ] Visually review screenshots for private information and attribution; verify rendered release images after publication.
 - [ ] Run scripts/audit-release.sh locally; review complete history, branches/tags, artifacts, issue content and screenshots; rotate any exposed credentials.

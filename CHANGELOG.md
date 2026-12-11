@@ -62,3 +62,13 @@ Refine launcher icon using the maintainer-supplied original Sailfish Apps SVG te
 
 ### 0.9.1 (build 3)
 Use the plain 0.9.1 version in the About page, release notes and store update text; prepare a normal GitHub release rather than a pre-release. Increment RPM release for the changed About page. No additional functional changes. Device regression and packaging checks remain required.
+
+
+## 1.0.0 — Stable release
+
+First stable production release of Skies.
+Retains all existing forecast providers, official UK weather
+warnings, optional RainViewer radar, Sailfish Secrets,
+English and German localisation, and launcher artwork.
+Provider permissions confirmed by the maintainer.
+Final architecture builds and regression validation required.

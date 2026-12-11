@@ -18,7 +18,7 @@ Dialog {
         Column {
             id:content;width:parent.width;spacing:Theme.paddingMedium
             DialogHeader {title: qsTr("Map layers");acceptText: qsTr("Apply")}
-            TextSwitch {id:radar;text: qsTr("Rainfall radar");checked:radarPage.radarEnabled;description:qsTr("Historical observations from RainViewer. Personal / small-scale community testing only.")}
+            TextSwitch {id:radar;text: qsTr("Rainfall radar");checked:radarPage.radarEnabled;description:qsTr("Historical rainfall observations from RainViewer.")}
             TextSwitch {id:coverage;text: qsTr("Radar coverage mask");checked:radarPage.showCoverage;enabled:radar.checked;description: qsTr("Shade areas where radar coverage is unavailable.")}
             TextSwitch {id:warn;text: qsTr("UK weather warnings");checked:radarPage.showWarnings;description: qsTr("Met Office warning boundaries; may be stale or unavailable.")}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:qsTr("Radar is not a prediction. The frame time is the composite generation time. Map requests send tile coordinates to OpenStreetMap and, when enabled, RainViewer. No Met Office key is sent to either service.")}

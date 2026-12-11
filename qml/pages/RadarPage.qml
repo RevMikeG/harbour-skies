@@ -1,5 +1,6 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import "../components"
 import "../components/RadarMap.js" as Geo
 
 Page {
@@ -138,7 +139,7 @@ Page {
                     }
                 }
             }
-            Canvas {
+            ResumeCanvas {
                 id:boundaries;anchors.fill:parent
                 property var items:page.showWarnings?page.visibleWarnings:[]
                 property real cx:page.centerX;property real cy:page.centerY

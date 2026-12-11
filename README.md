@@ -64,7 +64,7 @@ Radar is an experimental, opt-in feature intended for personal and small-scale c
 
 ## Getting started
 
-**Skies 0.9.0 is the first beta candidate.** The preceding 0.8.0-1 build passed all 11 device tests and Harbour RPM validation. Beta 1 is undergoing final testing before public distribution. It is not yet available through Jolla Harbour, OpenRepos or Harpoon.
+**Skies 0.9.0 Beta 1 has passed device testing and Harbour validation on aarch64.** Beta 2 (0.9.1) addresses weather icon restoration after minimising and updates the launcher artwork; testing is pending. Submitted to Harpoon and Jolla Store; approval status not independently confirmed.
 
 Development targets Sailfish OS 5.x. aarch64 is device-tested; armv7hl and i486 builds are planned for validation. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -105,7 +105,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[Beta 1 release notes](docs/releases/0.9.0.md)
+[Beta 2 release notes](docs/releases/0.9.1.md) · [Beta 1 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 

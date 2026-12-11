@@ -2,7 +2,7 @@ import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "GraphScale.js" as Scale
 import "ForecastUI.js" as UI
-Canvas {
+ResumeCanvas {
     id: graph
     property var hours:[]
     property string mode:"temperature"

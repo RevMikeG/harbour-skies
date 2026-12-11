@@ -8,7 +8,7 @@ Item {
     readonly property bool known:typeof bearing==="number"&&isFinite(bearing)
     width:parent.width
     height:Theme.itemSizeHuge*1.65
-    Canvas {
+    ResumeCanvas {
         id:dial;anchors.left:parent.left;anchors.verticalCenter:parent.verticalCenter;width:Math.min(parent.width*0.45,parent.height);height:width
         property var angle:compass.bearing
         property color ink:Theme.secondaryColor

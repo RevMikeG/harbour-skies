@@ -90,6 +90,9 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Search</source><translation>Suchen</translation></message>
 </context>
 <context><name>SettingsPage</name>
+  <message><source>About Skies</source><translation>Über Skies</translation></message>
+  <message><source>Forecast model</source><translation>Vorhersagemodell</translation></message>
+  <message><source>Model preference for %1. Automatic selects suitable models for this location. Individual models may have limited coverage or forecast variables.</source><translation>Modellauswahl für %1. Automatisch wählt geeignete Modelle für diesen Ort. Einzelne Modelle können eine begrenzte Abdeckung oder weniger Vorhersagewerte bieten.</translation></message>
   <message><source>The key is saved using Sailfish Secrets and sent only to Met Office DataHub via HTTPS.</source><translation>Der Schlüssel wird mit Sailfish Secrets gespeichert und nur über HTTPS an Met Office DataHub gesendet.</translation></message>
   <message><source>No API key is required for non-commercial use.</source><translation>Für die nichtkommerzielle Nutzung ist kein API-Schlüssel erforderlich.</translation></message>
   <message><source>Accessing Sailfish Secrets…</source><translation>Zugriff auf Sailfish Secrets…</translation></message>
@@ -111,6 +114,8 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Every hour while Skies is running</source><translation>Stündlich, solange Skies läuft</translation></message>
 </context>
 <context><name>WarningsSettingsPage</name>
+  <message><source>Show warnings banner</source><translation>Warnbanner anzeigen</translation></message>
+  <message><source>Display UK weather warnings on the main forecast page. Notifications are unchanged.</source><translation>Britische Wetterwarnungen auf der Hauptseite anzeigen. Benachrichtigungen bleiben unverändert.</translation></message>
   <message><source>Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored using Sailfish Secrets. All UK warning boundaries are downloaded; your saved coordinates are compared on-device.</source><translation>Erfordert das kostenlose, separate NSWWS-Abonnement im Met Office Weather DataHub. Der Schlüssel wird mit Sailfish Secrets gespeichert. Alle britischen Warngebiete werden geladen und auf dem Gerät mit gespeicherten Koordinaten verglichen.</translation></message>
   <message><source>Accessing Sailfish Secrets…</source><translation>Zugriff auf Sailfish Secrets…</translation></message>
   <message><source>Alert for new or updated official warnings while Skies is running.</source><translation>Benachrichtigung bei neuen oder aktualisierten offiziellen Warnungen, solange Skies läuft.</translation></message>
@@ -207,6 +212,12 @@ Gültig bis: </translation></message>
   <message><source>OpenStreetMap copyright</source><translation>OpenStreetMap-Urheberrecht</translation></message>
 </context>
 <context><name>AboutPage</name>
+  <message><source>Open-Meteo forecasts use automatically selected or user-selected models. Data via Open-Meteo (CC BY 4.0); UK Met Office model data (CC BY-SA 4.0) may be included. Automatic selection can blend models; see Open-Meteo for source credits. Powered by Met Office data. Direct forecasts and UK NSWWS warnings are supplied by Met Office DataHub, subject to its terms. Warning boundaries are compared with saved coordinates locally. Forecast values are estimates, not live observations.
+
+Skies is independent and not affiliated with the BBC or Met Office. Forecast coordinates are sent to the selected provider. Town search uses Open-Meteo/GeoNames; UK postcode search uses Postcodes.io. Optional GPS place naming sends the current, rounded coordinates to BigDataCloud only when explicitly enabled for a GPS fix. Met Office API keys use Sailfish Secrets. Existing local keys are migrated after secure storage succeeds.</source><translation>Open-Meteo-Vorhersagen verwenden automatisch oder manuell ausgewählte Modelle. Daten über Open-Meteo (CC BY 4.0); Modelldaten des britischen Met Office (CC BY-SA 4.0) können enthalten sein. Die automatische Auswahl kann Modelle kombinieren; Quellenangaben siehe Open-Meteo. Powered by Met Office data. Direkte Vorhersagen und britische NSWWS-Warnungen stammen aus Met Office DataHub und unterliegen dessen Bedingungen. Warngebiete werden lokal mit gespeicherten Koordinaten verglichen. Vorhersagen sind Schätzungen, keine Live-Beobachtungen.
+
+Skies ist unabhängig und weder mit der BBC noch mit dem Met Office verbunden. Vorhersagekoordinaten werden an den gewählten Anbieter gesendet. Die Ortssuche nutzt Open-Meteo/GeoNames; britische Postleitzahlen werden über Postcodes.io gesucht. Die optionale GPS-Ortsnamensuche sendet gerundete aktuelle Koordinaten nur bei ausdrücklicher Zustimmung für eine GPS-Position an BigDataCloud. Met Office API-Schlüssel werden in Sailfish Secrets gespeichert. Vorhandene lokale Schlüssel werden nach erfolgreicher sicherer Speicherung migriert.</translation></message>
+  <message><source>Open-Meteo data licence</source><translation>Open-Meteo-Datenlizenz</translation></message>
   <message><source>Native weather for Sailfish OS.
 
 Developed by Mike Green.
@@ -243,6 +254,9 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>Precip. </source><translation>Niederschl. </translation></message>
 </context>
 <context><name>OpenMeteo</name>
+  <message><source>Automatic (recommended)</source><translation>Automatisch (empfohlen)</translation></message>
+  <message><source>Open-Meteo · Automatic model selection</source><translation>Open-Meteo · Automatische Modellauswahl</translation></message>
+  <message><source>%1 via Open-Meteo</source><translation>%1 über Open-Meteo</translation></message>
   <message><source>Secure storage failed. Existing legacy key retained if present; new key is session-only.</source><translation>Sichere Speicherung fehlgeschlagen. Ein vorhandener alter Schlüssel bleibt erhalten; der neue gilt nur für diese Sitzung.</translation></message>
   <message><source>Unable to unlock forecast key. Re-enter it in Settings.</source><translation>Vorhersageschlüssel konnte nicht entsperrt werden. Bitte in den Einstellungen erneut eingeben.</translation></message>
   <message><source>Met Office model via Open-Meteo</source><translation>Met Office-Modell über Open-Meteo</translation></message>

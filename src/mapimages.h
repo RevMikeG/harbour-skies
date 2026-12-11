@@ -24,7 +24,7 @@ class SkiesMapImages : public QObject {
     Q_OBJECT
 public:
     explicit SkiesMapImages(QObject *parent = nullptr)
-        : QObject(parent), cache(QDir(QStandardPaths::writableLocation(QStandardPaths::CacheLocation)).filePath("metoffice-maps-XXXXXX")) {
+        : QObject(parent), cache(cacheTemplate()) {
         timer.setSingleShot(true);
         connect(&timer, &QTimer::timeout, this, [this]() {
             fail(QStringLiteral("timeout"), 0);
@@ -76,6 +76,11 @@ private:
     QString cacheId;
     static const int maxBytes = 8 * 1024 * 1024;
 
+    static QString cacheTemplate() {
+        const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+        QDir().mkpath(dir);
+        return QDir(dir).filePath("metoffice-maps-XXXXXX");
+    }
     static bool safeId(const QString &s) {
         static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9_.-]{1,180}$"));
         return s != "." && s != ".." && re.match(s).hasMatch();
@@ -105,7 +110,9 @@ private:
     // Conservative per-installation guard, persisted across restarts.
     // Provider quotas are shared with any other clients using the same account.
     bool reserveDownload() {
-        QSettings settings(QSettings::IniFormat, QSettings::UserScope, "harbour-skies", "map-images");
+        const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        if (!QDir().mkpath(dir)) return false;
+        QSettings settings(QDir(dir).filePath("map-image-quota.ini"), QSettings::IniFormat);
         const QString day = QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate);
         int count = settings.value("day").toString() == day ? settings.value("count", 0).toInt() : 0;
         if (count >= 900) return false;
@@ -181,7 +188,7 @@ private:
             QFile::remove(it.value());
             files.erase(it);
         }
-        const QString filename = cache.filePath(QString::fromLatin1(QCryptographicHash::hash(cacheId.toUtf8(), QCryptographicHash::Sha256).toHex()) + ".png");
+        const QString filename = QDir(cache.path()).filePath(QString::fromLatin1(QCryptographicHash::hash(cacheId.toUtf8(), QCryptographicHash::Sha256).toHex()) + ".png");
         QFile file(filename);
         if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size()) {
             file.close(); QFile::remove(filename); fail("cache", 0); return;

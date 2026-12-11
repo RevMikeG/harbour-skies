@@ -3,6 +3,7 @@
 <TS version="2.1" language="de" sourcelanguage="en">
 <context><name>ForecastPage</name>
   <message><source>Forecast maps</source><translation>Vorhersagekarten</translation></message>
+  <message><source>Forecast maps</source><translation>Vorhersagekarten</translation></message>
   <message><source>Wind speed and direction from which the wind blows.</source><translation>Windgeschwindigkeit und Richtung, aus der der Wind weht.</translation></message>
   <message><source>Midday wind: %1 · from %2</source><translation>Mittagswind: %1 · aus %2</translation></message>
   <message><source>Max wind: %1 · dominant %2</source><translation>Max. Wind: %1 · vorwiegend %2</translation></message>
@@ -209,6 +210,7 @@ Gültig bis: </translation></message>
   <message><source>OpenStreetMap copyright</source><translation>OpenStreetMap-Urheberrecht</translation></message>
 </context>
 <context><name>AboutPage</name>
+  <message><source>Forecast maps: powered by Met Office data. A separate Map Images subscription is required.</source><translation>Vorhersagekarten: Powered by Met Office data. Ein separates Map Images-Abonnement ist erforderlich.</translation></message>
   <message><source>Native weather for Sailfish OS.
 
 Developed by Mike Green.

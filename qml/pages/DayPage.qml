@@ -21,8 +21,9 @@ Page {
             DetailItem {label: qsTr("Low");value:weather.temp(day.low)}
             DetailItem {label: qsTr("Rain probability");value:Weather.value(day.rain,"%")}
             DetailItem {label:Precip.amount(day.precipitation)!==null?qsTr("Daily precipitation"):qsTr("Available forecast precipitation");value:Precip.amount(day.precipitation)!==null?Precip.format(day.precipitation):page.amountSummary.count?Precip.format(page.amountSummary.total)+" ("+page.amountSummary.count+" h)":"—"}
-            DetailItem {label:day.windLabel||qsTr("Maximum wind");value:weather.wind(day.wind)}
-            DetailItem {label: qsTr("Maximum gusts");value:weather.wind(day.gusts)}
+            DetailItem {label:weather.source==="metoffice"?qsTr("Midday wind"):qsTr("Maximum wind");value:weather.wind(day.wind)}
+            DetailItem {label:weather.source==="metoffice"?qsTr("Midday wind direction"):qsTr("Dominant wind direction");value:Weather.direction(day.windDirection)}
+            DetailItem {label:weather.source==="metoffice"?qsTr("Midday gusts"):qsTr("Maximum gusts");value:weather.wind(day.gusts)}
             DetailItem {label: qsTr("Sunrise");value:weather.sunTime(day,"sunrise")}
             DetailItem {label: qsTr("Sunset");value:weather.sunTime(day,"sunset")}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:qsTr("Sunrise and sunset are calculated (approximate).");wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
@@ -34,7 +35,12 @@ Page {
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;text:page.hours.length?qsTr("Hourly times: ")+weather.zone:qsTr("No hourly forecast available for this day.")}
             Repeater {
                 model:page.hours
-                delegate:DetailItem {label:Weather.clock(modelData.displayTime||modelData.time)+"  "+Weather.description(modelData.code);value:weather.temp(modelData.temperature)+" · "+Weather.value(modelData.rain,"%")+" · "+Precip.format(modelData.precipitation)}
+                delegate:Column {
+                    width:parent.width
+                    DetailItem {label:Weather.clock(modelData.displayTime||modelData.time)+"  "+Weather.description(modelData.code);value:weather.temp(modelData.temperature)+" · "+Weather.value(modelData.rain,"%")+" · "+Precip.format(modelData.precipitation)}
+                    DetailItem {label:qsTr("Wind from %1").arg(Weather.direction(modelData.windDirection));value:weather.wind(modelData.wind)}
+                    DetailItem {label:qsTr("Wind gusts");value:weather.wind(modelData.gusts)}
+                }
             }
         }
         VerticalScrollDecorator {}

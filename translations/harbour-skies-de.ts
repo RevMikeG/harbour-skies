@@ -210,6 +210,7 @@ Gültig bis: </translation></message>
   <message><source>Recoloured</source><translation>Farben angepasst</translation></message>
   <message><source>Precipitation timeline</source><translation>Niederschlagsverlauf</translation></message>
   <message><source>Predicted precipitation (mm/1h) · not observed radar</source><translation>Vorhergesagter Niederschlag (mm/1 h) · keine Radarbeobachtung</translation></message>
+  <message><source>DWD forecast enabled</source><translation>DWD-Vorhersage aktiviert</translation></message>
 </context>
 <context><name>RadarLayersPage</name>
   <message><source>Historical rainfall observations from RainViewer.</source><translation>Vergangene Niederschlagsbeobachtungen von RainViewer.</translation></message>

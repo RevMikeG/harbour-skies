@@ -117,7 +117,8 @@ Page {
             try{
                 if(xhr.status!==200)throw Error(qsTr("Radar feed unavailable (")+xhr.status+")")
                 var updated=Geo.manifest(JSON.parse(xhr.responseText),Date.now())
-                pastFrames=updated;rebuildFrames(false);now=Date.now()
+                var firstRadar=!pastFrames.length
+                pastFrames=updated;rebuildFrames(firstRadar);now=Date.now()
             }catch(e){errorMessage=e.message}
         }
         try{xhr.open("GET","https://api.rainviewer.com/public/weather-maps.json");timeout.start();xhr.send()}
@@ -159,7 +160,7 @@ Page {
         if(!page.playing&&page.now-page.lastForecastFetch>900000)page.refreshForecast()
     }}
     Timer {
-        interval:1500;repeat:true;running:page.playing&&page.status===PageStatus.Active&&Qt.application.state===Qt.ApplicationActive
+        interval:page.predicted?1500:650;repeat:true;running:page.playing&&page.status===PageStatus.Active&&Qt.application.state===Qt.ApplicationActive
         onTriggered:{
             var state=page.activeFrameState()
             if(state==="error"||state==="unavailable"){page.playing=false;return}
@@ -180,9 +181,9 @@ Page {
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x
-            visible:page.forecastEnabled&&(page.forecastLoading||page.forecastError!==""||page.predicted)
+            visible:page.forecastEnabled
             wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
-            text:page.forecastError!==""?page.forecastError:page.forecastLoading?qsTr("Checking DWD forecast…"):page.predicted?qsTr("Model run · ")+Qt.formatDateTime(new Date(page.frame.run*1000),"ddd hh:mm")+qsTr(" (device time)"):""
+            text:page.forecastError!==""?page.forecastError:page.forecastLoading?qsTr("Checking DWD forecast…"):page.predicted?qsTr("Model run · ")+Qt.formatDateTime(new Date(page.frame.run*1000),"ddd hh:mm")+qsTr(" (device time)"):qsTr("DWD forecast enabled")
         }
     }
     Rectangle {
@@ -347,12 +348,13 @@ Page {
         Column {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastPalette.status===ShaderEffect.Error
             Repeater {model:2;delegate:Row {
+                id:nativeRow
                 property int offset:index*7
                 width:parent.width
                 Repeater {model:7;delegate:Column {
                     width:(controls.width-2*Theme.horizontalPageMargin)/7
-                    Rectangle {width:parent.width;height:Theme.paddingSmall;color:Dwd.nativeColours[parent.parent.offset+index]}
-                    Label {anchors.horizontalCenter:parent.horizontalCenter;text:Dwd.levels[parent.parent.offset+index];font.pixelSize:Theme.fontSizeExtraSmall}
+                    Rectangle {width:parent.width;height:Theme.paddingSmall;color:Dwd.nativeColours[nativeRow.offset+index]}
+                    Label {anchors.horizontalCenter:parent.horizontalCenter;text:Dwd.levels[nativeRow.offset+index];font.pixelSize:Theme.fontSizeExtraSmall}
                 }}
             }}
         }

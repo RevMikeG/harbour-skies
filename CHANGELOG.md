@@ -87,3 +87,7 @@ Handle Sailfish Secrets error 47 (standalone secret already exists). Read existi
 ## 1.2.0 — International forecasts and UI refinements
 
 Open-Meteo uses best_match by default for existing and new locations, with per-place overrides for UKMO, ECMWF IFS, DWD ICON, NOAA GFS, Météo-France, Canada GEM and JMA. Provider attribution follows the selected model; Automatic can blend sources. Open-Meteo caches are separated by model (old hardcoded UKMO caches are not reused); direct Met Office cache keys and Secrets storage unchanged. UK warnings banner is independently configurable and defaults to enabled only when warnings are enabled. About moves to the Settings pulley, leaving five main pulley items. German strings and regression fixtures added. SDK, device, and live international forecast validation pending.
+
+## 1.3.0-1 development candidate (Beta 1)
+
+Optional DWD ICON-EU hourly predicted precipitation, up to 24 hours ahead, with a shared timeline alongside existing RainViewer observations. Direct hosted Web Mercator WMS requests, conservative European coverage, independent rate limiting, on-device palette conversion and native-palette fallback. Existing warning and model settings, secure storage and Events integration are unchanged. DWD is separately opt-in. No new API key or self-hosted infrastructure. Device, palette, projection, provider compliance and Harbour validation pending; see release checklist.

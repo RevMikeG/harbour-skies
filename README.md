@@ -57,6 +57,7 @@ Notifications require Skies to remain running. Checks continue on a best-effort 
 
 - Interactive OpenStreetMap weather map with panning, zooming and saved location markers.
 - Optional historical rainfall radar from RainViewer, with a timeline, playback and coverage mask.
+- Official Met Office forecast images for configured DataHub orders, with layer selection, actual forecast time steps, playback and a bounded session cache.
 - Up to two hours of observed radar history, subject to service availability.
 - Overlay official UK severe weather warning boundaries.
 
@@ -64,7 +65,7 @@ Radar is an optional feature showing observed rainfall rather than predicted rai
 
 ## Getting started
 
-**Skies 1.1.0** adds wind speeds and directions to hourly and daily forecasts, and wind details to each day's forecast.
+**Skies 1.2.0** introduces official Met Office forecast maps using your own Map Images subscription. Device validation is pending.
 
 Skies targets Sailfish OS 5.x. Packages target aarch64, armv7hl and i486. Physical device testing has focused on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -92,6 +93,10 @@ Warnings work with either forecast provider. Keep both API keys private and neve
 ### Enable the weather map and radar
 
 Open **Weather map** and select **Layers**. Enable rainfall radar to view recent observed precipitation, and use the timeline or **Play** to animate the available frames. The map itself works without a Met Office subscription.
+
+### Met Office forecast maps
+
+Subscribe to [Map Images](https://datahub.metoffice.gov.uk/pricing/map-images), create an order with the regions, layers, forecast times and model runs you want, and open **Forecast maps** from the main menu or radar page. Enter the Map Images API key (separate from Global Spot and NSWWS). Orders and dated forecast files are discovered automatically. Forecast PNGs use the provider land layer; they are separate from the observed radar map. Downloads are on demand, with a local session cache and a conservative per-installation request budget. Actual account limits still apply.
 
 ## Privacy
 

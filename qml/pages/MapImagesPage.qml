@@ -19,6 +19,7 @@ Page {
     property string requestKind:""
     property string errorMessage:""
     property url frameUrl:""
+    property real mapZoom:1
     readonly property var frames:layerIndex>=0&&layerIndex<layers.length?layers[layerIndex].frames:[]
     readonly property var frame:frameIndex>=0&&frameIndex<frames.length?frames[frameIndex]:null
 
@@ -63,6 +64,7 @@ Page {
         if(orderIndex<0||index<0||index>=frames.length)return
         scrubTimer.stop()
         frameIndex=index
+        frameUrl=""
         errorMessage="";requestKind="frame";loading=true;requestToken++
         mapImages.frame(apiKey,orders[orderIndex].id,frames[index].id,requestToken)
     }
@@ -197,13 +199,25 @@ Page {
                 height:Math.max(Theme.itemSizeHuge*2, width*0.75)
                 visible:page.frames.length>0
                 Rectangle {anchors.fill:parent;color:"#ffffff"}
-                Image {
-                    id:forecastImage;anchors.fill:parent;source:page.frameUrl
+                Flickable {
+                    id:mapViewport
+                    anchors.fill:parent;clip:true
+                    contentWidth:width*page.mapZoom;contentHeight:height*page.mapZoom
+                    interactive:page.mapZoom>1
+                    Image {
+                    id:forecastImage;width:mapViewport.contentWidth;height:mapViewport.contentHeight;source:page.frameUrl
                     fillMode:Image.PreserveAspectFit;cache:false;asynchronous:true
                     visible:!page.loading&&status===Image.Ready
                     onStatusChanged:if(status===Image.Error){page.playing=false;page.errorMessage=qsTr("Unable to display forecast image.")}
                 }
+                }
                 BusyIndicator {anchors.centerIn:parent;size:BusyIndicatorSize.Large;running:page.loading||forecastImage.status===Image.Loading;visible:running}
+            }
+            Row {
+                anchors.horizontalCenter:parent.horizontalCenter;spacing:Theme.paddingSmall;visible:page.frames.length>0
+                Button {text:"−";enabled:page.mapZoom>1;onClicked:page.mapZoom=Math.max(1,page.mapZoom-0.5)}
+                Button {text:qsTr("Reset zoom");onClicked:page.mapZoom=1}
+                Button {text:"+";enabled:page.mapZoom<4;onClicked:page.mapZoom=Math.min(4,page.mapZoom+0.5)}
             }
             Slider {
                 id:timeline;width:parent.width;visible:page.frames.length>1

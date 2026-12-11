@@ -4,10 +4,11 @@ Dialog {
     id: dialog
     property var weather
     canAccept: !weather.keyBusy && (provider.currentIndex!==1 || keyField.text.trim().length>0) && skiesPlatform.validZone(zoneField.text.trim())
-    onAccepted: weather.configure(provider.currentIndex===1?"metoffice":"openmeteo",keyField.text,temp.currentIndex===1?"F":"C",["mph","km/h","m/s"][wind.currentIndex],distance.currentIndex===1?"km":"mi",automatic.checked,zoneField.text.trim())
+    onAccepted: weather.configure(provider.currentIndex===1?"metoffice":"openmeteo",keyField.text,temp.currentIndex===1?"F":"C",["mph","km/h","m/s"][wind.currentIndex],distance.currentIndex===1?"km":"mi",automatic.checked,zoneField.text.trim(),weather.modelIds[model.currentIndex])
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: content.height+Theme.paddingLarge
+        PullDownMenu { MenuItem {text: qsTr("About Skies");onClicked:pageStack.push(Qt.resolvedUrl("AboutPage.qml"))} }
         Column {
             id: content
             width: parent.width
@@ -18,6 +19,23 @@ Dialog {
                 currentIndex: weather.source==="metoffice"?1:0
                 menu: ContextMenu { MenuItem {text:"Open-Meteo"} MenuItem {text:"Met Office DataHub"} }
             }
+            ComboBox {
+                id: model
+                visible: provider.currentIndex===0
+                label: qsTr("Forecast model")
+                currentIndex: Math.max(0,weather.modelIds.indexOf(weather.forecastModel))
+                menu: ContextMenu {
+                    MenuItem {text:weather.modelNames[0]}
+                    MenuItem {text:weather.modelNames[1]}
+                    MenuItem {text:weather.modelNames[2]}
+                    MenuItem {text:weather.modelNames[3]}
+                    MenuItem {text:weather.modelNames[4]}
+                    MenuItem {text:weather.modelNames[5]}
+                    MenuItem {text:weather.modelNames[6]}
+                    MenuItem {text:weather.modelNames[7]}
+                }
+            }
+            Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:provider.currentIndex===0;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:qsTr("Model preference for %1. Automatic selects suitable models for this location. Individual models may have limited coverage or forecast variables.").arg(weather.locationName)}
             TextField {
                 id: keyField
                 width: parent.width

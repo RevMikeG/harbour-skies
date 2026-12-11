@@ -9,7 +9,7 @@ function orders(data) {
     });
 }
 function catalogue(data) {
-    var root=data&&data.orderDetails;
+    var root=data&&(data.orderDetails||data);
     if(!root||!Array.isArray(root.files)) throw Error("catalogue");
     var groups=Object.create(null), latest=Object.create(null);
     root.files.forEach(function(f) {

@@ -25,3 +25,13 @@
 - [ ] Compare new icon in app grid with native Sailfish icons. Rerun Harbour validator and build matching RPMs before replacing store submissions.
 
 - [ ] Publish v0.9.1 as a normal GitHub release titled Skies 0.9.1 after validating the final RPMs. Use plain 0.9.1 in store listings.
+
+## 1.3.0 precipitation regression gate (unreleased)
+
+- [ ] Run every existing JS fixture plus dwd-forecast.test.js; build and validate all intended architectures before release.
+- [ ] Upgrade from 1.2.0: retain saved places, per-location automatic/manual model choice and isolated caches; Met Office direct forecasts unaffected. Verify GPS, offline data, units, wind/UV, graphs and cover.
+- [ ] Verify both secure key slots survive upgrade, unchanged and replaced keys can be saved, notifications open the warning, duplicate alerts suppressed, warning banner can be hidden independently; main pulley still at most five items, About in Settings.
+- [ ] Check observed radar opt-in/coverage/attribution, map pan/pinch/rotation, warning polygons and marker alignment; minimise/restore/lock and offline cases.
+- [ ] DWD opt-in defaults off; no calls when disabled. Test forecast-only, radar-only, combined timeline, Latest, play/pause, scrub, panning, zoom, landscape, outside/partial domain, model-run changes and stale/failed/empty responses. Verify exact Web Mercator alignment and PNG palette against legend, GPU shader fallback and performance. Confirm one-hour accumulation labels, no false radar/forecast equivalence.
+- [ ] Check DWD and RainViewer independent request budgets, cache behaviour, user agent and credits; no credential transmission to map providers. Review German translations and privacy. No changes to optional native Events integration.
+- [ ] Release only after on-device regression checks and Harbour validation; main remains stable until explicit approval.

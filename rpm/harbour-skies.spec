@@ -1,5 +1,5 @@
 Name: harbour-skies
-Version: 1.2.0
+Version: 1.3.0
 Release: 1
 Summary: Native weather for Sailfish OS
 License: MIT and CC-BY-3.0

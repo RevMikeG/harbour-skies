@@ -25,6 +25,7 @@
 namespace {
 QMutex radarMutex;
 QList<qint64> radarRequests;
+QList<qint64> dwdRequests;
 std::atomic<int> cacheNumber(0);
 
 class LimitedReply : public QNetworkReply {
@@ -64,24 +65,36 @@ protected:
         const bool osm = host == QStringLiteral("tile.openstreetmap.org");
         const bool tile = host == QStringLiteral("tilecache.rainviewer.com");
         const bool radar = tile || host == QStringLiteral("api.rainviewer.com");
-        if (osm || radar) {
-            req.setRawHeader("User-Agent", "Skies/1.1.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
+        const bool dwd = host == QStringLiteral("maps.dwd.de");
+        const bool dwdMap = dwd && req.url().query().contains(QStringLiteral("request=GetMap"), Qt::CaseInsensitive);
+        if (osm || radar || dwd) {
+            req.setRawHeader("User-Agent", "Skies/1.3.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
         }
-        if (osm || tile) {
+        if (osm || tile || dwdMap) {
             const auto meta = cache()->metaData(req.url());
             const bool fresh = meta.isValid() && meta.expirationDate().isValid()
                     && meta.expirationDate() > QDateTime::currentDateTimeUtc();
             if (fresh) req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::PreferCache);
             if (radar && !fresh && !allowRadar()) return new LimitedReply(req, this);
+            if (dwd && !fresh && !allowDwd()) return new LimitedReply(req, this);
         } else {
             // Do not add authenticated weather or warning responses to the tile cache.
             req.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
             req.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
             if (radar && !allowRadar()) return new LimitedReply(req, this);
+            if (dwd && !allowDwd()) return new LimitedReply(req, this);
         }
         return QNetworkAccessManager::createRequest(op, req, outgoing);
     }
 private:
+    static bool allowDwd() {
+        QMutexLocker guard(&radarMutex);
+        const qint64 now = QDateTime::currentMSecsSinceEpoch();
+        while (!dwdRequests.isEmpty() && dwdRequests.first() <= now - 60000) dwdRequests.removeFirst();
+        if (dwdRequests.size() >= 45) return false;
+        dwdRequests.append(now);
+        return true;
+    }
     static bool allowRadar() {
         QMutexLocker guard(&radarMutex);
         const qint64 now = QDateTime::currentMSecsSinceEpoch();

@@ -197,6 +197,19 @@ Gültig bis: </translation></message>
   <message><source>Centre</source><translation>Zentrieren</translation></message>
   <message><source>Layers</source><translation>Ebenen</translation></message>
   <message><source>Latest</source><translation>Neueste Daten</translation></message>
+  <message><source>DWD forecast unavailable</source><translation>DWD-Vorhersage nicht verfügbar</translation></message>
+  <message><source>DWD forecast request timed out.</source><translation>Zeitüberschreitung bei DWD-Vorhersage.</translation></message>
+  <message><source>ICON-EU forecast · </source><translation>ICON-EU-Vorhersage · </translation></message>
+  <message><source>No forecast available</source><translation>Keine Vorhersage verfügbar</translation></message>
+  <message><source>Checking DWD forecast…</source><translation>DWD-Vorhersage wird geprüft…</translation></message>
+  <message><source>Model run · </source><translation>Modelllauf · </translation></message>
+  <message><source>Outside ICON-EU forecast coverage</source><translation>Außerhalb des ICON-EU-Vorhersagegebiets</translation></message>
+  <message><source>Forecast map unavailable / rate limited</source><translation>Vorhersagekarte nicht verfügbar / Anfragelimit erreicht</translation></message>
+  <message><source>Loading forecast map…</source><translation>Vorhersagekarte wird geladen…</translation></message>
+  <message><source>Forecast only inside outlined area</source><translation>Vorhersage nur im umrandeten Gebiet</translation></message>
+  <message><source>Recoloured</source><translation>Farben angepasst</translation></message>
+  <message><source>Precipitation timeline</source><translation>Niederschlagsverlauf</translation></message>
+  <message><source>Predicted precipitation (mm/1h) · not observed radar</source><translation>Vorhergesagter Niederschlag (mm/1 h) · keine Radarbeobachtung</translation></message>
 </context>
 <context><name>RadarLayersPage</name>
   <message><source>Historical rainfall observations from RainViewer.</source><translation>Vergangene Niederschlagsbeobachtungen von RainViewer.</translation></message>
@@ -210,6 +223,9 @@ Gültig bis: </translation></message>
   <message><source>Met Office warning boundaries; may be stale or unavailable.</source><translation>Met Office-Warngebiete; möglicherweise veraltet oder nicht verfügbar.</translation></message>
   <message><source>RainViewer terms</source><translation>RainViewer-Nutzungsbedingungen</translation></message>
   <message><source>OpenStreetMap copyright</source><translation>OpenStreetMap-Urheberrecht</translation></message>
+  <message><source>Predicted precipitation</source><translation>Vorhergesagter Niederschlag</translation></message>
+  <message><source>Hourly ICON-EU model precipitation from DWD, up to 24 hours ahead in Europe.</source><translation>Stündlicher Modellniederschlag des DWD (ICON-EU), bis zu 24 Stunden im Voraus für Europa.</translation></message>
+  <message><source>Optional DWD forecasts send map bounds and forecast times directly to DWD. No API key is sent. Colours are adapted by Skies; outside the European model area data is unavailable.</source><translation>Optionale DWD-Vorhersagen senden Kartenausschnitt und Vorhersagezeiten direkt an den DWD. Es wird kein API-Schlüssel gesendet. Skies passt die Farben an; außerhalb des europäischen Modellgebiets sind keine Daten verfügbar.</translation></message>
 </context>
 <context><name>AboutPage</name>
   <message><source>Open-Meteo forecasts use automatically selected or user-selected models. Data via Open-Meteo (CC BY 4.0); UK Met Office model data (CC BY-SA 4.0) may be included. Automatic selection can blend models; see Open-Meteo for source credits. Powered by Met Office data. Direct forecasts and UK NSWWS warnings are supplied by Met Office DataHub, subject to its terms. Warning boundaries are compared with saved coordinates locally. Forecast values are estimates, not live observations.
@@ -235,6 +251,7 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>Weather data</source><translation>Wetterdaten</translation></message>
   <message><source>BigDataCloud privacy</source><translation>BigDataCloud-Datenschutz</translation></message>
   <message><source>Data licence</source><translation>Datenlizenz</translation></message>
+  <message><source>Optional precipitation forecasts: Deutscher Wetterdienst (DWD), ICON-EU. Colours adapted by Skies. Model estimates, not radar observations.</source><translation>Optionale Niederschlagsvorhersagen: Deutscher Wetterdienst (DWD), ICON-EU. Farben von Skies angepasst. Modellschätzungen, keine Radarbeobachtungen.</translation></message>
 </context>
 <context><name>ForecastGraph</name>
   <message><source>No forecast data</source><translation>Keine Vorhersagedaten</translation></message>

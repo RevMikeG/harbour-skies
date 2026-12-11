@@ -207,9 +207,9 @@ Page {
             }
             Slider {
                 id:timeline;width:parent.width;visible:page.frames.length>1
-                minimumValue:0;maximumValue:Math.max(0,page.frames.length-1);stepSize:1
+                minimumValue:0;maximumValue:Math.max(1,page.frames.length-1);stepSize:1
                 value:Math.max(0,page.frameIndex)
-                valueText:page.frames[Math.round(value)]?"+"+page.frames[Math.round(value)].hour+" h":""
+                label:page.frames[Math.round(value)]?"+"+page.frames[Math.round(value)].hour+" h":""
                 onValueChanged:{
                     var n=Math.round(value)
                     if(page.frameIndex>=0&&n!==page.frameIndex&&n<page.frames.length){
@@ -224,7 +224,7 @@ Page {
                 Button {width:(parent.width-2*parent.spacing)/3;text:page.playing?qsTr("Pause"):qsTr("Play");enabled:page.frames.length>1&&!page.loading&&forecastImage.status===Image.Ready;onClicked:{if(page.playing)page.playing=false;else{if(page.frameIndex===page.frames.length-1)page.showFrame(0);page.playing=true}}}
                 Button {width:(parent.width-2*parent.spacing)/3;text:qsTr("Next");enabled:page.frameIndex+1<page.frames.length;onClicked:{page.playing=false;page.showFrame(page.frameIndex+1)}}
             }
-            BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;size:BusyIndicatorSize.Medium;running:page.keyBusy||(page.loading&&page.frames.length===0);visible:running}
+            BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;size:BusyIndicatorSize.Large;running:page.keyBusy||(page.loading&&page.frames.length===0);visible:running}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.errorMessage!=="";text:page.errorMessage;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Powered by Met Office data. Forecast imagery, not observed radar.")}
         }

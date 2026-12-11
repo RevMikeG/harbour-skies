@@ -2,6 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de" sourcelanguage="en">
 <context><name>ForecastPage</name>
+  <message><source>Wind speed and direction from which the wind blows.</source><translation>Windgeschwindigkeit und Richtung, aus der der Wind weht.</translation></message>
+  <message><source>Midday wind: %1 · from %2</source><translation>Mittagswind: %1 · aus %2</translation></message>
+  <message><source>Max wind: %1 · dominant %2</source><translation>Max. Wind: %1 · vorwiegend %2</translation></message>
   <message><source>Locations (</source><translation>Orte (</translation></message>
   <message><source>Last known · </source><translation>Zuletzt bekannt · </translation></message>
   <message><source> warning · </source><translation>-Warnung · </translation></message>
@@ -42,6 +45,12 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Daily forecast</source><translation>Tagesvorhersage</translation></message>
 </context>
 <context><name>DayPage</name>
+  <message><source>Midday wind</source><translation>Wind am Mittag</translation></message>
+  <message><source>Midday wind direction</source><translation>Windrichtung am Mittag</translation></message>
+  <message><source>Dominant wind direction</source><translation>Vorherrschende Windrichtung</translation></message>
+  <message><source>Midday gusts</source><translation>Windböen am Mittag</translation></message>
+  <message><source>Wind from %1</source><translation>Wind aus %1</translation></message>
+  <message><source>Wind gusts</source><translation>Windböen</translation></message>
   <message><source> · UTC period</source><translation> · UTC-Zeitraum</translation></message>
   <message><source>Daily precipitation</source><translation>Tagesniederschlag</translation></message>
   <message><source>Available forecast precipitation</source><translation>Verfügbare Niederschlagsvorhersage</translation></message>

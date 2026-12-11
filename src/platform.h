@@ -1,6 +1,7 @@
 #ifndef SKIES_PLATFORM_H
 #define SKIES_PLATFORM_H
 #include <QObject>
+#include <QDebug>
 #include <QDateTime>
 #include <QTimeZone>
 #include <Secrets/secretmanager.h>
@@ -37,6 +38,8 @@ public:
         connect(request, &StoreSecretRequest::statusChanged, this, [this,request,slot]() {
             if (request->status() != Request::Finished) return;
             const bool ok = request->result().code() == Result::Succeeded;
+            if (!ok) qWarning() << "Skies Secrets store failed" << slot
+                                << "errorCode" << static_cast<int>(request->result().errorCode());
             emit keyStored(slot, ok);
             request->deleteLater();
         });
@@ -52,6 +55,8 @@ public:
         connect(request, &StoredSecretRequest::statusChanged, this, [this,request,slot]() {
             if (request->status() != Request::Finished) return;
             const bool ok = request->result().code() == Result::Succeeded;
+            if (!ok) qWarning() << "Skies Secrets read failed" << slot
+                                << "errorCode" << static_cast<int>(request->result().errorCode());
             emit keyRead(slot, ok, ok ? QString::fromUtf8(request->secret().data()) : QString());
             request->deleteLater();
         });

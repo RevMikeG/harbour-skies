@@ -182,7 +182,7 @@ QtObject {
         var list=locations.slice(),old=list[selected]
         list[selected]={name:old.name,latitude:old.latitude,longitude:old.longitude,timezone:skiesPlatform.validZone(timezone)?timezone:"UTC"}
         locations=list
-        var next=newKey.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""
+        var next=newKey.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
         apiKey=next;save();restore()
         if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("forecast",next)}
         else refresh()

@@ -26,6 +26,8 @@ QtObject {
         }
     }
     property bool enabled:false
+    property var bannerPreference:null
+    readonly property bool showBanner: bannerPreference===null ? enabled : bannerPreference===true
     property bool ready:false
     property bool notificationsEnabled:false
     property bool allLocations:true
@@ -79,7 +81,7 @@ QtObject {
     }
     function init(){
         var s=weather.get("warningSettings")
-        if(s){legacyKey=s.apiKey||"";apiKey=legacyKey;keyStored=s.keyStored===true;enabled=s.enabled===true}
+        if(s){legacyKey=s.apiKey||"";apiKey=legacyKey;keyStored=s.keyStored===true;enabled=s.enabled===true;bannerPreference=typeof s.showBanner==="boolean"?s.showBanner:null}
         var n=weather.get("warningNotificationSettings")
         if(n){notificationsEnabled=n.enabled===true;allLocations=n.allLocations!==false;minimumLevel=["YELLOW","AMBER","RED"].indexOf(n.minimumLevel)>=0?n.minimumLevel:"YELLOW"}
         alertLedger=weather.get("warningAlertLedger")||({})
@@ -89,12 +91,12 @@ QtObject {
         else if(configured)refresh()
     }
     function saveSettings(){
-        if(!weather.put("warningSettings",{apiKey:legacyKey,keyStored:keyStored,enabled:enabled}))keyError=qsTr("Unable to save warning settings.")
+        if(!weather.put("warningSettings",{apiKey:legacyKey,keyStored:keyStored,enabled:enabled,showBanner:bannerPreference}))keyError=qsTr("Unable to save warning settings.")
     }
-    function configure(key,on){
+    function configure(key,on,show){
         if(keyBusy)return
         cancel();var next=key.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
-        apiKey=next;enabled=on;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
+        apiKey=next;enabled=on;if(typeof show==="boolean")bannerPreference=show;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
         saveSettings()
         if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("warnings",next)}
         else if(configured)refresh()

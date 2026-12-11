@@ -47,7 +47,7 @@ public:
                     emit keyStored(slot, true);
                 else
                     writeKey(slot, name, nameFor(slot) + QStringLiteral(".") +
-                             QUuid::createUuid().toString(QUuid::WithoutBraces), value);
+                             QUuid::createUuid().toString().mid(1,36), value);
             } else if (result.errorCode() == Result::InvalidSecretError) {
                 writeKey(slot, QString(), name, value);
             } else {

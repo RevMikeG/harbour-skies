@@ -241,8 +241,8 @@ QtObject {
             var url="https://api.open-meteo.com/v1/forecast?"+coords
                 +"&models=ukmo_seamless&timezone=auto&wind_speed_unit=mph&forecast_days=7"
                 +"&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
-                +"&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,visibility,wind_speed_10m,wind_gusts_10m,is_day"
-                +"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max"
+                +"&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day"
+                +"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,wind_gusts_10m_max"
             fetch(url,false,function(data){ complete(parseForecast(data)) })
         }
     }
@@ -258,7 +258,7 @@ QtObject {
             hours.push({time:h.time[i], temperature:field(h,"temperature_2m",i),
                 feelsLike:field(h,"apparent_temperature",i), code:field(h,"weather_code",i),
                 rain:field(h,"precipitation_probability",i), precipitation:field(h,"precipitation",i), visibility:field(h,"visibility",i),
-                wind:field(h,"wind_speed_10m",i), gusts:field(h,"wind_gusts_10m",i),
+                wind:field(h,"wind_speed_10m",i), windDirection:field(h,"wind_direction_10m",i), gusts:field(h,"wind_gusts_10m",i),
                 night:field(h,"is_day",i) === 0})
         }
         for (var j=0; j<d.time.length; ++j) {
@@ -266,7 +266,7 @@ QtObject {
                 high:field(d,"temperature_2m_max",j), low:field(d,"temperature_2m_min",j),
                 rain:field(d,"precipitation_probability_max",j), precipitation:field(d,"precipitation_sum",j), sunrise:field(d,"sunrise",j),
                 sunset:field(d,"sunset",j), wind:field(d,"wind_speed_10m_max",j),
-                gusts:field(d,"wind_gusts_10m_max",j)})
+                windDirection:field(d,"wind_direction_10m_dominant",j), gusts:field(d,"wind_gusts_10m_max",j)})
         }
         var offset=data.utc_offset_seconds || 0
         for(var k=0;k<hours.length;k++) hours[k].epoch=Date.parse(hours[k].time+":00Z")-offset*1000

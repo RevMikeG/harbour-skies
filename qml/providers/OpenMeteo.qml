@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import QtQuick.LocalStorage 2.0
 import "MetOffice.js" as Met
+import "ForecastModels.js" as Models
 import "Solar.js" as Solar
 import "../components/Weather.js" as Weather
 
@@ -57,7 +58,10 @@ QtObject {
     property var daily: []
     property var request: null
     readonly property bool available: daily.length > 0
-    readonly property string sourceLabel: source==="metoffice"?"Met Office DataHub":qsTr("Met Office model via Open-Meteo")
+    readonly property var modelIds: Models.ids()
+    readonly property var modelNames: [qsTr("Automatic (recommended)"),"UK Met Office","ECMWF IFS","DWD ICON","NOAA GFS","Météo-France","Environment Canada GEM","Japan Meteorological Agency"]
+    readonly property string forecastModel: Models.normalize(place.model)
+    readonly property string sourceLabel: source==="metoffice"?"Met Office DataHub":forecastModel==="best_match"?qsTr("Open-Meteo · Automatic model selection"):qsTr("%1 via Open-Meteo").arg(modelNames[modelIds.indexOf(forecastModel)])
     property Timer timeout: Timer {
         interval: 25000
         onTriggered: { provider.cancel(); provider.fail(qsTr("Weather request timed out.")) }
@@ -96,7 +100,7 @@ QtObject {
             selected=Math.max(0,Math.min(locations.length-1,s.selected||0))
             source=s.source==="metoffice"?"metoffice":"openmeteo"
             legacyKey=s.apiKey||"";apiKey=legacyKey;keyStored=s.keyStored===true
-            locations=locations.map(function(p){if(!p.timezone&&p.name==="Kildwick"&&Math.abs(p.latitude-53.91)<0.001&&Math.abs(p.longitude+1.99)<0.001)p.timezone="Europe/London";return p})
+            locations=locations.map(function(p){if(!p.timezone&&p.name==="Kildwick"&&Math.abs(p.latitude-53.91)<0.001&&Math.abs(p.longitude+1.99)<0.001)p.timezone="Europe/London";return Models.withModel(p,p.model)})
             temperatureUnit=s.temperatureUnit==="F"?"F":"C"
             windUnit=s.windUnit||"mph"; distanceUnit=s.distanceUnit||"mi"
             autoRefresh=s.autoRefresh!==false
@@ -106,7 +110,7 @@ QtObject {
         else if(keyStored){keyBusy=true;skiesPlatform.readKey("forecast")}
         else refresh()
     }
-    function key() { return "forecast:"+source+":"+latitude.toFixed(4)+","+longitude.toFixed(4) }
+    function key() { return Models.cacheKey(source,latitude,longitude,forecastModel) }
     function cancel() {
         timeout.stop()
         var pending=request; request=null
@@ -162,13 +166,13 @@ QtObject {
         for(var i=0;i<locations.length;i++) {
             if(Math.abs(locations[i].latitude-lat)<0.0001 && Math.abs(locations[i].longitude-lon)<0.0001) {
                 if(locations[i].name==="Current location"&&name!=="Current location"){
-                    var updated=locations.slice();updated[i]={name:name,latitude:locations[i].latitude,longitude:locations[i].longitude,timezone:timezone&&timezone!=="UTC"?timezone:locations[i].timezone||"UTC"};locations=updated
+                    var updated=locations.slice();updated[i]=Models.withModel({name:name,latitude:locations[i].latitude,longitude:locations[i].longitude,timezone:timezone&&timezone!=="UTC"?timezone:locations[i].timezone||"UTC"},locations[i].model);locations=updated
                 }
                 choose(i);return
             }
         }
         if(locations.length>=20) {errorMessage=qsTr("Maximum 20 saved locations.");return}
-        locations=locations.concat([{name:name,latitude:lat,longitude:lon,timezone:timezone||"UTC"}]); choose(locations.length-1)
+        locations=locations.concat([{name:name,latitude:lat,longitude:lon,timezone:timezone||"UTC",model:"best_match"}]); choose(locations.length-1)
     }
     function remove(index) {
         if(locations.length<=1 || index<0 || index>=locations.length) return
@@ -176,11 +180,12 @@ QtObject {
         cancel(); locations=list; selected=Math.max(0,Math.min(selected-(index<selected?1:0),list.length-1))
         choose(selected)
     }
-    function configure(newSource,newKey,temp,wind,dist,automaticRefresh,timezone) {
+    function configure(newSource,newKey,temp,wind,dist,automaticRefresh,timezone,model) {
         if(keyBusy)return
         cancel();retryAfter=0;source=newSource;temperatureUnit=temp;windUnit=wind;distanceUnit=dist;autoRefresh=automaticRefresh
         var list=locations.slice(),old=list[selected]
-        list[selected]={name:old.name,latitude:old.latitude,longitude:old.longitude,timezone:skiesPlatform.validZone(timezone)?timezone:"UTC"}
+        list[selected]=Models.withModel(old,model===undefined?old.model:model)
+        list[selected].timezone=skiesPlatform.validZone(timezone)?timezone:"UTC"
         locations=list
         var next=newKey.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
         apiKey=next;save();restore()
@@ -239,7 +244,7 @@ QtObject {
             })
         } else {
             var url="https://api.open-meteo.com/v1/forecast?"+coords
-                +"&models=ukmo_seamless&timezone=auto&wind_speed_unit=mph&forecast_days=7"
+                +"&models="+encodeURIComponent(forecastModel)+"&timezone=auto&wind_speed_unit=mph&forecast_days=7"
                 +"&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
                 +"&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day"
                 +"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,wind_gusts_10m_max"

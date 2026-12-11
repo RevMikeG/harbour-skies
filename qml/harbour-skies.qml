@@ -27,7 +27,7 @@ ApplicationWindow {
                 width: parent.width
                 spacing: Theme.paddingSmall
                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: app.weather.locationName; font.pixelSize: Theme.fontSizeSmall }
-                Label {width:parent.width;visible:app.warnings.localWarnings.length>0;horizontalAlignment:Text.AlignHCenter;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;text:(app.warnings.fresh?"":qsTr("Last known: "))+app.warnings.localWarnings[0].level+qsTr(" warning");color:Theme.highlightColor}
+                Label {width:parent.width;visible:app.warnings.localWarnings.length>0;horizontalAlignment:Text.AlignHCenter;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;text:app.warnings.localWarnings.length>0 && app.warnings.localWarnings[0] ? (app.warnings.fresh?"":qsTr("Last known: "))+app.warnings.localWarnings[0].level+qsTr(" warning") : "";color:Theme.highlightColor}
                 WeatherIcon { anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width*0.43,skiesCover.height*0.23); height: width; code: app.weather.current.weather_code; night: app.weather.current.is_day===0 }
                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: app.weather.temp(app.weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge }
                 Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Weather.description(app.weather.current.weather_code); font.pixelSize: Theme.fontSizeExtraSmall; truncationMode: TruncationMode.Fade }

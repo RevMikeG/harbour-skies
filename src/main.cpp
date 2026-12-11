@@ -3,6 +3,7 @@
 #include <QTranslator>
 #include <QLocale>
 #include "platform.h"
+#include "mapimages.h"
 #include <QGuiApplication>
 #include <QQuickView>
 #include <QQmlEngine>
@@ -65,7 +66,7 @@ protected:
         const bool tile = host == QStringLiteral("tilecache.rainviewer.com");
         const bool radar = tile || host == QStringLiteral("api.rainviewer.com");
         if (osm || radar) {
-            req.setRawHeader("User-Agent", "Skies/1.1.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
+            req.setRawHeader("User-Agent", "Skies/1.2.0 (Sailfish OS; https://github.com/RevMikeG/harbour-skies)");
         }
         if (osm || tile) {
             const auto meta = cache()->metaData(req.url());
@@ -104,10 +105,12 @@ int main(int argc, char *argv[]) {
         translator.load(QStringLiteral("harbour-skies-de"), QStringLiteral("/usr/share/harbour-skies/translations")))
         app->installTranslator(&translator);
     SkiesPlatform platform;
+    SkiesMapImages mapImages;
     SkiesNetworkFactory factory;
     std::unique_ptr<QQuickView> view(SailfishApp::createView());
     view->engine()->setNetworkAccessManagerFactory(&factory);
     view->rootContext()->setContextProperty(QStringLiteral("skiesPlatform"), &platform);
+    view->rootContext()->setContextProperty(QStringLiteral("mapImages"), &mapImages);
     view->setSource(SailfishApp::pathTo("qml/harbour-skies.qml"));
     view->show();
     return app->exec();

@@ -73,3 +73,11 @@ This does not imply physical-device testing on all architectures or a completed 
 - [ ] Rapid scrubbing, playback, failed/timeout requests, Latest retry, and returning to the currently displayed frame. Late replies never replace the selected frame.
 - [ ] Pan, zoom, rotation, outside coverage, disable forecast and switch to observed radar: never retain a geographically or temporally mislabelled forecast. Warning boundaries, markers, map colours, legend, resume and offline remain correct.
 - [ ] Existing saved places, credentials, forecasts, warnings, settings and German localisation retained. No changes to the scheduled 1.3.0 release or native Events add-on.
+
+## 1.4.0 UI preview 1
+
+- [ ] Swipe left/right on the location heading, indicators and current conditions; wrap at first/last location; one location disables switching.
+- [ ] Tap heading/indicators to open Locations, including with one saved location. Pulley retains five entries.
+- [ ] Vertical scrolling and pull-down menu remain responsive; hourly forecast scrolls independently and resets on location change; chart taps, day details, warnings and map buttons remain functional. Test native edge gestures and landscape.
+- [ ] Rapid location switching, offline cache, saved locations, model overrides, secure keys, warnings, map playback and localisation retain previous behaviour.
+- [ ] Build and Harbour validation; no merge or release until device checks pass.

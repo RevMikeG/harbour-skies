@@ -103,3 +103,7 @@ Fix suspected re-entrant buffer mutation during DWD playback. Image status callb
 ## 1.3.1-3 development candidate
 
 The 1.3.1-2 freeze persisted with both normal and basic Qt render loops. Replace per-slot shader effects with one shared shader; retain asynchronous image loading, deferred swaps, request identity and viewport guards. No system graphics changes. Root cause not established; device validation required.
+
+## 1.4.0-1 UI preview
+
+Remove previous/next location buttons; swipe across the heading, location indicators or current conditions to switch saved locations. Tap the heading or indicators to open the location list. Show compact selected-location dots and a brief current-conditions transition. Preserve hourly horizontal scrolling, graph taps, daily detail navigation, vertical scrolling and the five-item pulley menu. No weather-provider, DWD renderer, credentials or system integration changes.

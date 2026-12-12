@@ -28,7 +28,7 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Locations</source><translation>Orte</translation></message>
   <message><source>About Skies</source><translation>Über Skies</translation></message>
   <message><source>Refresh weather</source><translation>Wetter aktualisieren</translation></message>
-  <message><source>Swipe the place heading to switch locations</source><translation>Über die Ortsüberschrift wischen, um den Ort zu wechseln</translation></message>
+  <message><source>Swipe to change location · %1 of %2</source><translation>Zum Ortswechsel wischen · %1 von %2</translation></message>
   <message><source>Next 24 hours · Temperature</source><translation>Nächste 24 Stunden · Temperatur</translation></message>
   <message><source>Next 24 hours · Precipitation</source><translation>Nächste 24 Stunden · Niederschlag</translation></message>
   <message><source>Min</source><translation>Min.</translation></message>

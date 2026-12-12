@@ -10,8 +10,19 @@ Page {
     allowedOrientations: Orientation.All
     readonly property var amountHours:weather.hourly.slice(0,24)
     readonly property var amountSummary:Precip.summary(amountHours)
+    function selectLocation(index){
+        if(index<0||index>=weather.locations.length||index===weather.selected)return
+        locationTransition.stop()
+        weather.choose(index)
+        conditions.opacity=0.65
+        locationTransition.restart()
+    }
+    function openLocations(){pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
+    NumberAnimation {id:locationTransition;target:conditions;property:"opacity";to:1;duration:180;easing.type:Easing.OutQuad}
     SilicaFlickable {
+        id:forecastFlick
         anchors.fill: parent
+        flickableDirection:Flickable.VerticalFlick
         contentHeight: content.height + Theme.paddingLarge
         PullDownMenu {
             MenuItem {text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
@@ -27,25 +38,45 @@ Page {
             Item {
                 width:parent.width;height:placeHeader.height
                 PageHeader {id:placeHeader;width:parent.width;title:weather.locationName;description:weather.sourceLabel}
-                MouseArea {
+                LocationSwipeArea {
                     anchors.fill:parent;anchors.leftMargin:Theme.paddingLarge;anchors.rightMargin:Theme.paddingLarge
-                    enabled:weather.locations.length>1
-                    property real startX:0;property real startY:0
-                    onPressed:{startX=mouse.x;startY=mouse.y}
-                    onReleased:{
-                        var dx=mouse.x-startX,dy=mouse.y-startY
-                        if(Math.abs(dx)>Theme.itemSizeSmall && Math.abs(dx)>Math.abs(dy)*1.5)
-                            weather.choose((weather.selected+(dx<0?1:-1)+weather.locations.length)%weather.locations.length)
-                    }
+                    selectedIndex:weather.selected;locationCount:weather.locations.length;tapEnabled:true
+                    onLocationRequested:page.selectLocation(index)
+                    onLocationListRequested:page.openLocations()
                 }
             }
-            Row {
-                x:Theme.horizontalPageMargin; width:parent.width-2*x
-                IconButton {icon.source:"image://theme/icon-m-back"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+weather.locations.length-1)%weather.locations.length)}
-                Button {width:parent.width-2*Theme.itemSizeMedium; text:qsTr("Locations (")+(weather.selected+1)+"/"+weather.locations.length+")"; onClicked:pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
-                IconButton {icon.source:"image://theme/icon-m-forward"; enabled:weather.locations.length>1; onClicked:weather.choose((weather.selected+1)%weather.locations.length)}
+            Item {
+                width:parent.width
+                visible:weather.locations.length>1
+                height:visible?Math.max(Theme.itemSizeSmall/2,locationDots.height+2*Theme.paddingSmall):0
+                Row {
+                    id:locationDots
+                    anchors.centerIn:parent
+                    spacing:Math.min(Theme.paddingSmall,(parent.width-2*Theme.paddingLarge)/(2*Math.max(1,weather.locations.length)))
+                    Repeater {
+                        model:weather.locations.length
+                        delegate:Rectangle {
+                            width:Math.min(Theme.paddingMedium,(locationDots.parent.width-2*Theme.paddingLarge)/(2*Math.max(1,weather.locations.length)))
+                            height:width;radius:width/2
+                            color:index===weather.selected?Theme.highlightColor:Theme.secondaryColor
+                            opacity:index===weather.selected?1:0.45
+                        }
+                    }
+                }
+                LocationSwipeArea {
+                    anchors.fill:parent;anchors.leftMargin:Theme.paddingLarge;anchors.rightMargin:Theme.paddingLarge
+                    selectedIndex:weather.selected;locationCount:weather.locations.length;tapEnabled:true
+                    onLocationRequested:page.selectLocation(index)
+                    onLocationListRequested:page.openLocations()
+                }
             }
-            Label {width:parent.width;visible:weather.locations.length>1;text: qsTr("Swipe the place heading to switch locations");horizontalAlignment:Text.AlignHCenter;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
+            Label {
+                x:Theme.horizontalPageMargin;width:parent.width-2*x
+                visible:weather.locations.length>1
+                text:qsTr("Swipe to change location · %1 of %2").arg(weather.selected+1).arg(weather.locations.length)
+                horizontalAlignment:Text.AlignHCenter;wrapMode:Text.WordWrap
+                font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
+            }
             BackgroundItem {
                 visible:page.warnings.showBanner
                 width:parent.width;height:visible?Math.max(Theme.itemSizeMedium,warningLabel.implicitHeight+2*Theme.paddingMedium):0
@@ -62,9 +93,14 @@ Page {
                 width: parent.width
                 visible: weather.available
                 spacing: Theme.paddingMedium
-                Row {
-                    x: Theme.horizontalPageMargin
-                    width: parent.width-2*x
+                Item {
+                    id:conditions
+                    x:Theme.horizontalPageMargin
+                    width:parent.width-2*x
+                    height:conditionsRow.height
+                    Row {
+                    id:conditionsRow
+                    width:parent.width
                     Column {
                         width: parent.width*0.64
                         Label { text: weather.temp(weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge*1.5 }
@@ -73,10 +109,17 @@ Page {
                         Label { text: weather.daily.length ? "H: "+weather.temp(weather.daily[0].high)+"   L: "+weather.temp(weather.daily[0].low) : ""; color: Theme.secondaryColor }
                     }
                     WeatherIcon { width: parent.width*0.36; height: width; code: weather.current.weather_code; night: weather.current.is_day===0 }
+                    }
+                    LocationSwipeArea {
+                        anchors.fill:parent
+                        selectedIndex:weather.selected;locationCount:weather.locations.length
+                        onLocationRequested:page.selectLocation(index)
+                    }
                 }
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Forecast estimate for ")+Weather.clock(weather.current.displayTime||weather.current.time)+" "+weather.zone}
                 SectionHeader { text: qsTr("Hourly forecast · ")+weather.zone }
                 SilicaFlickable {
+                    id:hourlyFlick
                     width: parent.width
                     height: hourlyRow.height+Theme.paddingMedium
                     contentWidth: hourlyRow.width+2*Theme.horizontalPageMargin
@@ -105,6 +148,10 @@ Page {
                                 }
                             }
                         }
+                    }
+                    Connections {
+                        target:weather
+                        onSelectedChanged:hourlyFlick.contentX=0
                     }
                     HorizontalScrollDecorator {}
                 }

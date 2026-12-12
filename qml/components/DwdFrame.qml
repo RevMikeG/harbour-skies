@@ -11,9 +11,9 @@ Item {
     readonly property int imageStatus:raster.status
     readonly property bool nativePalette:palette.status===ShaderEffect.Error
     function clear(){
-        sourceUrl=""
         viewKey=""
         frameData=null
+        sourceUrl=""
     }
     Image {
         id:raster

@@ -152,6 +152,7 @@ Page {
     }
     Component.onDestruction:{stopRequest();stopForecast()}
     onStatusChanged:if(status!==PageStatus.Active)playing=false
+    Timer {id:forecastStatusTimer;interval:1;onTriggered:page.updateTiles()}
     Timer {id:retryTimer;interval:150;onTriggered:page.retrying=false}
     Timer {id:timeout;interval:20000;onTriggered:{page.stopRequest();page.errorMessage=qsTr("Radar request timed out.")}}
     Timer {id:forecastTimeout;interval:45000;onTriggered:{page.stopForecast();page.forecastError=qsTr("DWD forecast request timed out.")}}
@@ -229,7 +230,7 @@ Page {
                     viewportKey:Dwd.viewportKey(page.forecastView)
                     requestedUrl:forecastActive&&!page.retrying?Dwd.mapUrl(page.frame,page.forecastView):""
                     requestedFrame:page.frame
-                    onLoadStatusChanged:page.updateTiles()
+                    onLoadStatusChanged:forecastStatusTimer.restart()
                 }
                 Rectangle {
                     anchors.fill:parent;color:"transparent";border.width:2;border.color:"#505050"

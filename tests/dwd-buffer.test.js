@@ -22,3 +22,10 @@ assert(c.canDisplay(next,key,ready));
 assert(c.matchesRequest(next,key,"next"));
 assert(!c.matchesRequest(next,key,""));
 console.log("DWD buffer fixtures passed");
+
+const buffer=fs.readFileSync("qml/components/DwdFrameBuffer.qml","utf8");
+assert(!/onImageStatusChanged:\s*buffer\.reconcile\(/.test(buffer));
+assert.equal((buffer.match(/onImageStatusChanged:buffer\.queueReconcile\(\)/g)||[]).length,2);
+assert(buffer.includes("if(busy||!front||!pending)return"));
+assert(!/frontIndex=1-frontIndex\s*pending\.clear/.test(buffer));
+console.log("DWD deferred transition source checks passed");

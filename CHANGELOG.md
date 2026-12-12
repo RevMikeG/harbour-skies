@@ -95,3 +95,7 @@ Optional DWD ICON-EU hourly predicted precipitation, up to 24 hours ahead, with 
 ## 1.3.1-1 development candidate
 
 Double-buffer DWD forecast images: retain the last successfully loaded image at the same map extent until the newly selected image is ready. Display the actual image timestamp and model run during loading, mark failures and retain the old frame where safe. Reject obsolete requests, clear mismatched map extents and preserve existing radar, palette, request limits and warning overlays. No additional prefetch requests. Device and Harbour validation pending.
+
+## 1.3.1-2 development candidate
+
+Fix suspected re-entrant buffer mutation during DWD playback. Image status callbacks only queue a timer; snapshot slot references, guard transitions, retain the previous texture after a swap, and defer page status updates. Maintainer reported 1.3.1-1 unresponsive on the second forecast frame. Device confirmation pending.

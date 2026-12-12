@@ -9,6 +9,7 @@ Item {
     property var requestedFrame:null
     property int frontIndex:0
     property string failedUrl:""
+    property bool busy:false
     readonly property var front:frontIndex===0?slotA:slotB
     readonly property var pending:frontIndex===0?slotB:slotA
     readonly property bool frontValid:forecastActive&&Dwd.canDisplay(front,viewportKey,Image.Ready)
@@ -16,72 +17,79 @@ Item {
     readonly property bool nativePalette:frontValid&&front.nativePalette
     readonly property int loadStatus:!forecastActive||!requestedUrl?Image.Null:
         frontValid&&Dwd.matchesRequest(front,viewportKey,requestedUrl)?Image.Ready:
-        failedUrl===requestedUrl?Image.Error:
-        Dwd.matchesRequest(pending,viewportKey,requestedUrl)&&pending.imageStatus===Image.Error?Image.Error:Image.Loading
+        failedUrl===requestedUrl?Image.Error:Image.Loading
 
+    // All mutations happen on a timer, never inside an Image status signal.
+    function queueReconcile(){if(!refreshTimer.running)refreshTimer.start()}
     function reconcile(){
-        if(!front||!pending)return
-        if(!forecastActive||!viewportKey){
-            watchdog.stop();failedUrl=""
-            slotA.clear();slotB.clear()
-            return
-        }
-        if(!frontValid)front.clear()
-        if(!requestedUrl){
-            watchdog.stop();pending.clear();failedUrl=""
-            return
-        }
-        if(frontValid&&Dwd.matchesRequest(front,viewportKey,requestedUrl)){
-            watchdog.stop();pending.clear();failedUrl=""
-            return
-        }
-        if(Dwd.matchesRequest(pending,viewportKey,requestedUrl)){
-            settle()
-            return
-        }
-        // Coalesce changes to the selected time or map geometry; a late
-        // reply for an obsolete selection must never become visible.
-        watchdog.stop();pending.clear();failedUrl=""
-        pending.viewKey=viewportKey
-        pending.frameData=requestedFrame
-        watchdog.restart()
-        pending.sourceUrl=requestedUrl
-        settle()
+        if(busy||!front||!pending)return
+        busy=true
+        try {
+            // Snapshot both slots before any property writes. Bindings can
+            // update synchronously; never re-resolve pending mid-transition.
+            var shown=front, next=pending
+            var key=viewportKey, url=requestedUrl
+            if(!forecastActive||!key){
+                watchdog.stop();failedUrl=""
+                slotA.clear();slotB.clear()
+                return
+            }
+            if(!Dwd.canDisplay(shown,key,Image.Ready))shown.clear()
+            if(!url){
+                watchdog.stop();next.clear();failedUrl=""
+                return
+            }
+            if(Dwd.canDisplay(shown,key,Image.Ready)&&Dwd.matchesRequest(shown,key,url)){
+                watchdog.stop();failedUrl=""
+                // Retain the other slot until needed. No texture teardown
+                // immediately after a swap.
+                return
+            }
+            if(failedUrl===url)return
+            if(Dwd.matchesRequest(next,key,url)){
+                if(next.imageStatus===Image.Error){
+                    watchdog.stop();failedUrl=url
+                    return
+                }
+                if(Dwd.canDisplay(next,key,Image.Ready)){
+                    watchdog.stop();failedUrl=""
+                    frontIndex=1-frontIndex
+                    // Do not clear the previous front during this event.
+                    return
+                }
+                return
+            }
+            watchdog.stop()
+            next.clear()
+            failedUrl=""
+            next.viewKey=key
+            next.frameData=requestedFrame
+            watchdog.restart()
+            next.sourceUrl=url
+        } finally {busy=false}
     }
-    function settle(){
-        if(!forecastActive||!front||!pending||
-            !Dwd.matchesRequest(pending,viewportKey,requestedUrl))return
-        if(pending.imageStatus===Image.Error){
-            watchdog.stop();failedUrl=requestedUrl
-            return
-        }
-        if(!Dwd.canDisplay(pending,viewportKey,Image.Ready))return
-        watchdog.stop();failedUrl=""
-        frontIndex=1-frontIndex
-        pending.clear()
-    }
-    onRequestedUrlChanged:refreshTimer.restart()
-    onViewportKeyChanged:refreshTimer.restart()
-    onForecastActiveChanged:refreshTimer.restart()
-    Component.onCompleted:refreshTimer.restart()
-    Timer {id:refreshTimer;interval:80;onTriggered:buffer.reconcile()}
+    onRequestedUrlChanged:{failedUrl="";queueReconcile()}
+    onViewportKeyChanged:queueReconcile()
+    onForecastActiveChanged:queueReconcile()
+    Component.onCompleted:queueReconcile()
+    Timer {id:refreshTimer;interval:80;repeat:false;onTriggered:buffer.reconcile()}
     Timer {
         id:watchdog;interval:45000
         onTriggered:{
             if(buffer.forecastActive&&Dwd.matchesRequest(buffer.pending,buffer.viewportKey,buffer.requestedUrl)){
+                // Mark failure without mutating a live image source here.
                 buffer.failedUrl=buffer.requestedUrl
-                buffer.pending.clear()
             }
         }
     }
     DwdFrame {
         id:slotA;anchors.fill:parent
         visible:buffer.frontIndex===0&&buffer.frontValid
-        onImageStatusChanged:buffer.settle()
+        onImageStatusChanged:buffer.queueReconcile()
     }
     DwdFrame {
         id:slotB;anchors.fill:parent
         visible:buffer.frontIndex===1&&buffer.frontValid
-        onImageStatusChanged:buffer.settle()
+        onImageStatusChanged:buffer.queueReconcile()
     }
 }

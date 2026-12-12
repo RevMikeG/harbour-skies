@@ -101,3 +101,11 @@ Maintainer reports all 13 checks passed on the Jolla for 1.4.0-1:
 - [x] Existing settings and API keys retained.
 
 Remaining broader scenarios and architecture-specific Harbour validation are not implied by these results. Keep the tested navigation as the baseline for subsequent UI work.
+
+## 1.4.0 UI preview 2
+
+- [ ] Current conditions fit in portrait and landscape, including long place names and descriptions, negative and Fahrenheit temperatures.
+- [ ] Hourly temperature, chance, amount and wind remain readable, independently scrollable and correctly labelled.
+- [ ] Daily low/high labels and range bars share one weekly scale; missing/inverted data has no bar, equal temperatures remain visible, negative and Fahrenheit values display correctly; tap days for details.
+- [ ] Metric grid and UV scale readable, including missing values and approximate Met Office sunrise/sunset. English/German.
+- [ ] Repeat all 13 preview 1 navigation and regression checks, including DWD playback, settings, provider/model selection and API keys; verify cached/error states, warnings and weather map access.

@@ -43,6 +43,9 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Sunset</source><translation>Sonnenuntergang</translation></message>
   <message><source>Daily forecast · UTC periods</source><translation>Tagesvorhersage · UTC-Zeiträume</translation></message>
   <message><source>Daily forecast</source><translation>Tagesvorhersage</translation></message>
+  <message><source>High %1 · Low %2</source><translation>Höchstwert %1 · Tiefstwert %2</translation></message>
+  <message><source>Temperature · precipitation chance and amount · wind</source><translation>Temperatur · Niederschlagswahrscheinlichkeit und -menge · Wind</translation></message>
+  <message><source>Daily low–high · shared weekly temperature scale · precipitation chance</source><translation>Tiefst- und Höchstwert · gemeinsame Wochentemperaturskala · Niederschlagswahrscheinlichkeit</translation></message>
 </context>
 <context><name>DayPage</name>
   <message><source>Midday wind</source><translation>Wind am Mittag</translation></message>

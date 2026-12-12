@@ -107,3 +107,7 @@ The 1.3.1-2 freeze persisted with both normal and basic Qt render loops. Replace
 ## 1.4.0-1 UI preview
 
 Remove previous/next location buttons; swipe across the heading, location indicators or current conditions to switch saved locations. Tap the heading or indicators to open the location list. Show compact selected-location dots and a brief current-conditions transition. Preserve hourly horizontal scrolling, graph taps, daily detail navigation, vertical scrolling and the five-item pulley menu. No weather-provider, DWD renderer, credentials or system integration changes.
+
+## 1.4.0-2 UI preview
+
+Polish the main forecast: larger current temperature, compact high/low summary, clearer hourly value grouping, daily temperature range bars on a shared weekly scale and a responsive weather detail grid. Preserve swipe areas, five-item pulley, chart interaction, provider attribution, warning banner, map access and existing forecast data. Missing temperature ranges are not fabricated. German localisation updated. Device verification pending.

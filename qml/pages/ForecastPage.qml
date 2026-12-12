@@ -3,6 +3,7 @@ import Sailfish.Silica 1.0
 import "../components"
 import "../components/Weather.js" as Weather
 import "../components/Precipitation.js" as Precip
+import "../components/ForecastUI.js" as UI
 Page {
     id: page
     property var weather
@@ -10,6 +11,7 @@ Page {
     allowedOrientations: Orientation.All
     readonly property var amountHours:weather.hourly.slice(0,24)
     readonly property var amountSummary:Precip.summary(amountHours)
+    readonly property var weekRange:UI.weekRange(weather.daily)
     function selectLocation(index){
         if(index<0||index>=weather.locations.length||index===weather.selected)return
         locationTransition.stop()
@@ -84,7 +86,7 @@ Page {
                 Rectangle {x:Theme.horizontalPageMargin;width:Theme.paddingSmall;height:parent.height-2*Theme.paddingSmall;anchors.verticalCenter:parent.verticalCenter;radius:2;color:page.warnings.localWarnings.length?page.warnings.colour(page.warnings.localWarnings[0].level):Theme.secondaryColor}
                 Label {id:warningLabel;x:Theme.horizontalPageMargin+2*Theme.paddingSmall;width:parent.width-x-Theme.horizontalPageMargin;anchors.verticalCenter:parent.verticalCenter;wrapMode:Text.WordWrap;textFormat:Text.PlainText;font.pixelSize:Theme.fontSizeSmall;text:page.warnings.localWarnings.length?(page.warnings.fresh?"":qsTr("Last known · "))+page.warnings.localWarnings[0].level+qsTr(" warning · ")+page.warnings.localWarnings.length+qsTr(" for ")+weather.locationName:page.warnings.stateText}
             }
-            Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
+            Button {anchors.horizontalCenter:parent.horizontalCenter;visible:!weather.available;text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.cached;wrapMode:Text.WordWrap;color:Theme.highlightColor;text:qsTr("Cached forecast — retrieved ")+weather.lastUpdated}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing forecast key…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }
@@ -98,17 +100,48 @@ Page {
                     x:Theme.horizontalPageMargin
                     width:parent.width-2*x
                     height:conditionsRow.height
-                    Row {
-                    id:conditionsRow
-                    width:parent.width
                     Column {
-                        width: parent.width*0.64
-                        Label { text: weather.temp(weather.current.temperature_2m); font.pixelSize: Theme.fontSizeHuge*1.5 }
-                        Label { width: parent.width; text: Weather.description(weather.current.weather_code); wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeLarge }
-                        Label { text: qsTr("Feels like ")+weather.temp(weather.current.apparent_temperature); color: Theme.secondaryColor }
-                        Label { text: weather.daily.length ? "H: "+weather.temp(weather.daily[0].high)+"   L: "+weather.temp(weather.daily[0].low) : ""; color: Theme.secondaryColor }
-                    }
-                    WeatherIcon { width: parent.width*0.36; height: width; code: weather.current.weather_code; night: weather.current.is_day===0 }
+                        id:conditionsRow
+                        width:parent.width
+                        spacing:Theme.paddingSmall
+                        Row {
+                            width:parent.width
+                            spacing:Theme.paddingMedium
+                            Column {
+                                width:parent.width-weatherSymbol.width-parent.spacing
+                                anchors.verticalCenter:parent.verticalCenter
+                                Label {
+                                    width:parent.width
+                                    text:weather.temp(weather.current.temperature_2m)
+                                    font.pixelSize:Theme.fontSizeHuge*1.8
+                                    truncationMode:TruncationMode.Fade
+                                }
+                                Label {
+                                    width:parent.width
+                                    text:Weather.description(weather.current.weather_code)
+                                    wrapMode:Text.WordWrap
+                                    font.pixelSize:Theme.fontSizeLarge
+                                }
+                            }
+                            WeatherIcon {
+                                id:weatherSymbol
+                                width:Math.min(parent.width*0.36,Theme.itemSizeHuge*1.5)
+                                height:width
+                                anchors.verticalCenter:parent.verticalCenter
+                                code:weather.current.weather_code;night:weather.current.is_day===0
+                            }
+                        }
+                        Label {
+                            width:parent.width
+                            text:qsTr("Feels like ")+weather.temp(weather.current.apparent_temperature)
+                            color:Theme.secondaryColor;wrapMode:Text.WordWrap
+                        }
+                        Label {
+                            width:parent.width
+                            visible:weather.daily.length>0
+                            text:weather.daily.length?qsTr("High %1 · Low %2").arg(weather.temp(weather.daily[0].high)).arg(weather.temp(weather.daily[0].low)):""
+                            color:Theme.secondaryColor;wrapMode:Text.WordWrap
+                        }
                     }
                     LocationSwipeArea {
                         anchors.fill:parent
@@ -117,7 +150,9 @@ Page {
                     }
                 }
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Forecast estimate for ")+Weather.clock(weather.current.displayTime||weather.current.time)+" "+weather.zone}
+                Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
                 SectionHeader { text: qsTr("Hourly forecast · ")+weather.zone }
+                Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Temperature · precipitation chance and amount · wind")}
                 SilicaFlickable {
                     id:hourlyFlick
                     width: parent.width
@@ -132,13 +167,15 @@ Page {
                         Repeater {
                             model: weather.hourly.slice(0,48)
                             delegate: Column {
-                                width: Theme.itemSizeLarge
+                                width: Theme.itemSizeLarge+Theme.paddingMedium
                                 spacing: Theme.paddingSmall
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.clock(modelData.displayTime||modelData.time); font.pixelSize: Theme.fontSizeExtraSmall }
                                 WeatherIcon { anchors.horizontalCenter: parent.horizontalCenter; width: Theme.itemSizeSmall; height: width; code: modelData.code; night: modelData.night }
-                                Label { anchors.horizontalCenter: parent.horizontalCenter; text: weather.temp(modelData.temperature) }
+                                Label { width:parent.width;horizontalAlignment:Text.AlignHCenter;text:weather.temp(modelData.temperature);font.pixelSize:Theme.fontSizeMedium }
+                                Rectangle {width:parent.width-2*Theme.paddingSmall;height:1;anchors.horizontalCenter:parent.horizontalCenter;color:Theme.secondaryColor;opacity:0.22}
                                 Label { anchors.horizontalCenter: parent.horizontalCenter; text: Weather.value(modelData.rain,"%"); color: Theme.highlightColor; font.pixelSize: Theme.fontSizeExtraSmall }
                                 Label {anchors.horizontalCenter:parent.horizontalCenter;text:Precip.format(modelData.precipitation);font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
+                                Rectangle {width:parent.width-2*Theme.paddingSmall;height:1;anchors.horizontalCenter:parent.horizontalCenter;color:Theme.secondaryColor;opacity:0.22}
                                 Label {width:parent.width;horizontalAlignment:Text.AlignHCenter;text:weather.wind(modelData.wind);font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                                 Row {
                                     anchors.horizontalCenter:parent.horizontalCenter
@@ -162,61 +199,68 @@ Page {
                 ForecastGraph {x:Theme.horizontalPageMargin;width:parent.width-2*x;height:Theme.itemSizeHuge*1.9;temperatureUnit:weather.temperatureUnit;zone:weather.zone;mode:"amount";hours:page.amountHours}
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeSmall;color:Theme.secondaryColor;text:page.amountSummary.count?Precip.format(page.amountSummary.total)+qsTr(" total across ")+page.amountSummary.count+qsTr(" forecast hours")+(page.amountSummary.count<24?qsTr(" (partial)"):""):qsTr("Precipitation amount unavailable")}
                 SectionHeader { text: weather.source==="metoffice"?qsTr("Daily forecast · UTC periods"):qsTr("Daily forecast") }
-                Row {
-                    x: Theme.horizontalPageMargin
-                    width: parent.width - 2*x
-                    height: Math.max(minHeading.implicitHeight, maxHeading.implicitHeight, rainHeading.implicitHeight)
-                    Item { width: parent.width*0.53; height: 1 }
-                    Label { id: minHeading; width: parent.width*0.15; text: qsTr("Min"); horizontalAlignment: Text.AlignHCenter; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor }
-                    Label { id: maxHeading; width: parent.width*0.15; text: qsTr("Max"); horizontalAlignment: Text.AlignHCenter; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor }
-                    Label { id: rainHeading; width: parent.width*0.17; text: qsTr("Precip. %"); horizontalAlignment: Text.AlignRight; font.pixelSize: Theme.fontSizeExtraSmall; color: Theme.secondaryColor; wrapMode: Text.WordWrap }
+                Label {
+                    x:Theme.horizontalPageMargin;width:parent.width-2*x
+                    text:qsTr("Daily low–high · shared weekly temperature scale · precipitation chance")
+                    wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
                 }
                 Repeater {
-                    model: weather.daily
-                    delegate: BackgroundItem {
-                        onClicked: pageStack.push(Qt.resolvedUrl("DayPage.qml"),{weather:weather,day:modelData})
-                        width: parent.width
-                        height: Theme.itemSizeMedium + dailyWind.implicitHeight + Theme.paddingSmall
-                        Row {
-                            anchors.top: parent.top
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.leftMargin: Theme.horizontalPageMargin
-                            anchors.rightMargin: Theme.horizontalPageMargin
-                            height: Theme.itemSizeMedium
-                            Label { width: parent.width*0.35; anchors.verticalCenter: parent.verticalCenter; text: Weather.dayName(modelData.date); font.pixelSize: Theme.fontSizeSmall }
-                            Item {
-                                width: parent.width*0.18
-                                height: parent.height
-                                WeatherIcon { width: Math.min(parent.width,parent.height); height: width; anchors.centerIn: parent; code: modelData.code }
+                    model:weather.daily
+                    delegate:BackgroundItem {
+                        id:dailyItem
+                        width:parent.width
+                        height:dailyContent.height+2*Theme.paddingSmall
+                        onClicked:pageStack.push(Qt.resolvedUrl("DayPage.qml"),{weather:weather,day:modelData})
+                        Column {
+                            id:dailyContent
+                            x:Theme.horizontalPageMargin;y:Theme.paddingSmall;width:parent.width-2*x
+                            spacing:Theme.paddingSmall
+                            Row {
+                                width:parent.width;height:Math.max(Theme.itemSizeSmall,dayLabel.implicitHeight)
+                                Label {id:dayLabel;width:parent.width*0.48;anchors.verticalCenter:parent.verticalCenter;text:Weather.dayName(modelData.date);font.pixelSize:Theme.fontSizeSmall;wrapMode:Text.WordWrap}
+                                Item {
+                                    width:parent.width*0.22;height:parent.height
+                                    WeatherIcon {anchors.centerIn:parent;width:Math.min(parent.width,parent.height);height:width;code:modelData.code}
+                                }
+                                Label {width:parent.width*0.30;anchors.verticalCenter:parent.verticalCenter;horizontalAlignment:Text.AlignRight;text:Weather.value(modelData.rain,"%");color:Theme.highlightColor;font.pixelSize:Theme.fontSizeSmall}
                             }
-                            Label { width: parent.width*0.15; anchors.verticalCenter: parent.verticalCenter; text: weather.temp(modelData.low); color: Theme.secondaryColor; horizontalAlignment: Text.AlignHCenter }
-                            Label { width: parent.width*0.15; anchors.verticalCenter: parent.verticalCenter; text: weather.temp(modelData.high); horizontalAlignment: Text.AlignHCenter }
-                            Label { width: parent.width*0.17; anchors.verticalCenter: parent.verticalCenter; text: Weather.value(modelData.rain,"%"); color: Theme.highlightColor; horizontalAlignment: Text.AlignRight; font.pixelSize: Theme.fontSizeSmall }
-                        }
-                        Label {
-                            id:dailyWind
-                            x:Theme.horizontalPageMargin
-                            y:Theme.itemSizeMedium
-                            width:parent.width-2*x
-                            wrapMode:Text.WordWrap
-                            font.pixelSize:Theme.fontSizeExtraSmall
-                            color:Theme.secondaryColor
-                            text:weather.source==="metoffice"
-                                 ? qsTr("Midday wind: %1 · from %2").arg(weather.wind(modelData.wind)).arg(Weather.direction(modelData.windDirection))
-                                 : qsTr("Max wind: %1 · dominant %2").arg(weather.wind(modelData.wind)).arg(Weather.direction(modelData.windDirection))
+                            Row {
+                                width:parent.width;height:Math.max(lowLabel.implicitHeight,highLabel.implicitHeight,Theme.paddingMedium)
+                                Label {id:lowLabel;width:parent.width*0.20;anchors.verticalCenter:parent.verticalCenter;text:weather.temp(modelData.low);color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall}
+                                TemperatureRangeBar {
+                                    width:parent.width*0.60;height:Theme.paddingMedium
+                                    anchors.verticalCenter:parent.verticalCenter
+                                    range:UI.dayRange(modelData,page.weekRange)
+                                }
+                                Label {id:highLabel;width:parent.width*0.20;anchors.verticalCenter:parent.verticalCenter;text:weather.temp(modelData.high);horizontalAlignment:Text.AlignRight;font.pixelSize:Theme.fontSizeSmall}
+                            }
+                            Label {
+                                width:parent.width;wrapMode:Text.WordWrap
+                                font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
+                                text:weather.source==="metoffice"
+                                    ? qsTr("Midday wind: %1 · from %2").arg(weather.wind(modelData.wind)).arg(Weather.direction(modelData.windDirection))
+                                    : qsTr("Max wind: %1 · dominant %2").arg(weather.wind(modelData.wind)).arg(Weather.direction(modelData.windDirection))
+                            }
+                            Rectangle {width:parent.width;height:1;color:Theme.secondaryColor;opacity:0.20}
                         }
                     }
                 }
                 SectionHeader { text: qsTr("Weather details") }
                 WindCompass {x:Theme.horizontalPageMargin;width:parent.width-2*x;bearing:weather.current.wind_direction_10m;speed:weather.wind(weather.current.wind_speed_10m)}
-                DetailItem { label: qsTr("Wind gusts"); value: weather.wind(weather.current.wind_gusts_10m) }
-                DetailItem { label: qsTr("Humidity"); value: Weather.value(weather.current.relative_humidity_2m,"%") }
-                DetailItem { label: qsTr("Pressure"); value: Weather.value(weather.current.pressure_msl," hPa") }
-                DetailItem { label: qsTr("Visibility"); value: weather.distance(weather.current.visibility) }
+                Grid {
+                    id:weatherMetrics
+                    x:Theme.horizontalPageMargin;width:parent.width-2*x
+                    columns:width>=Theme.itemSizeHuge*3?3:2
+                    spacing:Theme.paddingMedium
+                    readonly property real metricWidth:(width-(columns-1)*spacing)/columns
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Wind gusts");reading:weather.wind(weather.current.wind_gusts_10m)}
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Humidity");reading:Weather.value(weather.current.relative_humidity_2m,"%")}
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Pressure");reading:Weather.value(weather.current.pressure_msl," hPa")}
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Visibility");reading:weather.distance(weather.current.visibility)}
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Sunrise");reading:weather.sunTime(weather.daily[0],"sunrise")}
+                    WeatherMetric {width:weatherMetrics.metricWidth;heading:qsTr("Sunset");reading:weather.sunTime(weather.daily[0],"sunset")}
+                }
                 UvIndicator {x:Theme.horizontalPageMargin;width:parent.width-2*x;uv:weather.current.uv}
-                DetailItem { label: qsTr("Sunrise"); value: weather.sunTime(weather.daily[0],"sunrise") }
-                DetailItem { label: qsTr("Sunset"); value: weather.sunTime(weather.daily[0],"sunset") }
                 Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.source==="metoffice";text:qsTr("Sunrise and sunset are calculated for the selected location (approximate).");wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor}
                 Label {
                     x: Theme.horizontalPageMargin; width: parent.width-2*x

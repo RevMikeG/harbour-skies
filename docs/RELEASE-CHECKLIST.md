@@ -109,3 +109,7 @@ Remaining broader scenarios and architecture-specific Harbour validation are not
 - [ ] Daily low/high labels and range bars share one weekly scale; missing/inverted data has no bar, equal temperatures remain visible, negative and Fahrenheit values display correctly; tap days for details.
 - [ ] Metric grid and UV scale readable, including missing values and approximate Met Office sunrise/sunset. English/German.
 - [ ] Repeat all 13 preview 1 navigation and regression checks, including DWD playback, settings, provider/model selection and API keys; verify cached/error states, warnings and weather map access.
+
+### 1.4.0 stable candidate — 12 December 2026
+
+Maintainer approved the preview 2 layout for scheduled release on Friday 18 December 2026 at 09:25 GMT. The stable candidate removes the preview label and increments the RPM release to 3. Full regression results and all three architecture builds/Harbour validation remain required before uploading the approved draft. No forecast or UI behaviour changes in this packaging step.

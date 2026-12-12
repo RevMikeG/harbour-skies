@@ -111,3 +111,7 @@ Remove previous/next location buttons; swipe across the heading, location indica
 ## 1.4.0-2 UI preview
 
 Polish the main forecast: larger current temperature, compact high/low summary, clearer hourly value grouping, daily temperature range bars on a shared weekly scale and a responsive weather detail grid. Preserve swipe areas, five-item pulley, chart interaction, provider attribution, warning banner, map access and existing forecast data. Missing temperature ranges are not fabricated. German localisation updated. Device verification pending.
+
+## 1.4.0-3 stable candidate
+
+Remove the UI preview label for the planned stable release on 18 December 2026. Includes the saved-location swipe navigation and forecast layout improvements from previews 1 and 2. Final device and architecture checks pending.

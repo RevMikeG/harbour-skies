@@ -29,3 +29,10 @@ assert.equal((buffer.match(/onImageStatusChanged:buffer\.queueReconcile\(\)/g)||
 assert(buffer.includes("if(busy||!front||!pending)return"));
 assert(!/frontIndex=1-frontIndex\s*pending\.clear/.test(buffer));
 console.log("DWD deferred transition source checks passed");
+
+const slot=fs.readFileSync("qml/components/DwdFrame.qml","utf8");
+assert.equal((buffer.match(/\bShaderEffect\s*\{/g)||[]).length,1);
+assert(!/\bShaderEffect\s*\{/.test(slot));
+assert(buffer.includes("property variant source:buffer.frontIndex===0?slotA.texture:slotB.texture"));
+assert(slot.includes("property alias texture:raster"));
+console.log("DWD single shader source checks passed");

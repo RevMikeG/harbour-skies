@@ -99,3 +99,7 @@ Double-buffer DWD forecast images: retain the last successfully loaded image at 
 ## 1.3.1-2 development candidate
 
 Fix suspected re-entrant buffer mutation during DWD playback. Image status callbacks only queue a timer; snapshot slot references, guard transitions, retain the previous texture after a swap, and defer page status updates. Maintainer reported 1.3.1-1 unresponsive on the second forecast frame. Device confirmation pending.
+
+## 1.3.1-3 development candidate
+
+The 1.3.1-2 freeze persisted with both normal and basic Qt render loops. Replace per-slot shader effects with one shared shader; retain asynchronous image loading, deferred swaps, request identity and viewport guards. No system graphics changes. Root cause not established; device validation required.

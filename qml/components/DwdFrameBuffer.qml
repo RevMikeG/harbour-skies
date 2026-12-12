@@ -14,7 +14,7 @@ Item {
     readonly property var pending:frontIndex===0?slotB:slotA
     readonly property bool frontValid:forecastActive&&Dwd.canDisplay(front,viewportKey,Image.Ready)
     readonly property var displayedFrame:frontValid?front.frameData:null
-    readonly property bool nativePalette:frontValid&&front.nativePalette
+    readonly property bool nativePalette:palette.status===ShaderEffect.Error
     readonly property int loadStatus:!forecastActive||!requestedUrl?Image.Null:
         frontValid&&Dwd.matchesRequest(front,viewportKey,requestedUrl)?Image.Ready:
         failedUrl===requestedUrl?Image.Error:Image.Loading
@@ -84,12 +84,21 @@ Item {
     }
     DwdFrame {
         id:slotA;anchors.fill:parent
-        visible:buffer.frontIndex===0&&buffer.frontValid
+        showNative:buffer.frontIndex===0&&buffer.frontValid&&buffer.nativePalette
         onImageStatusChanged:buffer.queueReconcile()
     }
     DwdFrame {
         id:slotB;anchors.fill:parent
-        visible:buffer.frontIndex===1&&buffer.frontValid
+        showNative:buffer.frontIndex===1&&buffer.frontValid&&buffer.nativePalette
         onImageStatusChanged:buffer.queueReconcile()
+    }
+    // One shader for the entire forecast layer; keep both image objects
+    // alive and change only the selected texture after a successful load.
+    ShaderEffect {
+        id:palette
+        anchors.fill:parent
+        property variant source:buffer.frontIndex===0?slotA.texture:slotB.texture
+        visible:buffer.frontValid&&!buffer.nativePalette
+        fragmentShader:Dwd.shader()
     }
 }

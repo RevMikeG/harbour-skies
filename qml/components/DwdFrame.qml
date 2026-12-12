@@ -9,7 +9,8 @@ Item {
     property string viewKey:""
     property var frameData:null
     readonly property int imageStatus:raster.status
-    readonly property bool nativePalette:palette.status===ShaderEffect.Error
+    property alias texture:raster
+    property bool showNative:false
     function clear(){
         viewKey=""
         frameData=null
@@ -20,13 +21,6 @@ Item {
         anchors.fill:parent
         source:slot.sourceUrl
         cache:true;asynchronous:true;smooth:false
-        visible:slot.nativePalette
-    }
-    ShaderEffect {
-        id:palette
-        anchors.fill:parent
-        property variant source:raster
-        visible:raster.status===Image.Ready&&!slot.nativePalette
-        fragmentShader:Dwd.shader()
+        visible:slot.showNative
     }
 }

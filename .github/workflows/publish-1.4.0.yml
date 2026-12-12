@@ -39,13 +39,13 @@ jobs:
           jq -e '.prerelease == false and .name == "Skies 1.4.0"' <<< "$draft" >/dev/null
           id="$(jq -er '.id' <<< "$draft")"
           target="$(jq -er '.target_commitish' <<< "$draft")"
-          [[ "$target" == "85f051e0fc63384a669a15c946c8f1c1f8ae2c18" ]]
+          [[ "$target" == "042c44409df8e4bdf3b1b3cdfd1d74fa908fbd8d" ]]
           # Ensure the draft targets a commit already included in main.
           gh api "repos/$GH_REPO/compare/$target...main" | jq -e --arg target "$target" '.merge_base_commit.sha == $target and (.status == "ahead" or .status == "identical")' >/dev/null
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
           cd "$tmp"
-          for name in harbour-skies-1.4.0-3.aarch64.rpm harbour-skies-1.4.0-3.armv7hl.rpm harbour-skies-1.4.0-3.i486.rpm SHA256SUMS source-commit.txt; do
+          for name in harbour-skies-1.4.0-4.aarch64.rpm harbour-skies-1.4.0-4.armv7hl.rpm harbour-skies-1.4.0-4.i486.rpm SHA256SUMS source-commit.txt; do
             asset="$(jq -er --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded" and .size > 0)] | if length == 1 then .[0].id else error("Missing or duplicate asset: " + $name) end' <<< "$draft")"
             gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > "$name"
             test -s "$name"
@@ -54,11 +54,11 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          expected = {"harbour-skies-1.4.0-3." + a + ".rpm" for a in ("aarch64", "armv7hl", "i486")}
+          expected = {"harbour-skies-1.4.0-4." + a + ".rpm" for a in ("aarch64", "armv7hl", "i486")}
           lines = Path("SHA256SUMS").read_text().splitlines()
           names = []
           for line in lines:
-              match = re.fullmatch(r"[0-9a-fA-F]{64} [ *](harbour-skies-1\.4\.0-3\.(?:aarch64|armv7hl|i486)\.rpm)", line)
+              match = re.fullmatch(r"[0-9a-fA-F]{64} [ *](harbour-skies-1\.4\.0-4\.(?:aarch64|armv7hl|i486)\.rpm)", line)
               if not match:
                   raise SystemExit("Unexpected checksum entry")
               names.append(match.group(1))

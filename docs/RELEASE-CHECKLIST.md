@@ -81,3 +81,23 @@ This does not imply physical-device testing on all architectures or a completed 
 - [ ] Vertical scrolling and pull-down menu remain responsive; hourly forecast scrolls independently and resets on location change; chart taps, day details, warnings and map buttons remain functional. Test native edge gestures and landscape.
 - [ ] Rapid location switching, offline cache, saved locations, model overrides, secure keys, warnings, map playback and localisation retain previous behaviour.
 - [ ] Build and Harbour validation; no merge or release until device checks pass.
+
+### Device test results — 12 December 2026
+
+Maintainer reports all 13 checks passed on the Jolla for 1.4.0-1:
+
+- [x] Swipe left to next location.
+- [x] Swipe right to previous location.
+- [x] Wrap between first and last locations.
+- [x] Location indicators update correctly.
+- [x] Tap location name to open saved locations.
+- [x] Smooth transition between locations.
+- [x] Vertical scrolling remains responsive.
+- [x] Hourly forecast scrolls independently.
+- [x] Graphs and daily forecast remain interactive.
+- [x] Pulley menu works normally.
+- [x] Portrait and landscape layouts.
+- [x] DWD animation still works without freezing.
+- [x] Existing settings and API keys retained.
+
+Remaining broader scenarios and architecture-specific Harbour validation are not implied by these results. Keep the tested navigation as the baseline for subsequent UI work.

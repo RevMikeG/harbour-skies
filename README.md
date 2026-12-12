@@ -13,6 +13,10 @@ Skies brings detailed weather forecasts, official UK severe weather warnings and
 
 Choose official Met Office forecasts or use Open-Meteo without an API key. Keep track of the places that matter to you, see how the weather is expected to change throughout the day, and explore observed rainfall radar.
 
+> **Skies 1.3.1 — release scheduled for Monday 14 December 2026, at 09:25 GMT.**
+>
+> Explore up to 24 hours of predicted precipitation across the ICON-EU coverage area, powered by Germany's national weather service (DWD). Smooth forecast animation keeps the previous image visible until the next is ready. No additional API key or subscription is required. Version 1.2.0 remains available until publication. [GitHub releases](https://github.com/RevMikeG/harbour-skies/releases).
+
 ## Screenshots
 
 <p align="center">
@@ -58,13 +62,15 @@ Notifications require Skies to remain running. Checks continue on a best-effort 
 - Interactive OpenStreetMap weather map with panning, zooming and saved location markers.
 - Optional historical rainfall radar from RainViewer, with a timeline, playback and coverage mask.
 - Up to two hours of observed radar history, subject to service availability.
+- From 1.3.1: optional hourly predicted precipitation maps from DWD ICON-EU, up to 24 hours ahead within European model coverage, subject to availability.
+- From 1.3.1: smooth forecast transitions retain the previous loaded image at the same map extent until the next is ready, with the actual displayed forecast time shown.
 - Overlay official UK severe weather warning boundaries.
 
-Radar is an optional feature showing observed rainfall rather than predicted rainfall.
+Historical radar shows observed precipitation; DWD maps show predicted hourly precipitation accumulation, not live radar. Both layers are optional.
 
 ## Getting started
 
-**Skies 1.2.0** adds automatic international weather model selection, optional per-location model overrides, a configurable UK warnings banner and a shorter main pulley menu.
+**Skies 1.2.0** introduced automatic international weather model selection, optional per-location model overrides, a configurable UK warnings banner and a shorter main pulley menu.
 
 Skies targets Sailfish OS 5.x. Packages target aarch64, armv7hl and i486. Physical device testing has focused on aarch64. Check [GitHub Releases](https://github.com/RevMikeG/harbour-skies/releases) for downloadable RPMs when they become available. Developers can also [build from source](docs/BUILDING.md).
 
@@ -91,19 +97,19 @@ Warnings work with either forecast provider. Keep both API keys private and neve
 
 ### Enable the weather map and radar
 
-Open **Weather map** and select **Layers**. Enable rainfall radar to view recent observed precipitation, and use the timeline or **Play** to animate the available frames. The map itself works without a Met Office subscription.
+Open **Weather map** and select **Layers**. Enable rainfall radar to view recent observed precipitation. From 1.3.1, enable predicted precipitation separately to explore DWD forecasts. Use the timeline or **Play** to animate the available frames. The map itself works without a Met Office subscription.
 
 ## Optional native Events weather integration
 
-[Skies Events Integration 1.0.0](extras/events-weather/README.md) adds Skies (Open-Meteo) as a provider for the native Sailfish Weather app and Events view, on compatible Sailfish versions. It uses automatic international model selection and requires no Met Office API key or standalone Skies installation.
+[Skies Events Integration 1.0.0](https://github.com/RevMikeG/harbour-skies/releases/tag/events-v1.0.0) — available now — adds Skies (Open-Meteo) as a provider for the native Sailfish Weather app and Events view, on compatible Sailfish versions. It uses automatic international model selection and requires no Met Office API key or standalone Skies installation.
 
-This is a separate manual system add-on requiring developer mode, not part of the Harbour-validated RPM. It leaves Lipstick and existing system QML untouched, includes backup and uninstall scripts, and uses the native Weather app's selected location. Automatic GPS tracking is not included. See the [installation and compatibility guide](extras/events-weather/README.md).
+This is a separate manual system add-on requiring developer mode, not part of the Harbour-validated RPM. It leaves Lipstick and existing system QML untouched, includes backup and uninstall scripts, and uses the native Weather app's selected location. Automatic GPS tracking is not included. Tested on Sailfish OS 5.2.0.22; compatibility with other versions is not established. Download the separate `skies-events-weather-1.0.0.zip` from the [Events Integration release](https://github.com/RevMikeG/harbour-skies/releases/tag/events-v1.0.0), extract it, and follow the [installation and compatibility guide](extras/events-weather/README.md). After installation and reboot, select **Skies (Open-Meteo)** under **Settings → Apps → Weather**. The add-on can be used independently of the main Skies app.
 
 ## Privacy
 
 Read the [full privacy notice](docs/PRIVACY.md) for local storage, permissions and provider requests.
 
-Skies has no advertising or analytics and does not require a Skies account. Forecast requests go directly to the selected provider. Place searches use Open-Meteo/GeoNames or Postcodes.io; map requests use OpenStreetMap and, if enabled, RainViewer. These services receive the search terms, coordinates or map tiles necessary to fulfil requests. Warning boundaries are downloaded and matched to saved locations on your device.
+Skies has no advertising or analytics and does not require a Skies account. Forecast requests go directly to the selected provider. Place searches use Open-Meteo/GeoNames or Postcodes.io; map requests use OpenStreetMap and, if enabled, RainViewer or (from 1.3.1) DWD ICON-EU. These services receive the search terms, coordinates or map tiles necessary to fulfil requests. Warning boundaries are downloaded and matched to saved locations on your device.
 
 Optional GPS place naming sends the current device coordinates, rounded to four decimals, directly to BigDataCloud when enabled for a GPS fix; there is no background reverse geocoding. Saved locations and cached forecasts are stored locally. Sailfish Secrets stores API credentials and supports migration from the older private local database. Older database copies or backups may contain earlier keys.
 
@@ -111,7 +117,7 @@ Optional GPS place naming sends the current device coordinates, rounded to four 
 
 English is the default. German localisation includes weather descriptions, settings, map controls and warning status messages. Some dynamic or provider-supplied text may remain in English. See [translation instructions](docs/TRANSLATING.md).
 
-[1.2.0 release notes](docs/releases/1.2.0.md) · [1.1.0 release notes](docs/releases/1.1.0.md) · [1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
+[1.3.0 precipitation feature notes (included in 1.3.1)](docs/releases/1.3.0.md) · [1.2.0 release notes](docs/releases/1.2.0.md) · [1.1.0 release notes](docs/releases/1.1.0.md) · [1.0.0 release notes](docs/releases/1.0.0.md) · [0.9.1 release notes](docs/releases/0.9.1.md) · [0.9.0 release notes](docs/releases/0.9.0.md)
 
 ## Support and development
 
@@ -129,6 +135,7 @@ See the [data source and licensing review](docs/DATA-SOURCES.md) for details and
 - [BigDataCloud](https://www.bigdatacloud.com/geocoding-apis/free-reverse-geocode-to-city-api) — optional current-device locality lookup, subject to its fair use policy.
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - Weather data by [RainViewer](https://www.rainviewer.com/) — optional observed radar, subject to its [API terms](https://www.rainviewer.com/api.html).
+- [Deutscher Wetterdienst (DWD)](https://www.dwd.de/) — optional ICON-EU predicted precipitation maps from 1.3.1, recoloured by Skies.
 
 Skies is an independent application and is not affiliated with the Met Office, BBC, Jolla or the data providers. Forecasts are estimates, not guarantees of actual conditions.
 

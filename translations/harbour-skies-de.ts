@@ -28,7 +28,7 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Locations</source><translation>Orte</translation></message>
   <message><source>About Skies</source><translation>Über Skies</translation></message>
   <message><source>Refresh weather</source><translation>Wetter aktualisieren</translation></message>
-  <message><source>Swipe the place heading to switch locations</source><translation>Über die Ortsüberschrift wischen, um den Ort zu wechseln</translation></message>
+  <message><source>Swipe to change location · %1 of %2</source><translation>Zum Ortswechsel wischen · %1 von %2</translation></message>
   <message><source>Next 24 hours · Temperature</source><translation>Nächste 24 Stunden · Temperatur</translation></message>
   <message><source>Next 24 hours · Precipitation</source><translation>Nächste 24 Stunden · Niederschlag</translation></message>
   <message><source>Min</source><translation>Min.</translation></message>
@@ -43,6 +43,9 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Sunset</source><translation>Sonnenuntergang</translation></message>
   <message><source>Daily forecast · UTC periods</source><translation>Tagesvorhersage · UTC-Zeiträume</translation></message>
   <message><source>Daily forecast</source><translation>Tagesvorhersage</translation></message>
+  <message><source>High %1 · Low %2</source><translation>Höchstwert %1 · Tiefstwert %2</translation></message>
+  <message><source>Temperature · precipitation chance and amount · wind</source><translation>Temperatur · Niederschlagswahrscheinlichkeit und -menge · Wind</translation></message>
+  <message><source>Daily low–high · shared weekly temperature scale · precipitation chance</source><translation>Tiefst- und Höchstwert · gemeinsame Wochentemperaturskala · Niederschlagswahrscheinlichkeit</translation></message>
 </context>
 <context><name>DayPage</name>
   <message><source>Midday wind</source><translation>Wind am Mittag</translation></message>

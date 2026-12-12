@@ -73,3 +73,43 @@ This does not imply physical-device testing on all architectures or a completed 
 - [ ] Rapid scrubbing, playback, failed/timeout requests, Latest retry, and returning to the currently displayed frame. Late replies never replace the selected frame.
 - [ ] Pan, zoom, rotation, outside coverage, disable forecast and switch to observed radar: never retain a geographically or temporally mislabelled forecast. Warning boundaries, markers, map colours, legend, resume and offline remain correct.
 - [ ] Existing saved places, credentials, forecasts, warnings, settings and German localisation retained. No changes to the scheduled 1.3.0 release or native Events add-on.
+
+## 1.4.0 UI preview 1
+
+- [ ] Swipe left/right on the location heading, indicators and current conditions; wrap at first/last location; one location disables switching.
+- [ ] Tap heading/indicators to open Locations, including with one saved location. Pulley retains five entries.
+- [ ] Vertical scrolling and pull-down menu remain responsive; hourly forecast scrolls independently and resets on location change; chart taps, day details, warnings and map buttons remain functional. Test native edge gestures and landscape.
+- [ ] Rapid location switching, offline cache, saved locations, model overrides, secure keys, warnings, map playback and localisation retain previous behaviour.
+- [ ] Build and Harbour validation; no merge or release until device checks pass.
+
+### Device test results — 12 December 2026
+
+Maintainer reports all 13 checks passed on the Jolla for 1.4.0-1:
+
+- [x] Swipe left to next location.
+- [x] Swipe right to previous location.
+- [x] Wrap between first and last locations.
+- [x] Location indicators update correctly.
+- [x] Tap location name to open saved locations.
+- [x] Smooth transition between locations.
+- [x] Vertical scrolling remains responsive.
+- [x] Hourly forecast scrolls independently.
+- [x] Graphs and daily forecast remain interactive.
+- [x] Pulley menu works normally.
+- [x] Portrait and landscape layouts.
+- [x] DWD animation still works without freezing.
+- [x] Existing settings and API keys retained.
+
+Remaining broader scenarios and architecture-specific Harbour validation are not implied by these results. Keep the tested navigation as the baseline for subsequent UI work.
+
+## 1.4.0 UI preview 2
+
+- [ ] Current conditions fit in portrait and landscape, including long place names and descriptions, negative and Fahrenheit temperatures.
+- [ ] Hourly temperature, chance, amount and wind remain readable, independently scrollable and correctly labelled.
+- [ ] Daily low/high labels and range bars share one weekly scale; missing/inverted data has no bar, equal temperatures remain visible, negative and Fahrenheit values display correctly; tap days for details.
+- [ ] Metric grid and UV scale readable, including missing values and approximate Met Office sunrise/sunset. English/German.
+- [ ] Repeat all 13 preview 1 navigation and regression checks, including DWD playback, settings, provider/model selection and API keys; verify cached/error states, warnings and weather map access.
+
+### 1.4.0 stable candidate — 12 December 2026
+
+Maintainer approved the preview 2 layout for scheduled release on Friday 18 December 2026 at 09:25 GMT. The stable candidate removes the preview label and increments the RPM release to 3. Full regression results and all three architecture builds/Harbour validation remain required before uploading the approved draft. No forecast or UI behaviour changes in this packaging step.

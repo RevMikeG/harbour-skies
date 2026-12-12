@@ -23,6 +23,7 @@ Page {
     readonly property bool mapEnabled:radarEnabled||forecastEnabled
     readonly property bool predicted:!!frame&&frame.kind==="forecast"
     readonly property var forecastView:Dwd.viewport(centerX,centerY,world,map.width,map.height)
+    readonly property var shownForecastFrame:forecastBuffer.displayedFrame||frame
     property var frames:[]
     property int frameIndex:-1
     property bool playing:false
@@ -105,7 +106,7 @@ Page {
         if(!frame)return "unavailable"
         if(!predicted)return tileState("radar")
         if(!forecastView)return "unavailable"
-        return forecastTile.status===Image.Error?"error":forecastTile.status===Image.Ready?"ready":"loading"
+        return forecastBuffer.loadStatus===Image.Error?"error":forecastBuffer.loadStatus===Image.Ready?"ready":"loading"
     }
     function refresh(){
         if(!radarEnabled||loading||Date.now()-lastFetch<60000)return
@@ -177,13 +178,13 @@ Page {
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
-            text:page.predicted?qsTr("ICON-EU forecast · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.frame.run*1000>43200000?qsTr(" · stale"):""):page.radarEnabled?(page.errorMessage!==""?page.errorMessage:page.loading?qsTr("Checking radar…"):page.frame?qsTr("Observed radar · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.pastFrames[page.pastFrames.length-1].time*1000>1800000?qsTr(" · stale"):""):qsTr("No radar available")):page.forecastEnabled?qsTr("No forecast available"):qsTr("Radar disabled · enable in Layers")
+            text:page.predicted?qsTr("ICON-EU forecast · ")+Qt.formatDateTime(new Date(page.shownForecastFrame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.shownForecastFrame.run*1000>43200000?qsTr(" · stale"):""):page.radarEnabled?(page.errorMessage!==""?page.errorMessage:page.loading?qsTr("Checking radar…"):page.frame?qsTr("Observed radar · ")+Qt.formatDateTime(new Date(page.frame.time*1000),"ddd hh:mm")+qsTr(" (device time)")+(page.now-page.pastFrames[page.pastFrames.length-1].time*1000>1800000?qsTr(" · stale"):""):qsTr("No radar available")):page.forecastEnabled?qsTr("No forecast available"):qsTr("Radar disabled · enable in Layers")
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x
             visible:page.forecastEnabled
             wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
-            text:page.forecastError!==""?page.forecastError:page.forecastLoading?qsTr("Checking DWD forecast…"):page.predicted?qsTr("Model run · ")+Qt.formatDateTime(new Date(page.frame.run*1000),"ddd hh:mm")+qsTr(" (device time)"):qsTr("DWD forecast enabled")
+            text:page.forecastError!==""?page.forecastError:page.forecastLoading?qsTr("Checking DWD forecast…"):page.predicted?qsTr("Model run · ")+Qt.formatDateTime(new Date(page.shownForecastFrame.run*1000),"ddd hh:mm")+qsTr(" (device time)"):qsTr("DWD forecast enabled")
         }
     }
     Rectangle {
@@ -222,18 +223,13 @@ Page {
                 width:page.forecastView?page.forecastView.w:0
                 height:page.forecastView?page.forecastView.h:0
                 opacity:0.82
-                Image {
-                    id:forecastTile;anchors.fill:parent
-                    source:page.predicted&&page.forecastEnabled&&!page.retrying?Dwd.mapUrl(page.frame,page.forecastView):""
-                    cache:true;asynchronous:true;smooth:false
-                    visible:forecastPalette.status===ShaderEffect.Error
-                    onStatusChanged:page.updateTiles()
-                }
-                ShaderEffect {
-                    id:forecastPalette;anchors.fill:parent
-                    property variant source:forecastTile
-                    visible:forecastTile.status===Image.Ready&&status!==ShaderEffect.Error
-                    fragmentShader:Dwd.shader()
+                DwdFrameBuffer {
+                    id:forecastBuffer;anchors.fill:parent
+                    forecastActive:page.predicted&&page.forecastEnabled&&!!page.forecastView
+                    viewportKey:Dwd.viewportKey(page.forecastView)
+                    requestedUrl:forecastActive&&!page.retrying?Dwd.mapUrl(page.frame,page.forecastView):""
+                    requestedFrame:page.frame
+                    onLoadStatusChanged:page.updateTiles()
                 }
                 Rectangle {
                     anchors.fill:parent;color:"transparent";border.width:2;border.color:"#505050"
@@ -307,8 +303,8 @@ Page {
                     if(base==="error")return qsTr("Base map unavailable")
                     if(page.predicted){
                         if(!page.forecastView)return qsTr("Outside ICON-EU forecast coverage")
-                        if(forecastTile.status===Image.Error)return qsTr("Forecast map unavailable / rate limited")
-                        if(forecastTile.status!==Image.Ready)return qsTr("Loading forecast map…")
+                        if(forecastBuffer.loadStatus===Image.Error)return forecastBuffer.displayedFrame?qsTr("Forecast unavailable · previous frame shown"):qsTr("Forecast map unavailable / rate limited")
+                        if(forecastBuffer.loadStatus!==Image.Ready)return forecastBuffer.displayedFrame?qsTr("Showing previous frame · loading selection…"):qsTr("Loading forecast map…")
                         if(page.forecastView.partial)return qsTr("Forecast only inside outlined area")
                         return qsTr("Zoom ")+page.zoom+(page.showWarnings&&!warnings.fresh?qsTr(" · warning data not current"):"")
                     }
@@ -321,7 +317,7 @@ Page {
         }
         Rectangle {
             anchors.bottom:parent.bottom;anchors.right:parent.right;color:"#efffffff";width:Math.min(parent.width,attribution.implicitWidth+Theme.paddingSmall);height:attribution.implicitHeight+4
-            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.predicted?" · DWD / ICON-EU"+(forecastPalette.status===ShaderEffect.Error?"":" · "+qsTr("Recoloured")):page.radarEnabled?" · Weather data by RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
+            Text {id:attribution;anchors.centerIn:parent;text:"© OpenStreetMap contributors"+(page.predicted?" · DWD / ICON-EU"+(forecastBuffer.nativePalette?"":" · "+qsTr("Recoloured")):page.radarEnabled?" · Weather data by RainViewer":"");font.pixelSize:Theme.fontSizeExtraSmall;color:"#222222"}
             MouseArea {anchors.fill:parent;onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
     }
@@ -338,7 +334,7 @@ Page {
             Repeater {model:[{c:"#88ddee",t:"15"},{c:"#00a3e0",t:"20"},{c:"#005588",t:"30"},{c:"#ffaa00",t:"40"},{c:"#ff4400",t:"45"}];delegate:Column {width:(controls.width-2*Theme.horizontalPageMargin)/5;Rectangle {width:parent.width;height:Theme.paddingSmall;color:modelData.c}Label {anchors.horizontalCenter:parent.horizontalCenter;text:modelData.t;font.pixelSize:Theme.fontSizeExtraSmall}}}
         }
         Row {
-            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastPalette.status!==ShaderEffect.Error
+            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&!forecastBuffer.nativePalette
             Repeater {model:Dwd.forecastColours;delegate:Column {
                 width:(controls.width-2*Theme.horizontalPageMargin)/7
                 Rectangle {width:parent.width;height:Theme.paddingSmall;color:modelData}
@@ -346,7 +342,7 @@ Page {
             }}
         }
         Column {
-            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastPalette.status===ShaderEffect.Error
+            x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:page.predicted&&forecastBuffer.nativePalette
             Repeater {model:2;delegate:Row {
                 id:nativeRow
                 property int offset:index*7

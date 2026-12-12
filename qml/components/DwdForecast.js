@@ -94,3 +94,17 @@ function shader() {
         s+=(i?"else ":"")+"if(distance(p,"+rgb(nativeColours[i])+") < 0.025) outc="+rgb(forecastColours[Math.min(i,6)])+"; "
     return s+"gl_FragColor=vec4(outc*c.a,c.a)*qt_Opacity; }"
 }
+
+
+// Retain a loaded frame only for the same geographic viewport. A pending
+// frame may replace it only if it is still the selected request.
+function viewportKey(view) {
+    return view ? JSON.stringify([view.bbox,view.width,view.height,view.x,view.y,view.w,view.h]) : ""
+}
+function canDisplay(slot,key,readyStatus) {
+    return !!slot && !!key && slot.viewKey===key && !!slot.sourceUrl &&
+        !!slot.frameData && slot.imageStatus===readyStatus
+}
+function matchesRequest(slot,key,url) {
+    return !!slot && !!key && !!url && slot.viewKey===key && slot.sourceUrl===url
+}

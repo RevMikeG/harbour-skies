@@ -65,3 +65,11 @@ Maintainer reports all three 1.3.0-1 architecture builds passed Harbour validati
 - [x] i486
 
 This does not imply physical-device testing on all architectures or a completed provider review. The scheduled publication still requires an approved draft with matching build commit and checksums.
+
+## 1.3.1 map buffer development gate
+
+- [ ] Run all JavaScript fixtures and build/validate the aarch64 candidate, then remaining architectures before release.
+- [ ] On a slow connection, previous DWD frame remains visible during loading, with its actual forecast time and model run in the header; slider selects the requested frame. Replacement becomes visible only when ready.
+- [ ] Rapid scrubbing, playback, failed/timeout requests, Latest retry, and returning to the currently displayed frame. Late replies never replace the selected frame.
+- [ ] Pan, zoom, rotation, outside coverage, disable forecast and switch to observed radar: never retain a geographically or temporally mislabelled forecast. Warning boundaries, markers, map colours, legend, resume and offline remain correct.
+- [ ] Existing saved places, credentials, forecasts, warnings, settings and German localisation retained. No changes to the scheduled 1.3.0 release or native Events add-on.

@@ -91,3 +91,7 @@ Open-Meteo uses best_match by default for existing and new locations, with per-p
 ## 1.3.0-1 development candidate (Beta 1)
 
 Optional DWD ICON-EU hourly predicted precipitation, up to 24 hours ahead, with a shared timeline alongside existing RainViewer observations. Direct hosted Web Mercator WMS requests, conservative European coverage, independent rate limiting, on-device palette conversion and native-palette fallback. Existing warning and model settings, secure storage and Events integration are unchanged. DWD is separately opt-in. No new API key or self-hosted infrastructure. Device, palette, projection, provider compliance and Harbour validation pending; see release checklist.
+
+## 1.3.1-1 development candidate
+
+Double-buffer DWD forecast images: retain the last successfully loaded image at the same map extent until the newly selected image is ready. Display the actual image timestamp and model run during loading, mark failures and retain the old frame where safe. Reject obsolete requests, clear mismatched map extents and preserve existing radar, palette, request limits and warning overlays. No additional prefetch requests. Device and Harbour validation pending.

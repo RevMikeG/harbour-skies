@@ -172,6 +172,7 @@ Gültig bis: </translation></message>
   <message><source>Official warning website</source><translation>Offizielle Warnungswebsite</translation></message>
 </context>
 <context><name>RadarPage</name>
+  <message><source>Back</source><translation>Zurück</translation></message>
   <message><source>Radar feed unavailable (</source><translation>Radardaten nicht verfügbar (</translation></message>
   <message><source>Unable to request radar</source><translation>Radarabfrage fehlgeschlagen</translation></message>
   <message><source>Radar request timed out.</source><translation>Zeitüberschreitung bei der Radarabfrage.</translation></message>

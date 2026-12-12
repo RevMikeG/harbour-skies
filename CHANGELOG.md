@@ -115,3 +115,7 @@ Polish the main forecast: larger current temperature, compact high/low summary, 
 ## 1.4.0-3 stable candidate
 
 Remove the UI preview label for the planned stable release on 18 December 2026. Includes the saved-location swipe navigation and forecast layout improvements from previews 1 and 2. Final device and architecture checks pending.
+
+## 1.4.0-4 test candidate
+
+Disable Silica backward navigation on the weather map page only, with an explicit Back button next to Centre and Layers. Existing rendering, pan/zoom and playback logic are unchanged. Device verification pending.

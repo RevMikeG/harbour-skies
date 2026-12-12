@@ -113,3 +113,10 @@ Remaining broader scenarios and architecture-specific Harbour validation are not
 ### 1.4.0 stable candidate — 12 December 2026
 
 Maintainer approved the preview 2 layout for scheduled release on Friday 18 December 2026 at 09:25 GMT. The stable candidate removes the preview label and increments the RPM release to 3. Full regression results and all three architecture builds/Harbour validation remain required before uploading the approved draft. No forecast or UI behaviour changes in this packaging step.
+
+### 1.4.0-4 map navigation candidate
+
+- [ ] Drag the map left/right/up/down without navigating back; test fast drags and portrait/landscape.
+- [ ] Back button returns to the forecast, including during playback; reopen the map and verify Layers, Centre, zoom, timeline, DWD buffering and RainViewer.
+- [ ] Back navigation remains normal in other pages; system edge gestures remain under Sailfish control.
+- [ ] German button labels fit; run JavaScript checks, device regression and Harbour validation before changing the scheduled draft.

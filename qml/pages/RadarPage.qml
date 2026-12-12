@@ -6,6 +6,8 @@ import "../components/DwdForecast.js" as Dwd
 
 Page {
     id: page
+    // Map dragging must not trigger PageStack backward navigation.
+    backNavigation: false
     property var weather
     property var warnings
     allowedOrientations: Orientation.All
@@ -174,8 +176,9 @@ Page {
         PageHeader {title: qsTr("Weather map");description:weather.locationName}
         Row {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;spacing:Theme.paddingSmall
-            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Centre");onClicked:{page.playing=false;page.recenter()}}
-            Button {width:(parent.width-parent.spacing)/2;text: qsTr("Layers");onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
+            Button {width:(parent.width-2*parent.spacing)/3;text: qsTr("Back");onClicked:{page.playing=false;pageStack.pop()}}
+            Button {width:(parent.width-2*parent.spacing)/3;text: qsTr("Centre");onClicked:{page.playing=false;page.recenter()}}
+            Button {width:(parent.width-2*parent.spacing)/3;text: qsTr("Layers");onClicked:pageStack.push(Qt.resolvedUrl("RadarLayersPage.qml"),{radarPage:page})}
         }
         Label {
             x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor

@@ -1,6 +1,6 @@
 Name: harbour-skies
 Version: 1.4.0
-Release: 3
+Release: 4
 Summary: Native weather for Sailfish OS
 License: MIT and CC-BY-3.0
 URL: https://github.com/RevMikeG/harbour-skies

@@ -12,6 +12,7 @@ out="${OUTPUT_DIR:-$HOME/skies-release/$version-$release}"
 mkdir -p "$out"
 out="$(realpath "$out")"
 commit="$(git rev-parse HEAD)"
+bash scripts/lint-qml.sh 2>&1 | tee "$out/qml-lint.log"
 printf '%s\n' "$commit" > "$out/source-commit.txt"
 work="$(mktemp -d "$HOME/skies-build.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT

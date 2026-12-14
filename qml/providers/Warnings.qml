@@ -94,7 +94,7 @@ QtObject {
     readonly property bool configured:enabled && apiKey.length>0
     readonly property bool fresh:configured && checkedAt>0 && now-checkedAt<(Qt.application.state===Qt.ApplicationActive?180000:420000) && errorMessage===""
     readonly property var localWarnings:configured?NSWWS.matching(items,weather.longitude,weather.latitude,now):[]
-    readonly property string stateText:!configured?qsTr("Set up UK weather warnings"):errorMessage!==""?qsTr("Warning check unavailable"):!fresh?(loading?qsTr("Checking UK warnings…"):qsTr("Warnings not recently checked")):localWarnings.length?localWarnings.length+qsTr(" UK warning")+(localWarnings.length===1?"":"s")+qsTr(" for this location"):qsTr("No matching UK warnings")
+    readonly property string stateText:!configured?qsTr("Set up UK weather warnings"):errorMessage!==""?qsTr("Warning check unavailable"):!fresh?(loading?qsTr("Checking UK warnings…"):qsTr("Warnings not recently checked")):localWarnings.length?(localWarnings.length===1?qsTr("%n UK warning for this location", "", localWarnings.length):qsTr("%n UK warnings for this location", "", localWarnings.length)):qsTr("No matching UK warnings")
     property Timer timeout:Timer {
         interval:20000
         onTriggered:{service.cancel();service.failed(qsTr("Warning request timed out."))}
@@ -174,7 +174,7 @@ QtObject {
             var g=result.pending[i]
             lines.push(g.warning.level+" · "+g.warning.types+" — "+g.places.join(", "))
         }
-        if(result.pending.length>3)lines.push("+"+(result.pending.length-3)+qsTr(" more warning updates"))
+        if(result.pending.length>3)lines.push((result.pending.length===4?qsTr("+%n more warning update", "", 1):qsTr("+%n more warning updates", "", result.pending.length-3)))
         lines.push(qsTr("Open Skies for official details."))
         warningNotification.summary=headline
         warningNotification.body=lines.join("\n")

@@ -16,11 +16,11 @@ Page {
         if(index<0||index>=weather.locations.length||index===weather.selected)return
         locationTransition.stop()
         weather.choose(index)
-        conditions.opacity=0.65
-        locationTransition.restart()
+        conditions.opacity=1
+        locationTransition.start()
     }
     function openLocations(){pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather})}
-    NumberAnimation {id:locationTransition;target:conditions;property:"opacity";to:1;duration:180;easing.type:Easing.OutQuad}
+    OpacityAnimator {id:locationTransition;target:conditions;from:0.65;to:1;duration:180;easing.type:Easing.OutQuad}
     SilicaFlickable {
         id:forecastFlick
         anchors.fill: parent

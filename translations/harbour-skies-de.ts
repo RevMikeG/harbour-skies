@@ -303,6 +303,10 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>Location time</source><translation>Ortszeit</translation></message>
 </context>
 <context><name>Warnings</name>
+  <message numerus="yes"><source>%n UK warning for this location</source><translation><numerusform>%n britische Wetterwarnung für diesen Ort</numerusform><numerusform>%n britische Wetterwarnungen für diesen Ort</numerusform></translation></message>
+  <message numerus="yes"><source>%n UK warnings for this location</source><translation><numerusform>%n britische Wetterwarnung für diesen Ort</numerusform><numerusform>%n britische Wetterwarnungen für diesen Ort</numerusform></translation></message>
+  <message numerus="yes"><source>+%n more warning update</source><translation><numerusform>+%n weitere Warnungsaktualisierung</numerusform><numerusform>+%n weitere Warnungsaktualisierungen</numerusform></translation></message>
+  <message numerus="yes"><source>+%n more warning updates</source><translation><numerusform>+%n weitere Warnungsaktualisierung</numerusform><numerusform>+%n weitere Warnungsaktualisierungen</numerusform></translation></message>
   <message><source>Stored key temporarily unavailable. Retry unlock in settings if needed.</source><translation>Gespeicherter Schlüssel vorübergehend nicht verfügbar. Bei Bedarf in den Einstellungen erneut entsperren.</translation></message>
   <message><source>Secure storage failed. Existing legacy key retained if present; new key is session-only.</source><translation>Sichere Speicherung fehlgeschlagen. Ein vorhandener alter Schlüssel bleibt erhalten; der neue gilt nur für diese Sitzung.</translation></message>
   <message><source>Unable to unlock warnings key. Re-enter it in Warning settings.</source><translation>Warnschlüssel konnte nicht entsperrt werden. Bitte in den Warneinstellungen erneut eingeben.</translation></message>

@@ -9,7 +9,7 @@ ResumeCanvas {
     property string temperatureUnit:"C"
     property string zone:""
     property color lineColor: Theme.highlightColor
-    property color rainColor: "#70bfff"
+    property color rainColor: Theme.highlightColor
     property color axisColor: Theme.secondaryColor
     property real labelSize: Theme.fontSizeExtraSmall
     property int selectedIndex:-1

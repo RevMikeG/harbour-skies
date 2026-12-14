@@ -5,3 +5,5 @@
 Mike reported forecast-models.test.js failed (4 == 5) after the intentional pulley reduction. Corrected the two old five-item assertions; rerun full suite before building. No runtime changes.
 
 Mike reported 1.4.1-1 device testing successful. Development 2 introduces bounded silent retries for saved Secrets reads, foreground recovery, an explicit interactive retry, and protection against blank settings overwriting a locked key. Runtime and authentication failure injection not yet checked.
+
+Mike reported all 13 normal-operation device regression checks passed for 1.4.1-2; actual failed authentication recovery remains unverified. Development 3 adds lint integration, plural strings, forecast graph ambience and opacity animation refinement. See TECHNICAL-AUDIT.md. Build and device checks pending.

@@ -18,9 +18,9 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/forecast.png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
-  <img src="docs/screenshots/daily-forecast.png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
-  <img src="docs/screenshots/weather-map.png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
+  <img src="docs/screenshots/forcast (2).png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
+  <img src="docs/screenshots/daily-forcast (3).png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
+  <img src="docs/screenshots/weather-map (2).png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
 </p>
 
 <p align="center"><em>Forecast overview · Seven-day forecast · Animated rainfall radar</em></p>

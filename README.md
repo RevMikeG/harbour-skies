@@ -123,14 +123,6 @@ Found a bug or have a suggestion? Please [open an issue](https://github.com/RevM
 
 For developers, see the [build instructions](docs/BUILDING.md), [development conventions](AGENTS.md), [architecture and reviewer guide](docs/review-and-architecture-hints.md), [changelog](CHANGELOG.md) and [release checklist](docs/RELEASE-CHECKLIST.md).
 
-### Verification of the 1.4.1 development series
-
-The maintainer reports successful native interface testing, 13/13 normal-operation credential regression checks and 16/16 technical-quality device checks on aarch64. The maintainer reports successful final 1.4.1-4 builds and validation for all three architectures and operation on his Jolla. Actual failed-authentication recovery, clean-device dependency checks and independent code review remain unverified. See [development state](docs/STATE.md) and [technical audit](docs/TECHNICAL-AUDIT.md). The public release assets and version-specific validation records remain separate.
-
-## Data sources and acknowledgements
-
-See the [data source and licensing review](docs/DATA-SOURCES.md) for details and provider terms. DataHub access is subject to account eligibility and subscription terms; users must supply their own eligible DataHub subscriptions and API keys.
-
 - **Powered by Met Office data** — [Met Office Weather DataHub](https://datahub.metoffice.gov.uk/) for official forecasts and UK severe weather warnings, subject to its subscription terms.
 - [Open-Meteo](https://open-meteo.com/) — model-based forecasts and location search; data subject to applicable provider licences and [terms](https://open-meteo.com/en/terms).
 - [GeoNames](https://www.geonames.org/) and [Postcodes.io](https://postcodes.io/) — location and UK postcode search.

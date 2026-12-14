@@ -13,7 +13,7 @@ Skies brings detailed weather forecasts, official UK severe weather warnings and
 
 Choose official Met Office forecasts or use Open-Meteo without an API key. Keep track of the places that matter to you, see how the weather is expected to change throughout the day, and explore observed rainfall radar.
 
-> **Release downloads:** see [GitHub releases](https://github.com/RevMikeG/harbour-skies/releases) for the latest published version. This development branch includes the 1.4.1 native-interface and reliability improvements. Development packages are not yet public release assets.
+> **Skies 1.4.1** brings predicted precipitation maps from DWD, improved location navigation, a refreshed forecast layout and native interface refinements, and more reliable access to saved credentials. See [GitHub releases](https://github.com/RevMikeG/harbour-skies/releases) for available downloads and [release notes](docs/releases/1.4.1.md) for details.
 
 ## Screenshots
 
@@ -125,7 +125,7 @@ For developers, see the [build instructions](docs/BUILDING.md), [development con
 
 ### Verification of the 1.4.1 development series
 
-The maintainer reports successful native interface testing, 13/13 normal-operation credential regression checks and 16/16 technical-quality device checks on aarch64. The final 1.4.1 package, actual failed-authentication recovery, clean-device dependency checks and independent code review have not yet been verified. See [development state](docs/STATE.md) and [technical audit](docs/TECHNICAL-AUDIT.md). The public release assets and version-specific validation records remain separate.
+The maintainer reports successful native interface testing, 13/13 normal-operation credential regression checks and 16/16 technical-quality device checks on aarch64. The maintainer reports successful final 1.4.1-4 builds and validation for all three architectures and operation on his Jolla. Actual failed-authentication recovery, clean-device dependency checks and independent code review remain unverified. See [development state](docs/STATE.md) and [technical audit](docs/TECHNICAL-AUDIT.md). The public release assets and version-specific validation records remain separate.
 
 ## Data sources and acknowledgements
 

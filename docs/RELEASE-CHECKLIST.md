@@ -138,3 +138,13 @@ Before publication of the final package:
 - [ ] Review the code and unresolved findings; record any independent review separately.
 - [ ] Verify SHA256SUMS and source-commit.txt against the three intended RPMs and reviewed source. Review generated release metadata and retain source provenance.
 - [ ] Obtain explicit release approval. Do not alter existing scheduled 1.3.1 or 1.4.0 drafts.
+
+### Final maintainer report — 14 December 2026
+
+- [x] Qt 5 syntax lint passed (reported log).
+- [x] Final 1.4.1-4 builds and Harbour validation for aarch64, armv7hl and i486 (maintainer reported).
+- [x] Final build working on Jolla (maintainer reported).
+- [x] Explicit approval to publish 1.4.1 now, superseding unpublished 1.3.1 and 1.4.0.
+- [ ] Verify local and uploaded asset checksums and exact source commit before publication.
+
+Remaining limitations: actual failed-unlock recovery, clean-device dependency testing and independent review. Publication approved with these limitations. Earlier instructions to preserve the two pending schedules are superseded by this explicit approval.

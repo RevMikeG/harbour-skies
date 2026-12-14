@@ -18,7 +18,7 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ## Screenshots
 
 <p align="center">
-  <img src="https://github.com/RevMikeG/harbour-skies/blob/main/docs/screenshots/forecast%20(2).png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
+  <img src="https://github.com/RevMikeG/harbour-skies/blob/main/docs/screenshots/forcast%20(2).png" width="245" alt="Skies forecast overview showing current conditions, hourly temperatures, precipitation probabilities and amounts, and a temperature graph.">
   <img src="https://github.com/RevMikeG/harbour-skies/blob/main/docs/screenshots/daily-forcast%20(3).png" width="245" alt="Seven-day forecast with weather symbols, minimum and maximum temperatures, precipitation probabilities, and detailed weather readings.">
   <img src="https://github.com/RevMikeG/harbour-skies/blob/main/docs/screenshots/weather-map%20(2).png" width="245" alt="Interactive weather map showing observed rainfall radar over Scotland and northern England, with playback controls, zoom and radar intensity legend.">
 </p>

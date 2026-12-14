@@ -11,3 +11,7 @@
 
 - 2026-12-14, confirmed source: warning plurals were constructed using English suffixes. Use full numerus phrases and preserve readable English fallback. German forms and actual rendering pending.
 - Confirmed source: cover refresh icon is listed in moWerk's catalogue; runtime device resolution not independently checked.
+
+- 2026-12-14, maintainer-reported: all 13 normal-operation 1.4.1-2 checks passed; this supersedes the earlier pending device regression status, not the pending authentication-failure test.
+- 2026-12-14, maintainer-reported: all 16 1.4.1-3 device checks passed, including opacity transition, graph ambience, both warning languages, cover action and map playback. Actual failed-unlock recovery and clean-device testing remain distinct gates.
+- 2026-12-14, source-confirmed: the 1.4.1-4 documentation revision changes only About version and RPM release in application source. No new provider, rendering, permission or storage changes.

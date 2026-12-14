@@ -12,3 +12,7 @@
 ## Still to verify
 
 Run all fixtures, QML lint, SDK builds and Harbour validator; inspect generated RPM Requires on each architecture, and test on a clean supported device if available. Test English/German singular and plural warning messages, ambience contrast, location swipes, cover refresh, map playback, existing API keys and notifications. Actual locked Secrets failure recovery is still unverified.
+
+## Subsequent device evidence
+
+On 2026-12-14 the maintainer reported all 16 development 3 device checks passed, including the transition, ambience, warning count display in both languages, refresh icon, credential retention and map playback. These results supersede the corresponding pending device checks above; they do not establish independent review, complete contrast coverage, clean-device dependencies or failure injection. Final build/lint logs remain to be recorded.

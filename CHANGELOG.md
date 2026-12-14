@@ -119,3 +119,19 @@ Remove the UI preview label for the planned stable release on 18 December 2026. 
 ## 1.4.0-4 test candidate
 
 Disable Silica backward navigation on the weather map page only, with an explicit Back button next to Centre and Layers. Existing rendering, pan/zoom and playback logic are unchanged. Device verification pending.
+
+## 1.4.1-1 — Native interface
+
+Reduce forecast pulley to four actions; improve location navigation touch targets and hint, About rows, empty states and keyboard actions. Maintainer reports successful device testing.
+
+## 1.4.1-2 — Credential recovery
+
+Bound automatic secure-key read retries, avoid repeated interactive prompts, pause retries during settings edits, provide manual unlock and preserve existing keys. Maintainer reports 13/13 normal-operation regression checks passed; controlled authentication failure remains untested.
+
+## 1.4.1-3 — Technical quality
+
+Add Qt 5 syntax lint, warning numerus messages, ambience-aware graph colour and render-thread opacity animation. Review icon and dependency declarations. Maintainer reports 16/16 device checks passed.
+
+## 1.4.1-4 — Documentation and release preparation
+
+Add development conventions, architecture review guide, consolidated testing record and release gates. Update version identification only; no functional changes from development 3. Final architecture builds and release approval pending.

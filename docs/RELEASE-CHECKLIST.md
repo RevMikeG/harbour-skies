@@ -120,3 +120,21 @@ Maintainer approved the preview 2 layout for scheduled release on Friday 18 Dece
 - [ ] Back button returns to the forecast, including during playback; reopen the map and verify Layers, Centre, zoom, timeline, DWD buffering and RainViewer.
 - [ ] Back navigation remains normal in other pages; system edge gestures remain under Sailfish control.
 - [ ] German button labels fit; run JavaScript checks, device regression and Harbour validation before changing the scheduled draft.
+
+## 1.4.1 conformity series — final gate
+
+Prior device results (maintainer-reported):
+- [x] 1.4.1-1 interface changes working.
+- [x] 1.4.1-2: all 13 normal-operation checks passed, including both credentials, settings, notification delivery, foreground/background use, cache and maps.
+- [x] 1.4.1-3: all 16 device checks passed, including ambience, animation, English/German counts, cover, keys, forecasts, map playback and both orientations.
+
+Before publication of the final package:
+- [ ] Run all Node fixtures and record results; require Qt 5 lint with REQUIRE_QML_LINT=1. Retain logs.
+- [ ] Build aarch64, armv7hl and i486 from the exact committed source; retain each Harbour log and RPM dependency listing.
+- [ ] Install the final aarch64 package, confirm installed version and repeat representative regression checks; inspect runtime logs for new warnings.
+- [ ] Test controlled failed-unlock recovery without deleting real credentials, preferably on a dedicated test device. If deferred, disclose the limitation.
+- [ ] Verify dependency resolution on a clean supported device when available; do not imply that all architectures have been physically tested.
+- [ ] Review current privacy and provider requirements, release notes and version-specific screenshots.
+- [ ] Review the code and unresolved findings; record any independent review separately.
+- [ ] Verify SHA256SUMS and source-commit.txt against the three intended RPMs and reviewed source. Review generated release metadata and retain source provenance.
+- [ ] Obtain explicit release approval. Do not alter existing scheduled 1.3.1 or 1.4.0 drafts.

@@ -13,9 +13,7 @@ Skies brings detailed weather forecasts, official UK severe weather warnings and
 
 Choose official Met Office forecasts or use Open-Meteo without an API key. Keep track of the places that matter to you, see how the weather is expected to change throughout the day, and explore observed rainfall radar.
 
-> **Skies 1.3.1 — release scheduled for Monday 14 December 2026, at 09:25 GMT.**
->
-> Explore up to 24 hours of predicted precipitation across the ICON-EU coverage area, powered by Germany's national weather service (DWD). Smooth forecast animation keeps the previous image visible until the next is ready. No additional API key or subscription is required. Version 1.2.0 remains available until publication. [GitHub releases](https://github.com/RevMikeG/harbour-skies/releases).
+> **Release downloads:** see [GitHub releases](https://github.com/RevMikeG/harbour-skies/releases) for the latest published version. This development branch includes the 1.4.1 native-interface and reliability improvements. Development packages are not yet public release assets.
 
 ## Screenshots
 
@@ -43,7 +41,7 @@ Choose official Met Office forecasts or use Open-Meteo without an API key. Keep 
 ### Your favourite places
 
 - Find towns and villages by name, search UK postcodes or use your phone's location.
-- Save up to 20 locations and switch between them using buttons or a swipe across the forecast heading.
+- Save up to 20 locations and swipe between them across the forecast heading, indicators or current conditions. Tap the location heading to manage saved places.
 - Optional GPS locality naming, with explicit consent before contacting BigDataCloud.
 - Automatically refresh forecasts and retain the last retrieved forecast for offline viewing, for up to 24 hours.
 - Forecast times follow the provider's time convention. Configurable local timezones for Met Office hourly and solar times, including daylight saving; daily Met Office periods remain in UTC.
@@ -123,7 +121,11 @@ English is the default. German localisation includes weather descriptions, setti
 
 Found a bug or have a suggestion? Please [open an issue](https://github.com/RevMikeG/harbour-skies/issues) with your Sailfish OS version, device model and Skies version. Do not include API keys or personal location information in logs or screenshots.
 
-For developers, see the [build instructions](docs/BUILDING.md), [changelog](CHANGELOG.md) and [release checklist](docs/RELEASE-CHECKLIST.md).
+For developers, see the [build instructions](docs/BUILDING.md), [development conventions](AGENTS.md), [architecture and reviewer guide](docs/review-and-architecture-hints.md), [changelog](CHANGELOG.md) and [release checklist](docs/RELEASE-CHECKLIST.md).
+
+### Verification of the 1.4.1 development series
+
+The maintainer reports successful native interface testing, 13/13 normal-operation credential regression checks and 16/16 technical-quality device checks on aarch64. The final 1.4.1 package, actual failed-authentication recovery, clean-device dependency checks and independent code review have not yet been verified. See [development state](docs/STATE.md) and [technical audit](docs/TECHNICAL-AUDIT.md). The public release assets and version-specific validation records remain separate.
 
 ## Data sources and acknowledgements
 

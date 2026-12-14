@@ -93,7 +93,12 @@ Page {
             SearchField {id:query; width:parent.width; placeholderText: qsTr("Town, village or UK postcode"); EnterKey.onClicked:page.search()}
             Button {anchors.horizontalCenter:parent.horizontalCenter; text: qsTr("Search"); enabled:!searching&&!resolving&&!gps.active; onClicked:page.search()}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter; running:searching; visible:running; size:BusyIndicatorSize.Medium}
-            Label {x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:message!==""; text:message; wrapMode:Text.WordWrap; color:Theme.secondaryColor}
+            Label {x:Theme.horizontalPageMargin; width:parent.width-2*x; visible:message!==""&&message!==qsTr("No matching locations."); text:message; wrapMode:Text.WordWrap; color:Theme.secondaryColor}
+            ViewPlaceholder {
+                width:parent.width;height:enabled?Theme.itemSizeHuge*2:0
+                enabled:!searching&&results.length===0&&message===qsTr("No matching locations.")
+                text:qsTr("No matching locations.")
+            }
             Repeater {
                 model:results
                 delegate:BackgroundItem {

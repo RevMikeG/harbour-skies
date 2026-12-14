@@ -43,6 +43,7 @@ Dialog {
                 text: weather.apiKey
                 label: qsTr("Global Spot API key")
                 placeholderText: qsTr("Paste your API key")
+                EnterKey.onClicked:zoneField.forceActiveFocus()
                 echoMode: TextInput.Password
                 inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             }
@@ -52,7 +53,7 @@ Dialog {
                 text: provider.currentIndex===1?qsTr("The key is saved using Sailfish Secrets and sent only to Met Office DataHub via HTTPS."):qsTr("No API key is required for non-commercial use.")
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing Sailfish Secrets…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
-            TextField {id:zoneField;width:parent.width;label:qsTr("Met Office time zone for ")+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim())}
+            TextField {id:zoneField;width:parent.width;label:qsTr("Met Office time zone for ")+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim());EnterKey.onClicked:focus=false}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Use an IANA time zone, e.g. Europe/London, Europe/Berlin or UTC. Hourly and solar times follow its daylight saving rules; Met Office daily periods remain in UTC.")}
             ComboBox { id: temp; label: qsTr("Temperature"); currentIndex:weather.temperatureUnit==="F"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Celsius")} MenuItem{text: qsTr("Fahrenheit")}} }
             ComboBox { id: wind; label: qsTr("Wind speed"); currentIndex:Math.max(0,["mph","km/h","m/s"].indexOf(weather.windUnit)); menu:ContextMenu {MenuItem{text:"mph"} MenuItem{text:"km/h"} MenuItem{text:"m/s"}} }

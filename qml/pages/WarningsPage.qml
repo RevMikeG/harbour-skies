@@ -22,6 +22,11 @@ Page {
             Button {anchors.horizontalCenter:parent.horizontalCenter;text: qsTr("Warning settings");visible:warnings.configured;onClicked:pageStack.push(Qt.resolvedUrl("WarningsSettingsPage.qml"),{warnings:page.warnings})}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?qsTr("Accessing warnings key…"):warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator {anchors.horizontalCenter:parent.horizontalCenter;running:warnings.loading;visible:running;size:BusyIndicatorSize.Medium}
+            ViewPlaceholder {
+                width:parent.width;height:enabled?Theme.itemSizeHuge*2:0
+                enabled:warnings.configured&&warnings.fresh&&!warnings.loading&&warnings.localWarnings.length===0
+                text:qsTr("No matching UK warnings")
+            }
             Repeater {
                 model:warnings.localWarnings
                 delegate:BackgroundItem {

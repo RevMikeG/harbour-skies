@@ -2,6 +2,8 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de" sourcelanguage="en">
 <context><name>ForecastPage</name>
+  <message><source>Tap location heading to manage places</source><translation>Zum Verwalten der Orte auf die Ortsüberschrift tippen</translation></message>
+  <message><source>No forecast data</source><translation>Keine Vorhersagedaten</translation></message>
   <message><source>Wind speed and direction from which the wind blows.</source><translation>Windgeschwindigkeit und Richtung, aus der der Wind weht.</translation></message>
   <message><source>Midday wind: %1 · from %2</source><translation>Mittagswind: %1 · aus %2</translation></message>
   <message><source>Max wind: %1 · dominant %2</source><translation>Max. Wind: %1 · vorwiegend %2</translation></message>

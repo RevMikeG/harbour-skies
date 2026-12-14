@@ -1,0 +1,12 @@
+const assert=require("assert"),fs=require("fs");
+const read=p=>fs.readFileSync("qml/pages/"+p+".qml","utf8");
+const forecast=read("ForecastPage");
+assert.strictEqual((forecast.match(/\bMenuItem\s*\{/g)||[]).length,4);
+assert(forecast.includes("Tap location heading to manage places"));
+assert(forecast.includes("Math.max(Theme.itemSizeSmall,locationDots.height"));
+assert.strictEqual((read("AboutPage").match(/Qt\.openUrlExternally/g)||[]).length,8);
+assert.strictEqual((read("AboutPage").match(/BackgroundItem\s*\{/g)||[]).length,8);
+assert(read("RadarPage").includes("backNavigation: false"));
+for(const page of ["ForecastPage","LocationsPage","WarningsPage"])assert(read(page).includes("ViewPlaceholder"));
+for(const page of ["SettingsPage","WarningsSettingsPage"])assert(read(page).includes("EnterKey.onClicked"));
+console.log("Silica source checks passed");

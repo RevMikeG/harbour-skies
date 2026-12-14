@@ -30,7 +30,6 @@ Page {
             MenuItem {text: qsTr("Weather map");onClicked:pageStack.push(Qt.resolvedUrl("RadarPage.qml"),{weather:page.weather,warnings:page.warnings})}
             MenuItem {text: qsTr("UK weather warnings");onClicked:pageStack.push(Qt.resolvedUrl("WarningsPage.qml"),{warnings:page.warnings,weather:page.weather})}
             MenuItem { text: qsTr("Settings"); onClicked: pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),{weather:weather}) }
-            MenuItem { text: qsTr("Locations"); onClicked: pageStack.push(Qt.resolvedUrl("LocationsPage.qml"),{weather:weather}) }
             MenuItem { text: qsTr("Refresh weather"); onClicked: {weather.refresh();warnings.refresh()} }
         }
         Column {
@@ -50,7 +49,7 @@ Page {
             Item {
                 width:parent.width
                 visible:weather.locations.length>1
-                height:visible?Math.max(Theme.itemSizeSmall/2,locationDots.height+2*Theme.paddingSmall):0
+                height:visible?Math.max(Theme.itemSizeSmall,locationDots.height+2*Theme.paddingSmall):0
                 Row {
                     id:locationDots
                     anchors.centerIn:parent
@@ -74,8 +73,7 @@ Page {
             }
             Label {
                 x:Theme.horizontalPageMargin;width:parent.width-2*x
-                visible:weather.locations.length>1
-                text:qsTr("Swipe to change location · %1 of %2").arg(weather.selected+1).arg(weather.locations.length)
+                text:weather.locations.length>1?qsTr("Swipe to change location · %1 of %2").arg(weather.selected+1).arg(weather.locations.length):qsTr("Tap location heading to manage places")
                 horizontalAlignment:Text.AlignHCenter;wrapMode:Text.WordWrap
                 font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor
             }
@@ -91,6 +89,12 @@ Page {
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing forecast key…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; size: BusyIndicatorSize.Large; running: weather.loading; visible: running }
             Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; visible: weather.errorMessage!==""; text: weather.errorMessage; wrapMode: Text.WordWrap; color: Theme.secondaryColor }
+            ViewPlaceholder {
+                width:parent.width
+                height:enabled?Theme.itemSizeHuge*2:0
+                enabled:!weather.available&&!weather.loading&&weather.errorMessage===""&&!weather.keyBusy
+                text:qsTr("No forecast data")
+            }
             Column {
                 width: parent.width
                 visible: weather.available

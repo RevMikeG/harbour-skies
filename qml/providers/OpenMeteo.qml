@@ -1,4 +1,5 @@
 import QtQuick 2.6
+import "SecretRetry.js" as Retry
 import QtQuick.LocalStorage 2.0
 import "MetOffice.js" as Met
 import "ForecastModels.js" as Models
@@ -19,6 +20,29 @@ QtObject {
     property bool keyStored:false
     property string legacyKey:""
     property string keyError:""
+    property bool keyRecoveryPending:false
+    property bool keyEditing:false
+    property int keyFailures:0
+    property Timer keyRetry: Timer {
+        repeat:false
+        onTriggered:provider.recoverKey(false)
+    }
+    function recoverKey(interactive) {
+        if(!Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,interactive))return
+        keyRetry.stop()
+        keyBusy=true
+        skiesPlatform.readKey("forecast",interactive)
+    }
+    function scheduleKeyRecovery() {
+        keyRetry.stop()
+        var delay=Retry.delay(keyFailures)
+        if(keyRecoveryPending&&delay>0&&!keyEditing&&Qt.application.state===Qt.ApplicationActive){
+            keyRetry.interval=delay
+            keyRetry.start()
+        }
+    }
+    function beginKeyEdit() { keyEditing=true;keyRetry.stop() }
+    function endKeyEdit() { keyEditing=false;scheduleKeyRecovery() }
     property bool ready:false
     property real retryAfter:0
     readonly property string locationZone: place && place.timezone ? place.timezone : "UTC"
@@ -34,14 +58,28 @@ QtObject {
         }
         onKeyRead:if(slot==="forecast"){
             provider.keyBusy=false
-            if(ok){provider.apiKey=value;provider.keyError=""}
-            else provider.keyError=qsTr("Unable to unlock forecast key. Re-enter it in Settings.")
-            provider.refresh()
+            if(ok){
+                provider.apiKey=value;provider.keyError="";provider.keyRecoveryPending=false;provider.keyFailures=0;provider.keyRetry.stop()
+                provider.retryAfter=0;provider.refresh()
+            }else{
+                provider.keyRecoveryPending=true;provider.keyFailures=Math.min(6,provider.keyFailures+1)
+                provider.keyError=qsTr("Stored key temporarily unavailable. Retry unlock in settings if needed.")
+                if(provider.source==="metoffice"&&provider.available)provider.cached=true;else if(provider.source==="openmeteo")provider.refresh()
+                provider.scheduleKeyRecovery()
+            }
         }
     }
     property Connections foreground:Connections {
         target:Qt.application
-        onStateChanged:if(provider.ready && Qt.application.state===Qt.ApplicationActive && provider.autoRefresh && Date.now()-provider.savedAt>=1800000)provider.refresh()
+        onStateChanged:{
+            if(Qt.application.state!==Qt.ApplicationActive){provider.keyRetry.stop();return}
+            if(!provider.ready)return
+            if(provider.keyRecoveryPending){
+                if(provider.keyFailures===0)provider.recoverKey(false)
+                else provider.scheduleKeyRecovery()
+            }
+            if(provider.autoRefresh&&Date.now()-provider.savedAt>=1800000)provider.refresh()
+        }
     }
     property string temperatureUnit: "C"
     property string windUnit: "mph"
@@ -107,7 +145,7 @@ QtObject {
         }
         ready=true;restore()
         if(legacyKey){keyBusy=true;skiesPlatform.storeKey("forecast",legacyKey)}
-        else if(keyStored){keyBusy=true;skiesPlatform.readKey("forecast")}
+        else if(keyStored){keyRecoveryPending=true;recoverKey(true)}
         else refresh()
     }
     function key() { return Models.cacheKey(source,latitude,longitude,forecastModel) }
@@ -187,7 +225,12 @@ QtObject {
         list[selected]=Models.withModel(old,model===undefined?old.model:model)
         list[selected].timezone=skiesPlatform.validZone(timezone)?timezone:"UTC"
         locations=list
-        var next=newKey.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
+        var next=newKey.trim()
+        // An empty editor while an existing key is locked is not a deletion.
+        var preserve=keyRecoveryPending&&keyStored&&next===""
+        if(preserve)next=apiKey
+        var changed=!preserve&&(next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!=="")
+        if(changed){keyRetry.stop();keyRecoveryPending=false;keyFailures=0}
         apiKey=next;save();restore()
         if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("forecast",next)}
         else refresh()
@@ -233,6 +276,7 @@ QtObject {
         if(loading||keyBusy||Date.now()<retryAfter) return
         errorMessage=""
         if(available && Date.now()-savedAt>3600000) cached=true
+        if(source==="metoffice" && !apiKey && keyRecoveryPending)return
         if(source==="metoffice" && !apiKey) {fail(qsTr("Enter your Met Office Global Spot API key in Settings."));return}
         loading=true
         var coords="latitude="+latitude.toFixed(4)+"&longitude="+longitude.toFixed(4)

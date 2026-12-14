@@ -3,6 +3,8 @@ import Sailfish.Silica 1.0
 Dialog {
     id: dialog
     property var weather
+    Component.onCompleted:weather.beginKeyEdit()
+    Component.onDestruction:weather.endKeyEdit()
     canAccept: !weather.keyBusy && (provider.currentIndex!==1 || keyField.text.trim().length>0) && skiesPlatform.validZone(zoneField.text.trim())
     onAccepted: weather.configure(provider.currentIndex===1?"metoffice":"openmeteo",keyField.text,temp.currentIndex===1?"F":"C",["mph","km/h","m/s"][wind.currentIndex],distance.currentIndex===1?"km":"mi",automatic.checked,zoneField.text.trim(),weather.modelIds[model.currentIndex])
     SilicaFlickable {
@@ -53,6 +55,13 @@ Dialog {
                 text: provider.currentIndex===1?qsTr("The key is saved using Sailfish Secrets and sent only to Met Office DataHub via HTTPS."):qsTr("No API key is required for non-commercial use.")
             }
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:weather.keyBusy||weather.keyError!=="";text:weather.keyBusy?qsTr("Accessing Sailfish Secrets…"):weather.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
+            Button {
+                anchors.horizontalCenter:parent.horizontalCenter
+                visible:weather.keyRecoveryPending
+                enabled:!weather.keyBusy
+                text:qsTr("Retry unlock")
+                onClicked:{weather.keyEditing=false;weather.recoverKey(true);weather.keyEditing=true}
+            }
             TextField {id:zoneField;width:parent.width;label:qsTr("Met Office time zone for ")+weather.locationName;placeholderText:"Europe/London";text:weather.locationZone;inputMethodHints:Qt.ImhNoAutoUppercase|Qt.ImhNoPredictiveText;errorHighlight:!skiesPlatform.validZone(text.trim());EnterKey.onClicked:focus=false}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;font.pixelSize:Theme.fontSizeExtraSmall;color:Theme.secondaryColor;text:qsTr("Use an IANA time zone, e.g. Europe/London, Europe/Berlin or UTC. Hourly and solar times follow its daylight saving rules; Met Office daily periods remain in UTC.")}
             ComboBox { id: temp; label: qsTr("Temperature"); currentIndex:weather.temperatureUnit==="F"?1:0; menu:ContextMenu {MenuItem{text: qsTr("Celsius")} MenuItem{text: qsTr("Fahrenheit")}} }

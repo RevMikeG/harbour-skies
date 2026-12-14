@@ -95,6 +95,7 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Search</source><translation>Suchen</translation></message>
 </context>
 <context><name>SettingsPage</name>
+  <message><source>Retry unlock</source><translation>Erneut entsperren</translation></message>
   <message><source>About Skies</source><translation>Über Skies</translation></message>
   <message><source>Forecast model</source><translation>Vorhersagemodell</translation></message>
   <message><source>Model preference for %1. Automatic selects suitable models for this location. Individual models may have limited coverage or forecast variables.</source><translation>Modellauswahl für %1. Automatisch wählt geeignete Modelle für diesen Ort. Einzelne Modelle können eine begrenzte Abdeckung oder weniger Vorhersagewerte bieten.</translation></message>
@@ -119,6 +120,7 @@ Vorhersage · Abgerufen: </translation></message>
   <message><source>Every hour while Skies is running</source><translation>Stündlich, solange Skies läuft</translation></message>
 </context>
 <context><name>WarningsSettingsPage</name>
+  <message><source>Retry unlock</source><translation>Erneut entsperren</translation></message>
   <message><source>Show warnings banner</source><translation>Warnbanner anzeigen</translation></message>
   <message><source>Display UK weather warnings on the main forecast page. Notifications are unchanged.</source><translation>Britische Wetterwarnungen auf der Hauptseite anzeigen. Benachrichtigungen bleiben unverändert.</translation></message>
   <message><source>Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored using Sailfish Secrets. All UK warning boundaries are downloaded; your saved coordinates are compared on-device.</source><translation>Erfordert das kostenlose, separate NSWWS-Abonnement im Met Office Weather DataHub. Der Schlüssel wird mit Sailfish Secrets gespeichert. Alle britischen Warngebiete werden geladen und auf dem Gerät mit gespeicherten Koordinaten verglichen.</translation></message>
@@ -280,6 +282,7 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>Precip. </source><translation>Niederschl. </translation></message>
 </context>
 <context><name>OpenMeteo</name>
+  <message><source>Stored key temporarily unavailable. Retry unlock in settings if needed.</source><translation>Gespeicherter Schlüssel vorübergehend nicht verfügbar. Bei Bedarf in den Einstellungen erneut entsperren.</translation></message>
   <message><source>Automatic (recommended)</source><translation>Automatisch (empfohlen)</translation></message>
   <message><source>Open-Meteo · Automatic model selection</source><translation>Open-Meteo · Automatische Modellauswahl</translation></message>
   <message><source>%1 via Open-Meteo</source><translation>%1 über Open-Meteo</translation></message>
@@ -300,6 +303,7 @@ Skies ist unabhängig und nicht mit BBC oder Met Office verbunden. Vorhersagekoo
   <message><source>Location time</source><translation>Ortszeit</translation></message>
 </context>
 <context><name>Warnings</name>
+  <message><source>Stored key temporarily unavailable. Retry unlock in settings if needed.</source><translation>Gespeicherter Schlüssel vorübergehend nicht verfügbar. Bei Bedarf in den Einstellungen erneut entsperren.</translation></message>
   <message><source>Secure storage failed. Existing legacy key retained if present; new key is session-only.</source><translation>Sichere Speicherung fehlgeschlagen. Ein vorhandener alter Schlüssel bleibt erhalten; der neue gilt nur für diese Sitzung.</translation></message>
   <message><source>Unable to unlock warnings key. Re-enter it in Warning settings.</source><translation>Warnschlüssel konnte nicht entsperrt werden. Bitte in den Warneinstellungen erneut eingeben.</translation></message>
   <message><source>Skies test notification</source><translation>Skies-Testbenachrichtigung</translation></message>

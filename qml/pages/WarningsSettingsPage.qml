@@ -3,6 +3,8 @@ import Sailfish.Silica 1.0
 Dialog {
     id:dialog
     property var warnings
+    Component.onCompleted:warnings.beginKeyEdit()
+    Component.onDestruction:warnings.endKeyEdit()
     canAccept:!warnings.keyBusy&&(!enable.checked||key.text.trim().length>0)
     onAccepted:{warnings.configureAlerts(notify.checked,scope.currentIndex===0,["YELLOW","AMBER","RED"][severity.currentIndex]);warnings.configure(key.text,enable.checked,banner.checked)}
     SilicaFlickable {
@@ -15,6 +17,13 @@ Dialog {
             TextField {id:key;width:parent.width;label: qsTr("NSWWS API key");placeholderText: qsTr("Paste warnings subscription key");text:warnings.apiKey;EnterKey.onClicked:focus=false;echoMode:TextInput.Password;inputMethodHints:Qt.ImhSensitiveData|Qt.ImhNoPredictiveText|Qt.ImhNoAutoUppercase}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;wrapMode:Text.WordWrap;color:Theme.secondaryColor;font.pixelSize:Theme.fontSizeSmall;text:qsTr("Requires the free National Severe Weather Warnings subscription in Met Office Weather DataHub. It is separate from Global Spot. Your key is stored using Sailfish Secrets. All UK warning boundaries are downloaded; your saved coordinates are compared on-device.")}
             Label {x:Theme.horizontalPageMargin;width:parent.width-2*x;visible:warnings.keyBusy||warnings.keyError!=="";text:warnings.keyBusy?qsTr("Accessing Sailfish Secrets…"):warnings.keyError;wrapMode:Text.WordWrap;color:Theme.highlightColor}
+            Button {
+                anchors.horizontalCenter:parent.horizontalCenter
+                visible:warnings.keyRecoveryPending
+                enabled:!warnings.keyBusy
+                text:qsTr("Retry unlock")
+                onClicked:{warnings.keyEditing=false;warnings.recoverKey(true);warnings.keyEditing=true}
+            }
             SectionHeader {text: qsTr("Notifications")}
             TextSwitch {id:notify;text: qsTr("Weather warning notifications");checked:warnings.notificationsEnabled;description:qsTr("Alert for new or updated official warnings while Skies is running.")}
             ComboBox {id:scope;label: qsTr("Locations");currentIndex:warnings.allLocations?0:1;enabled:notify.checked;menu:ContextMenu {MenuItem{text: qsTr("All saved locations")} MenuItem{text: qsTr("Selected location only")}}}

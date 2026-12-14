@@ -59,7 +59,7 @@ public:
         });
         request->startRequest();
     }
-    Q_INVOKABLE void readKey(const QString &slot) {
+    Q_INVOKABLE void readKey(const QString &slot, bool interactive) {
         using namespace Sailfish::Secrets;
         if (!validSlot(slot)) return;
         const QString name = activeName(slot);
@@ -67,7 +67,7 @@ public:
         auto *request = new StoredSecretRequest(this);
         request->setManager(&manager);
         request->setIdentifier(identifier(name));
-        request->setUserInteractionMode(SecretManager::SystemInteraction);
+        request->setUserInteractionMode(interactive ? SecretManager::SystemInteraction : SecretManager::PreventInteraction);
         connect(request, &StoredSecretRequest::statusChanged, this, [this,request,slot]() {
             if (request->status() != Request::Finished) return;
             const bool ok = request->result().code() == Result::Succeeded;

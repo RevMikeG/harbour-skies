@@ -1,4 +1,5 @@
 import QtQuick 2.6
+import "SecretRetry.js" as Retry
 import "Warnings.js" as NSWWS
 import "WarningAlerts.js" as Alerts
 import Nemo.Notifications 1.0
@@ -10,6 +11,29 @@ QtObject {
     property bool keyStored:false
     property string legacyKey:""
     property string keyError:""
+    property bool keyRecoveryPending:false
+    property bool keyEditing:false
+    property int keyFailures:0
+    property Timer keyRetry: Timer {
+        repeat:false
+        onTriggered:service.recoverKey(false)
+    }
+    function recoverKey(interactive) {
+        if(!Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,interactive))return
+        keyRetry.stop()
+        keyBusy=true
+        skiesPlatform.readKey("warnings",interactive)
+    }
+    function scheduleKeyRecovery() {
+        keyRetry.stop()
+        var delay=Retry.delay(keyFailures)
+        if(keyRecoveryPending&&delay>0&&!keyEditing&&Qt.application.state===Qt.ApplicationActive){
+            keyRetry.interval=delay
+            keyRetry.start()
+        }
+    }
+    function beginKeyEdit() { keyEditing=true;keyRetry.stop() }
+    function endKeyEdit() { keyEditing=false;scheduleKeyRecovery() }
     property Connections keyEvents:Connections {
         target:skiesPlatform
         onKeyStored:if(slot==="warnings"){
@@ -20,9 +44,15 @@ QtObject {
         }
         onKeyRead:if(slot==="warnings"){
             service.keyBusy=false
-            if(ok){service.apiKey=value;service.keyError=""}
-            else service.keyError=qsTr("Unable to unlock warnings key. Re-enter it in Warning settings.")
-            if(service.configured)service.refresh()
+            if(ok){
+                service.apiKey=value;service.keyError="";service.keyRecoveryPending=false;service.keyFailures=0;service.keyRetry.stop()
+                if(service.configured){service.retryAfter=0;service.refresh()}
+            }else{
+                service.keyRecoveryPending=true;service.keyFailures=Math.min(6,service.keyFailures+1)
+                service.keyError=qsTr("Stored key temporarily unavailable. Retry unlock in settings if needed.")
+                
+                service.scheduleKeyRecovery()
+            }
         }
     }
     property bool enabled:false
@@ -77,7 +107,15 @@ QtObject {
     property Timer clock:Timer {interval:30000;repeat:true;running:service.configured;onTriggered:service.now=Date.now()}
     property Connections appState:Connections {
         target:Qt.application
-        onStateChanged:if(Qt.application.state===Qt.ApplicationActive&&service.ready&&service.configured)service.refresh()
+        onStateChanged:{
+            if(Qt.application.state!==Qt.ApplicationActive){service.keyRetry.stop();return}
+            if(!service.ready)return
+            if(service.keyRecoveryPending){
+                if(service.keyFailures===0)service.recoverKey(false)
+                else service.scheduleKeyRecovery()
+            }
+            if(service.configured)service.refresh()
+        }
     }
     function init(){
         var s=weather.get("warningSettings")
@@ -87,7 +125,7 @@ QtObject {
         alertLedger=weather.get("warningAlertLedger")||({})
         ready=true
         if(legacyKey){keyBusy=true;skiesPlatform.storeKey("warnings",legacyKey)}
-        else if(keyStored){keyBusy=true;skiesPlatform.readKey("warnings")}
+        else if(keyStored){keyRecoveryPending=true;recoverKey(true)}
         else if(configured)refresh()
     }
     function saveSettings(){
@@ -95,7 +133,12 @@ QtObject {
     }
     function configure(key,on,show){
         if(keyBusy)return
-        cancel();var next=key.trim(),changed=next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!==""
+        cancel();var next=key.trim()
+        // An empty editor while an existing key is locked is not a deletion.
+        var preserve=keyRecoveryPending&&keyStored&&next===""
+        if(preserve)next=apiKey
+        var changed=!preserve&&(next!==apiKey||(!keyStored&&next!=="")||legacyKey!==""||keyError!=="")
+        if(changed){keyRetry.stop();keyRecoveryPending=false;keyFailures=0}
         apiKey=next;enabled=on;if(typeof show==="boolean")bannerPreference=show;items=[];issuedLink="";checkedAt=0;retryAfter=0;errorMessage=""
         saveSettings()
         if(changed){keyBusy=true;keyError="";skiesPlatform.storeKey("warnings",next)}

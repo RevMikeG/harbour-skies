@@ -30,7 +30,7 @@ assert(provider.includes('encodeURIComponent(forecastModel)'));
 assert(provider.includes('Models.withModel(p,p.model)'));
 assert(!provider.includes('&models=ukmo_seamless'));
 const page=read('qml/pages/ForecastPage.qml');
-assert.equal((page.slice(page.indexOf('PullDownMenu {'),page.indexOf('        Column {')).match(/MenuItem\s*\{/g)||[]).length,5);
+assert.equal((page.slice(page.indexOf('PullDownMenu {'),page.indexOf('        Column {')).match(/MenuItem\s*\{/g)||[]).length,4);
 assert(page.includes('visible:page.warnings.showBanner'));
 assert(read('qml/pages/SettingsPage.qml').includes('AboutPage.qml'));
 const warnings=read('qml/providers/Warnings.qml');

@@ -11,7 +11,7 @@ assert.equal(c.target(0,3,-100,100,60),-1);
 assert.equal(c.target(-1,3,-100,0,60),-1);
 assert.equal(c.target(0,3,NaN,0,60),-1);
 const page=fs.readFileSync("qml/pages/ForecastPage.qml","utf8");
-assert.equal((page.match(/\bMenuItem\s*\{/g)||[]).length,5);
+assert.equal((page.match(/\bMenuItem\s*\{/g)||[]).length,4);
 assert(!page.includes("icon-m-forward"));
 assert(!page.includes("icon-m-back"));
 assert(page.includes("Flickable.HorizontalFlick"));

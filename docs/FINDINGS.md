@@ -4,3 +4,5 @@
 - Reported by Mike Green: 1.4.0-4 map gesture tests passed. Preserve explicit Back and backNavigation:false.
 - Confirmed in AboutPage.qml: eight link buttons; preserve all URLs in native rows.
 - Confirmed in forecast and warning providers: failed Secrets reads do not automatically retry. Address separately.
+
+- 2026-12-14, reported by Mike Green, confirmed in source: forecast-models.test.js line 33 still expected five pulley entries; location-swipe.test.js had the same stale assertion. Both now expect four. Other assertions unchanged. Full suite rerun pending.

@@ -1,10 +1,11 @@
 Name: harbour-skies
 Version: 1.4.1
-Release: 4
+Release: 5
 Summary: Native weather for Sailfish OS
 License: MIT and CC-BY-3.0
 URL: https://github.com/RevMikeG/harbour-skies
 Source0: %{name}-%{version}.tar.bz2
+BuildRequires: /usr/bin/rsvg-convert
 BuildRequires: pkgconfig(sailfishapp)
 BuildRequires: qt5-qttools-linguist
 BuildRequires: pkgconfig(Qt5Core)
@@ -20,12 +21,35 @@ Requires: sailfishsecretsdaemon
 Requires: sailfishsecretsdaemon-secretsplugins-default
 
 %description
-Native weather forecasts for Sailfish OS using Met Office DataHub or Open-Meteo.
+Skies brings detailed weather forecasts, official UK weather warnings and
+interactive weather maps together in a native Sailfish OS application.
+Choose Open-Meteo or Met Office DataHub, save favourite places, explore
+observed rainfall radar and predicted precipitation, and view cached forecasts
+when offline. English and German interfaces are included. Some optional
+services require a personal API key.
+
+%if 0%{?_chum}
+Title: Skies
+Type: desktop-application
+Categories:
+ - Utility
+Custom:
+  Repo: https://github.com/RevMikeG/harbour-skies
+PackageIcon: https://raw.githubusercontent.com/RevMikeG/harbour-skies/main/icons/skies.svg
+Screenshots:
+ - https://raw.githubusercontent.com/RevMikeG/harbour-skies/main/docs/screenshots/forcast%20%282%29.png
+ - https://raw.githubusercontent.com/RevMikeG/harbour-skies/main/docs/screenshots/daily-forcast%20%283%29.png
+ - https://raw.githubusercontent.com/RevMikeG/harbour-skies/main/docs/screenshots/weather-map%20%282%29.png
+Links:
+  Homepage: https://github.com/RevMikeG/harbour-skies
+  Bugtracker: https://github.com/RevMikeG/harbour-skies/issues
+%endif
 
 %prep
 %setup -q
 
 %build
+bash scripts/render-icons.sh
 %qmake5
 %make_build
 lrelease translations/harbour-skies-de.ts -qm harbour-skies-de.qm

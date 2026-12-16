@@ -1,0 +1,7 @@
+<services>
+    <service name="tar_git">
+        <param name="url">https://github.com/RevMikeG/harbour-skies.git</param>
+        <param name="branch">feature/chum-packaging</param>
+        <param name="revision">637a6d7d4b55820064043ff4e53fe0d44ff25ba4</param>
+    </service>
+</services>

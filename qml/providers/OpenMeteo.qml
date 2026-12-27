@@ -23,20 +23,22 @@ QtObject {
     property bool keyRecoveryPending:false
     property bool keyEditing:false
     property int keyFailures:0
+    property bool keyInteractiveUsed:false
     property Timer keyRetry: Timer {
         repeat:false
-        onTriggered:provider.recoverKey(false)
+        onTriggered:provider.recoverKey(Retry.automaticUnlock(provider.keyFailures,provider.keyInteractiveUsed))
     }
     function recoverKey(interactive) {
         if(!Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,interactive))return
         keyRetry.stop()
+        if(interactive)keyInteractiveUsed=true
         keyBusy=true
         skiesPlatform.readKey("forecast",interactive)
     }
     function scheduleKeyRecovery() {
         keyRetry.stop()
         var delay=Retry.delay(keyFailures)
-        if(keyRecoveryPending&&delay>0&&!keyEditing&&Qt.application.state===Qt.ApplicationActive){
+        if(keyRecoveryPending&&delay>0&&Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,false)){
             keyRetry.interval=delay
             keyRetry.start()
         }
@@ -74,10 +76,7 @@ QtObject {
         onStateChanged:{
             if(Qt.application.state!==Qt.ApplicationActive){provider.keyRetry.stop();return}
             if(!provider.ready)return
-            if(provider.keyRecoveryPending){
-                if(provider.keyFailures===0)provider.recoverKey(false)
-                else provider.scheduleKeyRecovery()
-            }
+            if(provider.keyRecoveryPending)provider.scheduleKeyRecovery()
             if(provider.autoRefresh&&Date.now()-provider.savedAt>=1800000)provider.refresh()
         }
     }
@@ -145,7 +144,7 @@ QtObject {
         }
         ready=true;restore()
         if(legacyKey){keyBusy=true;skiesPlatform.storeKey("forecast",legacyKey)}
-        else if(keyStored){keyRecoveryPending=true;recoverKey(true)}
+        else if(keyStored){keyRecoveryPending=true;scheduleKeyRecovery()}
         else refresh()
     }
     function key() { return Models.cacheKey(source,latitude,longitude,forecastModel) }

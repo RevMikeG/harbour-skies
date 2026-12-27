@@ -148,3 +148,11 @@ Before publication of the final package:
 - [ ] Verify local and uploaded asset checksums and exact source commit before publication.
 
 Remaining limitations: actual failed-unlock recovery, clean-device dependency testing and independent review. Publication approved with these limitations. Earlier instructions to preserve the two pending schedules are superseded by this explicit approval.
+
+## 1.4.2-1 reboot recovery gate
+
+- [x] Expanded Secrets policy and simulated startup functions for both providers pass; old policy fails the new regression fixture.
+- [ ] Upgrade without re-entering the forecast and warning keys; reboot, unlock the phone and launch Skies. Verify fresh forecasts and warnings appear without pressing Retry unlock.
+- [ ] Verify ordinary relaunch, immediate settings navigation, minimise/restore during recovery, and manual retry if automatic attempts fail. If the OS requires authentication, ensure there are no recurring automatic prompts. Check cached forecasts and secure references remain intact.
+- [ ] Confirm Open-Meteo works without a key, separate warning key still works, and settings, maps and notifications remain unchanged.
+- [ ] Run full JavaScript suite, Qt 5 lint, SDK builds and Harbour validation. Do not merge or publish until device test and release gates pass.

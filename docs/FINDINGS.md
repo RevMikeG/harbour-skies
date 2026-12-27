@@ -15,3 +15,5 @@
 - 2026-12-14, maintainer-reported: all 13 normal-operation 1.4.1-2 checks passed; this supersedes the earlier pending device regression status, not the pending authentication-failure test.
 - 2026-12-14, maintainer-reported: all 16 1.4.1-3 device checks passed, including opacity transition, graph ambience, both warning languages, cover action and map playback. Actual failed-unlock recovery and clean-device testing remain distinct gates.
 - 2026-12-14, source-confirmed: the 1.4.1-4 documentation revision changes only About version and RPM release in application source. No new provider, rendering, permission or storage changes.
+
+- 2026-12-27, maintainer-reported: following reboot, pressing Retry unlock restores API keys without any authentication prompt. Source inspection found that initial interactive reads can be skipped before foreground activation; later scheduled attempts were silent only. This is a plausible cause, not confirmed by device logs. Version 1.4.2-1 schedules the first attempt after activation, and allows one interaction-mode retry per key after a silent failure. No credential storage changes.

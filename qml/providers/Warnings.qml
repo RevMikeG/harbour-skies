@@ -14,20 +14,22 @@ QtObject {
     property bool keyRecoveryPending:false
     property bool keyEditing:false
     property int keyFailures:0
+    property bool keyInteractiveUsed:false
     property Timer keyRetry: Timer {
         repeat:false
-        onTriggered:service.recoverKey(false)
+        onTriggered:service.recoverKey(Retry.automaticUnlock(service.keyFailures,service.keyInteractiveUsed))
     }
     function recoverKey(interactive) {
         if(!Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,interactive))return
         keyRetry.stop()
+        if(interactive)keyInteractiveUsed=true
         keyBusy=true
         skiesPlatform.readKey("warnings",interactive)
     }
     function scheduleKeyRecovery() {
         keyRetry.stop()
         var delay=Retry.delay(keyFailures)
-        if(keyRecoveryPending&&delay>0&&!keyEditing&&Qt.application.state===Qt.ApplicationActive){
+        if(keyRecoveryPending&&delay>0&&Retry.canRead(keyStored,keyBusy,keyEditing,Qt.application.state===Qt.ApplicationActive,keyFailures,false)){
             keyRetry.interval=delay
             keyRetry.start()
         }
@@ -110,10 +112,7 @@ QtObject {
         onStateChanged:{
             if(Qt.application.state!==Qt.ApplicationActive){service.keyRetry.stop();return}
             if(!service.ready)return
-            if(service.keyRecoveryPending){
-                if(service.keyFailures===0)service.recoverKey(false)
-                else service.scheduleKeyRecovery()
-            }
+            if(service.keyRecoveryPending)service.scheduleKeyRecovery()
             if(service.configured)service.refresh()
         }
     }
@@ -125,7 +124,7 @@ QtObject {
         alertLedger=weather.get("warningAlertLedger")||({})
         ready=true
         if(legacyKey){keyBusy=true;skiesPlatform.storeKey("warnings",legacyKey)}
-        else if(keyStored){keyRecoveryPending=true;recoverKey(true)}
+        else if(keyStored){keyRecoveryPending=true;scheduleKeyRecovery()}
         else if(configured)refresh()
     }
     function saveSettings(){
